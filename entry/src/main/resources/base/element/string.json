@@ -1,0 +1,44 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "description"
+    },
+    {
+      "name": "entryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "entryAbility_label",
+      "value": "SliderExample"
+    },
+    {
+      "name": "scale_text",
+      "value": "缩放比例"
+    },
+    {
+      "name": "speed_text",
+      "value": "速度"
+    },
+    {
+      "name": "weather_day_text",
+      "value": "白天"
+    },
+    {
+      "name": "weather_dusk_text",
+      "value": "黄昏"
+    },
+    {
+      "name": "weather_night_text",
+      "value": "夜晚"
+    },
+    {
+      "name": "weather_switch_title",
+      "value": "背景天气切换"
+    },
+    {
+      "name": "blade_switch_title",
+      "value": "叶片数量选择"
+    }
+  ]
+}

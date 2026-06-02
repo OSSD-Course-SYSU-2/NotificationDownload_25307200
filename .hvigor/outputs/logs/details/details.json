@@ -21,21 +21,21 @@
     "IS_HVIGORFILE_TYPE_CHECK": false,
     "TASK_TIME": {
       "923fe53966c6cd9343e11af776cd4b05be315ea4b200b02e4d5dfb0f929b73bf": {
-        "CreateModuleInfo": 505700,
-        "ConfigureCmake": 192900,
-        "PreCheckSyscap": 166700,
-        "GeneratePkgContextInfo": 3453500,
-        "ProcessIntegratedHsp": 511900,
-        "BuildNativeWithCmake": 176700,
-        "SyscapTransform": 3337500,
-        "ProcessStartupConfig": 996700,
-        "BuildNativeWithNinja": 712000,
-        "BuildJS": 3377200,
-        "ProcessCompiledResources": 456500,
-        "PackingCheck": 3857800,
-        "SignHap": 1671100,
-        "CollectDebugSymbol": 877700,
-        "assembleHap": 108200
+        "CreateModuleInfo": 1098500,
+        "ConfigureCmake": 353400,
+        "PreCheckSyscap": 488500,
+        "GeneratePkgContextInfo": 9702500,
+        "ProcessIntegratedHsp": 842600,
+        "BuildNativeWithCmake": 304100,
+        "SyscapTransform": 18023500,
+        "ProcessStartupConfig": 2047700,
+        "BuildNativeWithNinja": 804500,
+        "BuildJS": 4139400,
+        "ProcessCompiledResources": 853800,
+        "PackingCheck": 7810200,
+        "SignHap": 2659500,
+        "CollectDebugSymbol": 1520100,
+        "assembleHap": 304200
       }
     },
     "APIS": [
@@ -46,7 +46,7 @@
       "ENABLE_CPP_FUNCTION_LEVEL_INCREMENTAL": false
     },
     "CONFIG_PROPERTIES": {},
-    "TOTAL_TIME": 223944200,
-    "BUILD_ID": "202605192031171380"
+    "BUILD_ID": "202606022116142870",
+    "TOTAL_TIME": 3114559300
   }
 }

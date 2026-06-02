@@ -15,6 +15,9 @@
 
 import { Constants, SliderMode } from '../common/Constants';
 
+// 断点类型
+type BreakpointType = 'sm' | 'md' | 'lg';
+
 @Component
 export struct PanelComponent {
   @Prop text: string = '';
@@ -22,20 +25,21 @@ export struct PanelComponent {
   private mode?: SliderMode;
   private options?: SliderOptions;
   private callback: (value: number, mode: SliderChangeMode) => void = () => {};
+  private breakpoint: BreakpointType = 'sm';
 
   build() {
     Column() {
       Text(this.title)
-        .width(Constants.PANEL_WIDTH)
+        .width(this.getPanelWidth())
         .padding({ left: Constants.TITLE_PADDING })
-        .fontSize(Constants.FONT_SIZE)
+        .fontSize(this.getResponsiveFontSize(Constants.FONT_SIZE))
         .fontWeight(FontWeight.Medium)
         .fontColor($r('app.color.font_color'))
         .margin({ left: Constants.TITLE_MARGIN_HORIZONTAL,
           right: Constants.TITLE_MARGIN_HORIZONTAL })
       Column() {
         Text(this.text)
-          .fontSize(Constants.FONT_SIZE)
+          .fontSize(this.getResponsiveFontSize(Constants.FONT_SIZE))
           .fontWeight(FontWeight.Medium)
           .fontColor($r('app.color.font_color'))
           .margin({ bottom: Constants.SPEED_MARGIN_BOTTOM })
@@ -43,11 +47,11 @@ export struct PanelComponent {
           if (this.mode === SliderMode.SPEED) {
             Image($rawfile('speedLow.png'))
               .objectFit(ImageFit.Contain)
-              .height(Constants.PANEL_IMAGE_HEIGHT)
-              .width(Constants.PANEL_IMAGE_WIDTH)
+              .height(this.getResponsiveSize(Constants.PANEL_IMAGE_HEIGHT))
+              .width(this.getResponsiveSize(Constants.PANEL_IMAGE_WIDTH))
           } else {
             Text(Constants.PANEL_HOLDER)
-              .fontSize(Constants.PANEL_FONT_SIZE)
+              .fontSize(this.getResponsiveFontSize(Constants.PANEL_FONT_SIZE))
               .fontWeight(FontWeight.Medium)
               .fontColor($r('app.color.font_color'))
               .margin({ bottom: Constants.SPEED_MARGIN_BOTTOM })
@@ -65,13 +69,11 @@ export struct PanelComponent {
           if (this.mode === SliderMode.SPEED) {
             Image($rawfile('speed.png'))
               .objectFit(ImageFit.Contain)
-              .height(Constants.PANEL_IMAGE_BIG_HEIGHT)
-              .width(Constants.PANEL_IMAGE_BIG_WIDTH)
-              .height(Constants.PANEL_IMAGE_BIG_HEIGHT)
-              .width(Constants.PANEL_IMAGE_BIG_WIDTH)
+              .height(this.getResponsiveSize(Constants.PANEL_IMAGE_BIG_HEIGHT))
+              .width(this.getResponsiveSize(Constants.PANEL_IMAGE_BIG_WIDTH))
           } else {
             Text(Constants.PANEL_HOLDER)
-              .fontSize(Constants.PANEL_END_FONT_SIZE)
+              .fontSize(this.getResponsiveFontSize(Constants.PANEL_END_FONT_SIZE))
               .fontWeight(FontWeight.Medium)
               .fontColor($r('app.color.font_color'))
               .margin({ bottom: Constants.SPEED_MARGIN_BOTTOM })
@@ -82,8 +84,8 @@ export struct PanelComponent {
       .justifyContent(FlexAlign.Center)
       .backgroundColor(Color.White)
       .borderRadius(Constants.PANEL_RADIUS)
-      .height(Constants.PANEL_HEIGHT)
-      .width(Constants.PANEL_WIDTH)
+      .height(this.getPanelHeight())
+      .width(this.getPanelWidth())
       .padding({ left: Constants.PANEL_PADDING,
         right: Constants.PANEL_PADDING })
       .margin({ top: Constants.PANEL_MARGIN,
@@ -94,5 +96,61 @@ export struct PanelComponent {
     .width(Constants.PERCENTAGE_100)
     .alignItems(HorizontalAlign.Center)
     .justifyContent(FlexAlign.Center)
+  }
+
+  // 根据断点获取面板宽度
+  private getPanelWidth(): string | number {
+    switch (this.breakpoint) {
+      case 'sm':
+        return '96%';
+      case 'md':
+        return '85%';
+      case 'lg':
+        return '75%';
+      default:
+        return '96%';
+    }
+  }
+
+  // 根据断点获取面板高度
+  private getPanelHeight(): number {
+    switch (this.breakpoint) {
+      case 'sm':
+        return Constants.PANEL_HEIGHT;
+      case 'md':
+        return Constants.PANEL_HEIGHT * 1.3;
+      case 'lg':
+        return Constants.PANEL_HEIGHT * 1.6;
+      default:
+        return Constants.PANEL_HEIGHT;
+    }
+  }
+
+  // 根据断点获取响应式尺寸
+  private getResponsiveSize(baseSize: number): number {
+    switch (this.breakpoint) {
+      case 'sm':
+        return baseSize;
+      case 'md':
+        return baseSize * 1.3;
+      case 'lg':
+        return baseSize * 1.6;
+      default:
+        return baseSize;
+    }
+  }
+
+  // 根据断点获取响应式字体大小
+  private getResponsiveFontSize(baseSize: number): number {
+    switch (this.breakpoint) {
+      case 'sm':
+        return baseSize;
+      case 'md':
+        return baseSize * 1.2;
+      case 'lg':
+        return baseSize * 1.4;
+      default:
+        return baseSize;
+    }
   }
 }

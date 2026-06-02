@@ -1,3 +1,5 @@
+string EntryAbility_desc 0x0100001a
+string EntryAbility_label 0x0100001b
 string app_name 0x01000000
 string blade_switch_title 0x01000019
 string entryAbility_desc 0x01000002

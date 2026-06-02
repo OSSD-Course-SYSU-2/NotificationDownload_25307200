@@ -15,6 +15,8 @@
 
 import { Constants, RotatePosition, SliderMode, SliderSpeed, BackgroundWeather } from '../common/Constants';
 import { PanelComponent } from '../view/PanelComponent';
+import { mediaquery } from '@kit.ArkUI';
+import { display } from '@kit.ArkUI';
 
 // 彩带粒子接口
 interface ConfettiItem {
@@ -23,6 +25,9 @@ interface ConfettiItem {
   color: string;
   rotation: number;
 }
+
+// 断点类型
+type BreakpointType = 'sm' | 'md' | 'lg';
 
 @Entry
 @Component
@@ -37,171 +42,24 @@ struct SliderPage {
   @State private confettiItems: Array<ConfettiItem> = []; // 彩带粒子
   @State private showGoldenHalo: boolean = false; // 是否显示金色光晕
   @State private showRedHalo: boolean = false; // 是否显示红色光晕
+  @State private currentBreakpoint: BreakpointType = 'sm'; // 当前断点
+  @State private screenWidth: number = 360; // 屏幕宽度
+  @State private screenHeight: number = 800; // 屏幕高度
   private interval: number = Constants.INTERVAL;
   private comboTimer: number = -1; // 连击计时器
   private confettiTimer: number = -1; // 彩带动画计时器
+  private mediaQueryListener: mediaquery.MediaQueryListener | null = null;
 
   build() {
     Stack() {
-      // 主内容
-      Column() {
-        // 天气切换按钮行
-        Row() {
-          Text($r('app.string.weather_switch_title'))
-            .fontSize(Constants.FONT_SIZE)
-            .fontWeight(FontWeight.Medium)
-            .fontColor($r('app.color.font_color'))
-            .margin({ right: Constants.WEATHER_BUTTON_MARGIN })
-          
-          // 白天按钮
-          Button(this.getWeatherButtonText(BackgroundWeather.DAY))
-            .size({
-              width: Constants.WEATHER_BUTTON_SIZE,
-              height: Constants.WEATHER_BUTTON_SIZE
-            })
-            .backgroundColor(this.getWeatherButtonColor(BackgroundWeather.DAY))
-            .fontColor($r('app.color.weather_button_text_color'))
-            .fontSize(Constants.WEATHER_BUTTON_FONT_SIZE)
-            .fontWeight(FontWeight.Medium)
-            .borderRadius(Constants.WEATHER_BUTTON_RADIUS)
-            .margin({ right: Constants.WEATHER_BUTTON_MARGIN })
-            .onClick(() => {
-              this.switchWeather(BackgroundWeather.DAY);
-            })
-          
-          // 黄昏按钮
-          Button(this.getWeatherButtonText(BackgroundWeather.DUSK))
-            .size({
-              width: Constants.WEATHER_BUTTON_SIZE,
-              height: Constants.WEATHER_BUTTON_SIZE
-            })
-            .backgroundColor(this.getWeatherButtonColor(BackgroundWeather.DUSK))
-            .fontColor($r('app.color.weather_button_text_color'))
-            .fontSize(Constants.WEATHER_BUTTON_FONT_SIZE)
-            .fontWeight(FontWeight.Medium)
-            .borderRadius(Constants.WEATHER_BUTTON_RADIUS)
-            .margin({ right: Constants.WEATHER_BUTTON_MARGIN })
-            .onClick(() => {
-              this.switchWeather(BackgroundWeather.DUSK);
-            })
-          
-          // 夜晚按钮
-          Button(this.getWeatherButtonText(BackgroundWeather.NIGHT))
-            .size({
-              width: Constants.WEATHER_BUTTON_SIZE,
-              height: Constants.WEATHER_BUTTON_SIZE
-            })
-            .backgroundColor(this.getWeatherButtonColor(BackgroundWeather.NIGHT))
-            .fontColor($r('app.color.weather_button_text_color'))
-            .fontSize(Constants.WEATHER_BUTTON_FONT_SIZE)
-            .fontWeight(FontWeight.Medium)
-            .borderRadius(Constants.WEATHER_BUTTON_RADIUS)
-            .onClick(() => {
-              this.switchWeather(BackgroundWeather.NIGHT);
-            })
-        }
-        .justifyContent(FlexAlign.Center)
-        .margin({ top: Constants.WEATHER_ROW_MARGIN, bottom: Constants.WEATHER_ROW_MARGIN })
-        .width(Constants.PERCENTAGE_100)
-
-        // 分数和连击显示
-        Row() {
-          Text(`分数: ${this.score}`)
-            .fontSize(24)
-            .fontWeight(FontWeight.Bold)
-            .fontColor('#FFD700')
-            .margin({ right: 30 })
-          
-          Text(`连击: ${this.combo}`)
-            .fontSize(20)
-            .fontWeight(FontWeight.Medium)
-            .fontColor(this.combo > 0 ? '#FF4500' : '#FFFFFF')
-        }
-        .justifyContent(FlexAlign.Center)
-        .margin({ top: 10, bottom: 10 })
-        .width(Constants.PERCENTAGE_100)
-
-        // 风车图像（可点击）
-        Stack() {
-          Stack() {
-            Image($rawfile('windmill.png'))
-              .objectFit(ImageFit.Contain)
-              .height(Constants.IMAGE_SIZE)
-              .width(Constants.IMAGE_SIZE)
-              .rotate({
-                x: RotatePosition.X,
-                y: RotatePosition.Y,
-                z: RotatePosition.Z,
-                angle: this.angle
-              })
-              .scale({ x: this.imageSize, y: this.imageSize })
-              .shadow(
-                this.showGoldenHalo ? {
-                  radius: 30,
-                  color: '#FFFFD700',
-                  offsetX: 0,
-                  offsetY: 0
-                } : { radius: 0, color: Color.Transparent, offsetX: 0, offsetY: 0 }
-              )
-              .onClick(() => {
-                this.handleWindmillClick();
-              })
-          }
-          .width(Constants.IMAGE_SIZE)
-          .height(Constants.IMAGE_SIZE)
-          .shadow(
-            this.showRedHalo ? {
-              radius: 40,
-              color: '#FFFF0000',
-              offsetX: 0,
-              offsetY: 0
-            } : { radius: 0, color: Color.Transparent, offsetX: 0, offsetY: 0 }
-          )
-        }
-        .width(Constants.IMAGE_SIZE + 60)
-        .height(Constants.IMAGE_SIZE + 60)
-        Row().height(Constants.WEIGHT_BLANK_IMAGE)
-        PanelComponent({
-          mode: SliderMode.SPEED,
-          title: $r('app.string.speed_text'),
-          text: this.speed.toFixed(Constants.FRACTION_DIGITS),
-          callback: ((value: number, mode: SliderChangeMode) => {
-            this.speed = value;
-            clearInterval(this.interval);
-            this.speedChange();
-          }),
-          options: {
-            value: this.speed,
-            min: SliderSpeed.MIN,
-            max: SliderSpeed.MAX,
-            step: SliderSpeed.STEP,
-            style: SliderStyle.InSet
-          }
-        })
-        PanelComponent({
-          mode: SliderMode.SCALE,
-          title: $r('app.string.scale_text'),
-          text: this.imageSize.toFixed(Constants.FRACTION_DIGITS),
-          callback: ((value: number, mode: SliderChangeMode) => {
-            this.imageSize = value;
-          }),
-          options: {
-            value: this.imageSize,
-            min: Constants.MIN,
-            max: Constants.MAX,
-            step: Constants.STEP,
-            style: SliderStyle.InSet
-          }
-        })
-          .margin({
-            bottom: Constants.PANEL_MARGIN_BOTTOM,
-            top: Constants.PANEL_MARGIN_TOP
-          });
+      // 主内容 - 根据断点选择不同布局
+      if (this.currentBreakpoint === 'lg') {
+        // 大屏布局：左右分栏
+        this.buildLargeScreenLayout()
+      } else {
+        // 小屏和中屏布局：垂直排列
+        this.buildSmallScreenLayout()
       }
-      .justifyContent(FlexAlign.Start)
-      .height(Constants.PERCENTAGE_100)
-      .width(Constants.PERCENTAGE_100)
-      .backgroundColor(this.getBackgroundColor())
 
       // 彩带效果层（在主内容之上）
       ForEach(this.confettiItems, (item: ConfettiItem, index: number) => {
@@ -217,6 +75,265 @@ struct SliderPage {
     }
     .width(Constants.PERCENTAGE_100)
     .height(Constants.PERCENTAGE_100)
+  }
+
+  // 大屏布局（平板、2in1设备）
+  @Builder
+  buildLargeScreenLayout() {
+    Row() {
+      // 左侧：风车和控制面板
+      Column() {
+        // 天气切换按钮行
+        this.buildWeatherButtons()
+        
+        // 分数和连击显示
+        this.buildScoreDisplay()
+        
+        // 风车图像
+        this.buildWindmill()
+        
+        Row().height('5%')
+      }
+      .layoutWeight(1)
+      .justifyContent(FlexAlign.Start)
+      .padding({ left: 40, right: 20 })
+      
+      // 右侧：滑块控制面板
+      Column() {
+        PanelComponent({
+          mode: SliderMode.SPEED,
+          title: $r('app.string.speed_text'),
+          text: this.speed.toFixed(Constants.FRACTION_DIGITS),
+          callback: ((value: number, mode: SliderChangeMode) => {
+            this.speed = value;
+            clearInterval(this.interval);
+            this.speedChange();
+          }),
+          options: {
+            value: this.speed,
+            min: SliderSpeed.MIN,
+            max: SliderSpeed.MAX,
+            step: SliderSpeed.STEP,
+            style: SliderStyle.InSet
+          },
+          breakpoint: this.currentBreakpoint
+        })
+        
+        PanelComponent({
+          mode: SliderMode.SCALE,
+          title: $r('app.string.scale_text'),
+          text: this.imageSize.toFixed(Constants.FRACTION_DIGITS),
+          callback: ((value: number, mode: SliderChangeMode) => {
+            this.imageSize = value;
+          }),
+          options: {
+            value: this.imageSize,
+            min: Constants.MIN,
+            max: Constants.MAX,
+            step: Constants.STEP,
+            style: SliderStyle.InSet
+          },
+          breakpoint: this.currentBreakpoint
+        })
+          .margin({
+            bottom: Constants.PANEL_MARGIN_BOTTOM,
+            top: Constants.PANEL_MARGIN_TOP
+          });
+      }
+      .layoutWeight(1)
+      .justifyContent(FlexAlign.Center)
+      .padding({ left: 20, right: 40 })
+    }
+    .width(Constants.PERCENTAGE_100)
+    .height(Constants.PERCENTAGE_100)
+    .backgroundColor(this.getBackgroundColor())
+  }
+
+  // 小屏和中屏布局（手机）
+  @Builder
+  buildSmallScreenLayout() {
+    Column() {
+      // 天气切换按钮行
+      this.buildWeatherButtons()
+      
+      // 分数和连击显示
+      this.buildScoreDisplay()
+      
+      // 风车图像
+      this.buildWindmill()
+      
+      Row().height(Constants.WEIGHT_BLANK_IMAGE)
+      
+      PanelComponent({
+        mode: SliderMode.SPEED,
+        title: $r('app.string.speed_text'),
+        text: this.speed.toFixed(Constants.FRACTION_DIGITS),
+        callback: ((value: number, mode: SliderChangeMode) => {
+          this.speed = value;
+          clearInterval(this.interval);
+          this.speedChange();
+        }),
+        options: {
+          value: this.speed,
+          min: SliderSpeed.MIN,
+          max: SliderSpeed.MAX,
+          step: SliderSpeed.STEP,
+          style: SliderStyle.InSet
+        },
+        breakpoint: this.currentBreakpoint
+      })
+      
+      PanelComponent({
+        mode: SliderMode.SCALE,
+        title: $r('app.string.scale_text'),
+        text: this.imageSize.toFixed(Constants.FRACTION_DIGITS),
+        callback: ((value: number, mode: SliderChangeMode) => {
+          this.imageSize = value;
+        }),
+        options: {
+          value: this.imageSize,
+          min: Constants.MIN,
+          max: Constants.MAX,
+          step: Constants.STEP,
+          style: SliderStyle.InSet
+        },
+        breakpoint: this.currentBreakpoint
+      })
+        .margin({
+          bottom: Constants.PANEL_MARGIN_BOTTOM,
+          top: Constants.PANEL_MARGIN_TOP
+        });
+    }
+    .justifyContent(FlexAlign.Start)
+    .height(Constants.PERCENTAGE_100)
+    .width(Constants.PERCENTAGE_100)
+    .backgroundColor(this.getBackgroundColor())
+  }
+
+  // 天气切换按钮行
+  @Builder
+  buildWeatherButtons() {
+    Row() {
+      Text($r('app.string.weather_switch_title'))
+        .fontSize(this.getResponsiveFontSize(Constants.FONT_SIZE))
+        .fontWeight(FontWeight.Medium)
+        .fontColor($r('app.color.font_color'))
+        .margin({ right: this.getResponsiveSize(Constants.WEATHER_BUTTON_MARGIN) })
+      
+      // 白天按钮
+      Button(this.getWeatherButtonText(BackgroundWeather.DAY))
+        .size({
+          width: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE),
+          height: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE)
+        })
+        .backgroundColor(this.getWeatherButtonColor(BackgroundWeather.DAY))
+        .fontColor($r('app.color.weather_button_text_color'))
+        .fontSize(this.getResponsiveFontSize(Constants.WEATHER_BUTTON_FONT_SIZE))
+        .fontWeight(FontWeight.Medium)
+        .borderRadius(this.getResponsiveSize(Constants.WEATHER_BUTTON_RADIUS))
+        .margin({ right: this.getResponsiveSize(Constants.WEATHER_BUTTON_MARGIN) })
+        .onClick(() => {
+          this.switchWeather(BackgroundWeather.DAY);
+        })
+      
+      // 黄昏按钮
+      Button(this.getWeatherButtonText(BackgroundWeather.DUSK))
+        .size({
+          width: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE),
+          height: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE)
+        })
+        .backgroundColor(this.getWeatherButtonColor(BackgroundWeather.DUSK))
+        .fontColor($r('app.color.weather_button_text_color'))
+        .fontSize(this.getResponsiveFontSize(Constants.WEATHER_BUTTON_FONT_SIZE))
+        .fontWeight(FontWeight.Medium)
+        .borderRadius(this.getResponsiveSize(Constants.WEATHER_BUTTON_RADIUS))
+        .margin({ right: this.getResponsiveSize(Constants.WEATHER_BUTTON_MARGIN) })
+        .onClick(() => {
+          this.switchWeather(BackgroundWeather.DUSK);
+        })
+      
+      // 夜晚按钮
+      Button(this.getWeatherButtonText(BackgroundWeather.NIGHT))
+        .size({
+          width: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE),
+          height: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE)
+        })
+        .backgroundColor(this.getWeatherButtonColor(BackgroundWeather.NIGHT))
+        .fontColor($r('app.color.weather_button_text_color'))
+        .fontSize(this.getResponsiveFontSize(Constants.WEATHER_BUTTON_FONT_SIZE))
+        .fontWeight(FontWeight.Medium)
+        .borderRadius(this.getResponsiveSize(Constants.WEATHER_BUTTON_RADIUS))
+        .onClick(() => {
+          this.switchWeather(BackgroundWeather.NIGHT);
+        })
+    }
+    .justifyContent(FlexAlign.Center)
+    .margin({ top: this.getResponsiveSize(Constants.WEATHER_ROW_MARGIN), 
+              bottom: this.getResponsiveSize(Constants.WEATHER_ROW_MARGIN) })
+    .width(Constants.PERCENTAGE_100)
+  }
+
+  // 分数和连击显示
+  @Builder
+  buildScoreDisplay() {
+    Row() {
+      Text(`分数: ${this.score}`)
+        .fontSize(this.getResponsiveFontSize(24))
+        .fontWeight(FontWeight.Bold)
+        .fontColor('#FFD700')
+        .margin({ right: this.getResponsiveSize(30) })
+      
+      Text(`连击: ${this.combo}`)
+        .fontSize(this.getResponsiveFontSize(20))
+        .fontWeight(FontWeight.Medium)
+        .fontColor(this.combo > 0 ? '#FF4500' : '#FFFFFF')
+    }
+    .justifyContent(FlexAlign.Center)
+    .margin({ top: 10, bottom: 10 })
+    .width(Constants.PERCENTAGE_100)
+  }
+
+  // 风车图像（可点击）
+  @Builder
+  buildWindmill() {
+    Stack() {
+      Stack() {
+        Image($rawfile('windmill.png'))
+          .objectFit(ImageFit.Contain)
+          .height(this.getResponsiveSize(Constants.IMAGE_SIZE))
+          .width(this.getResponsiveSize(Constants.IMAGE_SIZE))
+          .rotate({
+            x: RotatePosition.X,
+            y: RotatePosition.Y,
+            z: RotatePosition.Z,
+            angle: this.angle
+          })
+          .scale({ x: this.imageSize, y: this.imageSize })
+          .shadow(
+            this.showGoldenHalo ? {
+              radius: 30,
+              color: '#FFFFD700',
+              offsetX: 0,
+              offsetY: 0
+            } : { radius: 0, color: Color.Transparent, offsetX: 0, offsetY: 0 }
+          )
+          .onClick(() => {
+            this.handleWindmillClick();
+          })
+      }
+      .width(this.getResponsiveSize(Constants.IMAGE_SIZE))
+      .height(this.getResponsiveSize(Constants.IMAGE_SIZE))
+      .shadow(
+        this.showRedHalo ? {
+          radius: 40,
+          color: '#FFFF0000',
+          offsetX: 0,
+          offsetY: 0
+        } : { radius: 0, color: Color.Transparent, offsetX: 0, offsetY: 0 }
+      )
+    }
+    .width(this.getResponsiveSize(Constants.IMAGE_SIZE) + 60)
+    .height(this.getResponsiveSize(Constants.IMAGE_SIZE) + 60)
   }
 
   speedChange(): void {
@@ -328,8 +445,8 @@ struct SliderPage {
     // 创建40个彩带粒子，分布在整个屏幕高度
     for (let i = 0; i < 40; i++) {
       const item: ConfettiItem = {
-        x: Math.random() * 360, // 全屏宽度随机位置
-        y: Math.random() * 800 - 100, // 从屏幕顶部到中部随机分布
+        x: Math.random() * this.screenWidth, // 使用实际屏幕宽度
+        y: Math.random() * this.screenHeight - 100, // 使用实际屏幕高度
         color: colors[Math.floor(Math.random() * colors.length)],
         rotation: Math.random() * 360
       };
@@ -350,7 +467,7 @@ struct SliderPage {
         spawnCount++;
         for (let i = 0; i < 3; i++) {
           const newItem: ConfettiItem = {
-            x: Math.random() * 360,
+            x: Math.random() * this.screenWidth, // 使用实际屏幕宽度
             y: -30 - Math.random() * 50,
             color: colors[Math.floor(Math.random() * colors.length)],
             rotation: Math.random() * 360
@@ -364,7 +481,7 @@ struct SliderPage {
         const oldItem = this.confettiItems[i];
         
         // 只更新还在屏幕内的粒子
-        if (oldItem.y < 850) {
+        if (oldItem.y < this.screenHeight + 50) { // 使用实际屏幕高度
           const newItem: ConfettiItem = {
             x: oldItem.x + Math.sin(frame * 0.15 + i * 0.5) * 5, // 正弦波左右摆动
             y: oldItem.y + 5 + Math.random() * 3, // 向下飘落
@@ -396,6 +513,89 @@ struct SliderPage {
     }
     if (this.confettiTimer !== -1) {
       clearTimeout(this.confettiTimer);
+    }
+    // 清理媒体查询监听
+    if (this.mediaQueryListener) {
+      this.mediaQueryListener.off('change');
+    }
+  }
+
+  // 页面显示时初始化
+  aboutToAppear(): void {
+    this.setupBreakpointListener();
+    this.updateScreenSize();
+  }
+
+  // 更新屏幕尺寸
+  private updateScreenSize(): void {
+    try {
+      const displayInfo = display.getDefaultDisplaySync();
+      this.screenWidth = displayInfo.width;
+      this.screenHeight = displayInfo.height;
+    } catch (error) {
+      console.error('Failed to get screen size: ' + JSON.stringify(error));
+    }
+  }
+
+  // 设置断点监听
+  private setupBreakpointListener(): void {
+    try {
+      // 监听不同断点
+      const smCondition: string = '(320vp<=width<600vp)';
+      const mdCondition: string = '(600vp<=width<840vp)';
+      const lgCondition: string = '(width>=840vp)';
+      
+      // 创建媒体查询监听器
+      this.mediaQueryListener = mediaquery.matchMediaSync(smCondition);
+      this.mediaQueryListener.on('change', (result: mediaquery.MediaQueryResult) => {
+        if (result.matches) {
+          this.currentBreakpoint = 'sm';
+        }
+      });
+      
+      const mdListener = mediaquery.matchMediaSync(mdCondition);
+      mdListener.on('change', (result: mediaquery.MediaQueryResult) => {
+        if (result.matches) {
+          this.currentBreakpoint = 'md';
+        }
+      });
+      
+      const lgListener = mediaquery.matchMediaSync(lgCondition);
+      lgListener.on('change', (result: mediaquery.MediaQueryResult) => {
+        if (result.matches) {
+          this.currentBreakpoint = 'lg';
+        }
+      });
+    } catch (error) {
+      console.error('Failed to setup breakpoint listener: ' + JSON.stringify(error));
+    }
+  }
+
+  // 根据断点获取响应式尺寸
+  private getResponsiveSize(baseSize: number): number {
+    switch (this.currentBreakpoint) {
+      case 'sm':
+        return baseSize;
+      case 'md':
+        return baseSize * 1.3;
+      case 'lg':
+        return baseSize * 1.6;
+      default:
+        return baseSize;
+    }
+  }
+
+  // 根据断点获取响应式字体大小
+  private getResponsiveFontSize(baseSize: number): number {
+    switch (this.currentBreakpoint) {
+      case 'sm':
+        return baseSize;
+      case 'md':
+        return baseSize * 1.2;
+      case 'lg':
+        return baseSize * 1.4;
+      default:
+        return baseSize;
     }
   }
 }

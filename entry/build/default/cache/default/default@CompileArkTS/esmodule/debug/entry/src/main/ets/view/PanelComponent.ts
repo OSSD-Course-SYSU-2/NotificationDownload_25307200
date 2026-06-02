@@ -7,8 +7,11 @@ interface PanelComponent_Params {
     mode?: SliderMode;
     options?: SliderOptions;
     callback?: (value: number, mode: SliderChangeMode) => void;
+    breakpoint?: BreakpointType;
 }
 import { Constants, SliderMode } from "@bundle:com.example.sliderexample/entry/ets/common/Constants";
+// 断点类型
+type BreakpointType = 'sm' | 'md' | 'lg';
 export class PanelComponent extends ViewPU {
     constructor(parent, params, __localStorage, elmtId = -1, paramsLambda = undefined, extraInfo) {
         super(parent, __localStorage, elmtId, extraInfo);
@@ -20,6 +23,7 @@ export class PanelComponent extends ViewPU {
         this.mode = undefined;
         this.options = undefined;
         this.callback = () => { };
+        this.breakpoint = 'sm';
         this.setInitiallyProvidedValue(params);
         this.finalizeConstruction();
     }
@@ -38,6 +42,9 @@ export class PanelComponent extends ViewPU {
         }
         if (params.callback !== undefined) {
             this.callback = params.callback;
+        }
+        if (params.breakpoint !== undefined) {
+            this.breakpoint = params.breakpoint;
         }
     }
     updateStateVars(params: PanelComponent_Params) {
@@ -62,6 +69,7 @@ export class PanelComponent extends ViewPU {
     private mode?: SliderMode;
     private options?: SliderOptions;
     private callback: (value: number, mode: SliderChangeMode) => void;
+    private breakpoint: BreakpointType;
     initialRender() {
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Column.create();
@@ -73,9 +81,9 @@ export class PanelComponent extends ViewPU {
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(this.title);
-            Text.width(Constants.PANEL_WIDTH);
+            Text.width(this.getPanelWidth());
             Text.padding({ left: Constants.TITLE_PADDING });
-            Text.fontSize(Constants.FONT_SIZE);
+            Text.fontSize(this.getResponsiveFontSize(Constants.FONT_SIZE));
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor({ "id": 16777224, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
             Text.margin({ left: Constants.TITLE_MARGIN_HORIZONTAL,
@@ -87,8 +95,8 @@ export class PanelComponent extends ViewPU {
             Column.justifyContent(FlexAlign.Center);
             Column.backgroundColor(Color.White);
             Column.borderRadius(Constants.PANEL_RADIUS);
-            Column.height(Constants.PANEL_HEIGHT);
-            Column.width(Constants.PANEL_WIDTH);
+            Column.height(this.getPanelHeight());
+            Column.width(this.getPanelWidth());
             Column.padding({ left: Constants.PANEL_PADDING,
                 right: Constants.PANEL_PADDING });
             Column.margin({ top: Constants.PANEL_MARGIN,
@@ -96,7 +104,7 @@ export class PanelComponent extends ViewPU {
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(this.text);
-            Text.fontSize(Constants.FONT_SIZE);
+            Text.fontSize(this.getResponsiveFontSize(Constants.FONT_SIZE));
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor({ "id": 16777224, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
             Text.margin({ bottom: Constants.SPEED_MARGIN_BOTTOM });
@@ -112,8 +120,8 @@ export class PanelComponent extends ViewPU {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Image.create({ "id": 0, "type": 30000, params: ['speedLow.png'], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
                         Image.objectFit(ImageFit.Contain);
-                        Image.height(Constants.PANEL_IMAGE_HEIGHT);
-                        Image.width(Constants.PANEL_IMAGE_WIDTH);
+                        Image.height(this.getResponsiveSize(Constants.PANEL_IMAGE_HEIGHT));
+                        Image.width(this.getResponsiveSize(Constants.PANEL_IMAGE_WIDTH));
                     }, Image);
                 });
             }
@@ -121,7 +129,7 @@ export class PanelComponent extends ViewPU {
                 this.ifElseBranchUpdateFunction(1, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(Constants.PANEL_HOLDER);
-                        Text.fontSize(Constants.PANEL_FONT_SIZE);
+                        Text.fontSize(this.getResponsiveFontSize(Constants.PANEL_FONT_SIZE));
                         Text.fontWeight(FontWeight.Medium);
                         Text.fontColor({ "id": 16777224, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
                         Text.margin({ bottom: Constants.SPEED_MARGIN_BOTTOM });
@@ -148,10 +156,8 @@ export class PanelComponent extends ViewPU {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Image.create({ "id": 0, "type": 30000, params: ['speed.png'], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
                         Image.objectFit(ImageFit.Contain);
-                        Image.height(Constants.PANEL_IMAGE_BIG_HEIGHT);
-                        Image.width(Constants.PANEL_IMAGE_BIG_WIDTH);
-                        Image.height(Constants.PANEL_IMAGE_BIG_HEIGHT);
-                        Image.width(Constants.PANEL_IMAGE_BIG_WIDTH);
+                        Image.height(this.getResponsiveSize(Constants.PANEL_IMAGE_BIG_HEIGHT));
+                        Image.width(this.getResponsiveSize(Constants.PANEL_IMAGE_BIG_WIDTH));
                     }, Image);
                 });
             }
@@ -159,7 +165,7 @@ export class PanelComponent extends ViewPU {
                 this.ifElseBranchUpdateFunction(1, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(Constants.PANEL_HOLDER);
-                        Text.fontSize(Constants.PANEL_END_FONT_SIZE);
+                        Text.fontSize(this.getResponsiveFontSize(Constants.PANEL_END_FONT_SIZE));
                         Text.fontWeight(FontWeight.Medium);
                         Text.fontColor({ "id": 16777224, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
                         Text.margin({ bottom: Constants.SPEED_MARGIN_BOTTOM });
@@ -172,6 +178,58 @@ export class PanelComponent extends ViewPU {
         Row.pop();
         Column.pop();
         Column.pop();
+    }
+    // 根据断点获取面板宽度
+    private getPanelWidth(): string | number {
+        switch (this.breakpoint) {
+            case 'sm':
+                return '96%';
+            case 'md':
+                return '85%';
+            case 'lg':
+                return '75%';
+            default:
+                return '96%';
+        }
+    }
+    // 根据断点获取面板高度
+    private getPanelHeight(): number {
+        switch (this.breakpoint) {
+            case 'sm':
+                return Constants.PANEL_HEIGHT;
+            case 'md':
+                return Constants.PANEL_HEIGHT * 1.3;
+            case 'lg':
+                return Constants.PANEL_HEIGHT * 1.6;
+            default:
+                return Constants.PANEL_HEIGHT;
+        }
+    }
+    // 根据断点获取响应式尺寸
+    private getResponsiveSize(baseSize: number): number {
+        switch (this.breakpoint) {
+            case 'sm':
+                return baseSize;
+            case 'md':
+                return baseSize * 1.3;
+            case 'lg':
+                return baseSize * 1.6;
+            default:
+                return baseSize;
+        }
+    }
+    // 根据断点获取响应式字体大小
+    private getResponsiveFontSize(baseSize: number): number {
+        switch (this.breakpoint) {
+            case 'sm':
+                return baseSize;
+            case 'md':
+                return baseSize * 1.2;
+            case 'lg':
+                return baseSize * 1.4;
+            default:
+                return baseSize;
+        }
     }
     rerender() {
         this.updateDirtyElements();

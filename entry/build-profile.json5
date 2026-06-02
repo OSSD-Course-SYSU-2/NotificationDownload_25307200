@@ -6,6 +6,14 @@
     {
       "name": "default",
       "runtimeOS": "HarmonyOS"
+    },
+    {
+      "name": "tablet",
+      "runtimeOS": "HarmonyOS"
+    },
+    {
+      "name": "2in1",
+      "runtimeOS": "HarmonyOS"
     }
   ]
 }

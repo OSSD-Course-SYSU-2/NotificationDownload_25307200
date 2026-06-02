@@ -1,4 +1,4 @@
-Ôr@Ÿªassertions¤code´customTransformCache¬dependencies¢id¤meta±moduleSideEffects¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies®transformFiles¨cacheAstÔrAÚ Íif (!("finalizeConstruction" in ViewPU.prototype)) {
+Ôr@Ÿªassertions¤code´customTransformCache¬dependencies¢id¤meta±moduleSideEffects¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies®transformFiles¨cacheAstÔrAÚ'yif (!("finalizeConstruction" in ViewPU.prototype)) {
     Reflect.set(ViewPU.prototype, "finalizeConstruction", () => { });
 }
 /*
@@ -27,6 +27,7 @@ export class PanelComponent extends ViewPU {
         this.mode = undefined;
         this.options = undefined;
         this.callback = () => { };
+        this.breakpoint = 'sm';
         this.setInitiallyProvidedValue(params);
         this.finalizeConstruction();
     }
@@ -45,6 +46,9 @@ export class PanelComponent extends ViewPU {
         }
         if (params.callback !== undefined) {
             this.callback = params.callback;
+        }
+        if (params.breakpoint !== undefined) {
+            this.breakpoint = params.breakpoint;
         }
     }
     updateStateVars(params) {
@@ -75,9 +79,9 @@ export class PanelComponent extends ViewPU {
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(this.title);
-            Text.width(Constants.PANEL_WIDTH);
+            Text.width(this.getPanelWidth());
             Text.padding({ left: Constants.TITLE_PADDING });
-            Text.fontSize(Constants.FONT_SIZE);
+            Text.fontSize(this.getResponsiveFontSize(Constants.FONT_SIZE));
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor({ "id": 16777224, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
             Text.margin({ left: Constants.TITLE_MARGIN_HORIZONTAL,
@@ -89,8 +93,8 @@ export class PanelComponent extends ViewPU {
             Column.justifyContent(FlexAlign.Center);
             Column.backgroundColor(Color.White);
             Column.borderRadius(Constants.PANEL_RADIUS);
-            Column.height(Constants.PANEL_HEIGHT);
-            Column.width(Constants.PANEL_WIDTH);
+            Column.height(this.getPanelHeight());
+            Column.width(this.getPanelWidth());
             Column.padding({ left: Constants.PANEL_PADDING,
                 right: Constants.PANEL_PADDING });
             Column.margin({ top: Constants.PANEL_MARGIN,
@@ -98,7 +102,7 @@ export class PanelComponent extends ViewPU {
         }, Column);
         this.observeComponentCreation2((elmtId, isInitialRender) => {
             Text.create(this.text);
-            Text.fontSize(Constants.FONT_SIZE);
+            Text.fontSize(this.getResponsiveFontSize(Constants.FONT_SIZE));
             Text.fontWeight(FontWeight.Medium);
             Text.fontColor({ "id": 16777224, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
             Text.margin({ bottom: Constants.SPEED_MARGIN_BOTTOM });
@@ -114,8 +118,8 @@ export class PanelComponent extends ViewPU {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Image.create({ "id": 0, "type": 30000, params: ['speedLow.png'], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
                         Image.objectFit(ImageFit.Contain);
-                        Image.height(Constants.PANEL_IMAGE_HEIGHT);
-                        Image.width(Constants.PANEL_IMAGE_WIDTH);
+                        Image.height(this.getResponsiveSize(Constants.PANEL_IMAGE_HEIGHT));
+                        Image.width(this.getResponsiveSize(Constants.PANEL_IMAGE_WIDTH));
                     }, Image);
                 });
             }
@@ -123,7 +127,7 @@ export class PanelComponent extends ViewPU {
                 this.ifElseBranchUpdateFunction(1, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(Constants.PANEL_HOLDER);
-                        Text.fontSize(Constants.PANEL_FONT_SIZE);
+                        Text.fontSize(this.getResponsiveFontSize(Constants.PANEL_FONT_SIZE));
                         Text.fontWeight(FontWeight.Medium);
                         Text.fontColor({ "id": 16777224, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
                         Text.margin({ bottom: Constants.SPEED_MARGIN_BOTTOM });
@@ -150,10 +154,8 @@ export class PanelComponent extends ViewPU {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Image.create({ "id": 0, "type": 30000, params: ['speed.png'], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
                         Image.objectFit(ImageFit.Contain);
-                        Image.height(Constants.PANEL_IMAGE_BIG_HEIGHT);
-                        Image.width(Constants.PANEL_IMAGE_BIG_WIDTH);
-                        Image.height(Constants.PANEL_IMAGE_BIG_HEIGHT);
-                        Image.width(Constants.PANEL_IMAGE_BIG_WIDTH);
+                        Image.height(this.getResponsiveSize(Constants.PANEL_IMAGE_BIG_HEIGHT));
+                        Image.width(this.getResponsiveSize(Constants.PANEL_IMAGE_BIG_WIDTH));
                     }, Image);
                 });
             }
@@ -161,7 +163,7 @@ export class PanelComponent extends ViewPU {
                 this.ifElseBranchUpdateFunction(1, () => {
                     this.observeComponentCreation2((elmtId, isInitialRender) => {
                         Text.create(Constants.PANEL_HOLDER);
-                        Text.fontSize(Constants.PANEL_END_FONT_SIZE);
+                        Text.fontSize(this.getResponsiveFontSize(Constants.PANEL_END_FONT_SIZE));
                         Text.fontWeight(FontWeight.Medium);
                         Text.fontColor({ "id": 16777224, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
                         Text.margin({ bottom: Constants.SPEED_MARGIN_BOTTOM });
@@ -175,11 +177,63 @@ export class PanelComponent extends ViewPU {
         Column.pop();
         Column.pop();
     }
+    // æ ¹æ®æ–­ç‚¹è·å–é¢æ¿å®½åº¦
+    getPanelWidth() {
+        switch (this.breakpoint) {
+            case 'sm':
+                return '96%';
+            case 'md':
+                return '85%';
+            case 'lg':
+                return '75%';
+            default:
+                return '96%';
+        }
+    }
+    // æ ¹æ®æ–­ç‚¹è·å–é¢æ¿é«˜åº¦
+    getPanelHeight() {
+        switch (this.breakpoint) {
+            case 'sm':
+                return Constants.PANEL_HEIGHT;
+            case 'md':
+                return Constants.PANEL_HEIGHT * 1.3;
+            case 'lg':
+                return Constants.PANEL_HEIGHT * 1.6;
+            default:
+                return Constants.PANEL_HEIGHT;
+        }
+    }
+    // æ ¹æ®æ–­ç‚¹è·å–å“åº”å¼å°ºå¯¸
+    getResponsiveSize(baseSize) {
+        switch (this.breakpoint) {
+            case 'sm':
+                return baseSize;
+            case 'md':
+                return baseSize * 1.3;
+            case 'lg':
+                return baseSize * 1.6;
+            default:
+                return baseSize;
+        }
+    }
+    // æ ¹æ®æ–­ç‚¹è·å–å“åº”å¼å­—ä½“å¤§å°
+    getResponsiveFontSize(baseSize) {
+        switch (this.breakpoint) {
+            case 'sm':
+                return baseSize;
+            case 'md':
+                return baseSize * 1.2;
+            case 'lg':
+                return baseSize * 1.4;
+            default:
+                return baseSize;
+        }
+    }
     rerender() {
         this.updateDirtyElements();
     }
 }
-//# sourceMappingURL=PanelComponent.js.mapÂ‘Ù1D:\Slider\entry\src\main\ets\common\Constants.etsÙ4D:\Slider\entry\src\main\ets\view\PanelComponent.etsÔrBœªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath§checker¬shouldEmitJs¥entryÃÂ¯D:\Slider\entry©D:\Slider¥entry¥1.0.0Ô  ‘ÔrC’²hostDependencyName®hostModuleName¶../view/PanelComponent¥entry¯D:\Slider\entryÔrDÜ ®¬getNodeCount²getIdentifierCount®getSymbolCount¬getTypeCountµgetInstantiationCountµgetRelationCacheSizes±isUndefinedSymbol±isArgumentsSymbol¯isUnknownSymbol¯getMergedSymbol®getDiagnostics´getGlobalDiagnostics´getRecursionIdentity¶getUnmatchedProperties¹getTypeOfSymbolAtLocation¯getTypeOfSymbolÙ(getSymbolsOfParameterPropertyDeclaration·getDeclaredTypeOfSymbol³getPropertiesOfType±getPropertyOfTypeÙ"getPrivateIdentifierPropertyOfType·getTypeOfPropertyOfType²getIndexInfoOfType³getIndexInfosOfTypeºgetIndexInfosOfIndexSymbol³getSignaturesOfType²getIndexTypeOfType¬getIndexType¬getBaseTypes¸getBaseTypeOfLiteralType®getWidenedType³getTypeFromTypeNode°getParameterTypeÙ$getParameterIdentifierNameAtPosition¸getPromisedTypeOfPromise®getAwaitedType¸getReturnTypeOfSignature®isNullableType¯getNullableType²getNonNullableType²getNonOptionalType°getTypeArguments®typeToTypeNodeÙ$indexInfoToIndexSignatureDeclaration¿signatureToSignatureDeclaration²symbolToEntityName²symbolToExpression¬symbolToNodeÙ!symbolToTypeParameterDeclarations¼symbolToParameterDeclarationºtypeParameterToDeclaration±getSymbolsInScope³getSymbolAtLocation·getIndexInfosAtLocationÙ!getShorthandAssignmentValueSymbolÙ#getExportSpecifierLocalTargetSymbol·getExportSymbolOfSymbol±getTypeAtLocationºgetTypeAtLocationForLinterÙ tryGetTypeAtLocationWithoutCheckºgetTypeOfAssignmentPatternÙ*getPropertySymbolOfDestructuringAssignment±signatureToString¬typeToString®symbolToStringµtypePredicateToString®writeSignature©writeType«writeSymbol²writeTypePredicate¼getAugmentedPropertiesOfType®getRootSymbols²getSymbolOfExpando±getContextualTypeÙ(getContextualTypeForObjectLiteralElementÙ#getContextualTypeForArgumentAtIndexÙ getContextualTypeForJsxAttribute²isContextSensitiveÙ!getTypeOfPropertyOfContextualTypeµgetFullyQualifiedNameÙ#tryGetResolvedSignatureWithoutCheck´getResolvedSignatureÙ/getResolvedSignatureForStringLiteralCompletionsÙ$getResolvedSignatureForSignatureHelpµgetExpandedParameters¹hasEffectiveRestParameterºcontainsArgumentsReference°getConstantValueµisValidPropertyAccessÙ#isValidPropertyAccessForCompletions»getSignatureFromDeclarationºisImplementationOfOverload¹getImmediateAliasedSymbol°getAliasedSymbol¯getEmitResolver²getExportsOfModule¿getExportsAndPropertiesOfModuleÙ forEachExportAndPropertyOfModule¯getSymbolWalker±getAmbientModules¹getJsxIntrinsicTagNamesAt³isOptionalParameter»tryGetMemberInModuleExportsÙ(tryGetMemberInModuleExportsAndProperties´tryFindAmbientModuleÙ(tryFindAmbientModuleWithoutAugmentations¯getApparentType¬getUnionType²isTypeAssignableTo³createAnonymousType¯createSignature¬createSymbol¯createIndexInfoªgetAnyType­getStringType­getNumberType±createPromiseType¯createArrayType¹getElementTypeOfArrayType®getBooleanType¬getFalseType«getTrueType«getVoidType°getUndefinedType«getNullType¯getESSymbolType¬getNeverType¯getOptionalType®getPromiseType²getPromiseLikeType´getAsyncIterableType²isSymbolAccessible«isArrayType«isTupleType¯isArrayLikeTypeÙ#isTypeInvalidDueToUnionDiscriminantºgetExactOptionalProperties¿getAllPossiblePropertiesOfTypesÙ(getSuggestedSymbolForNonexistentPropertyÙ#getSuggestionForNonexistentPropertyÙ,getSuggestedSymbolForNonexistentJSXAttributeÙ&getSuggestedSymbolForNonexistentSymbolÙ!getSuggestionForNonexistentSymbolÙ&getSuggestedSymbolForNonexistentModuleÙ!getSuggestionForNonexistentExportÙ+getSuggestedSymbolForNonexistentClassMember·getBaseConstraintOfType»getDefaultFromTypeParameter«resolveName¯getJsxNamespaceµgetJsxFragmentFactory¸getAccessibleSymbolChain»getTypePredicateOfSignature¹resolveExternalModuleName»resolveExternalModuleSymbol°tryGetThisTypeAt¹getTypeArgumentConstraint¸getSuggestionDiagnostics¸runWithCancellationTokenÙ3getLocalTypeParametersOfClassOrInterfaceOrTypeAlias´isDeclarationVisible´isPropertyAccessible»getTypeOnlyAliasDeclaration¿getMemberOverrideModifierStatusÙ!isTypeParameterPossiblyReferenced²getConstEnumRelate´clearConstEnumRelateµdeleteConstEnumRelateÙ$getTypeArgumentsForResolvedSignatureµgetCheckedSourceFilesÙ"collectHaveTsNoCheckFilesForLinter·clearQualifiedNameCache®isStaticRecord²isStaticSourceFileÔ  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  ÃÃÚh/*
+//# sourceMappingURL=PanelComponent.js.mapÂ‘Ù1D:\Slider\entry\src\main\ets\common\Constants.etsÙ4D:\Slider\entry\src\main\ets\view\PanelComponent.etsÔrBœªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath§checker¬shouldEmitJs¥entryÃÂ¯D:\Slider\entry©D:\Slider¥entry¥1.0.0Ô  ‘ÔrC’²hostDependencyName®hostModuleName¶../view/PanelComponent¥entry¯D:\Slider\entryÔrDÜ ®¬getNodeCount²getIdentifierCount®getSymbolCount¬getTypeCountµgetInstantiationCountµgetRelationCacheSizes±isUndefinedSymbol±isArgumentsSymbol¯isUnknownSymbol¯getMergedSymbol®getDiagnostics´getGlobalDiagnostics´getRecursionIdentity¶getUnmatchedProperties¹getTypeOfSymbolAtLocation¯getTypeOfSymbolÙ(getSymbolsOfParameterPropertyDeclaration·getDeclaredTypeOfSymbol³getPropertiesOfType±getPropertyOfTypeÙ"getPrivateIdentifierPropertyOfType·getTypeOfPropertyOfType²getIndexInfoOfType³getIndexInfosOfTypeºgetIndexInfosOfIndexSymbol³getSignaturesOfType²getIndexTypeOfType¬getIndexType¬getBaseTypes¸getBaseTypeOfLiteralType®getWidenedType³getTypeFromTypeNode°getParameterTypeÙ$getParameterIdentifierNameAtPosition¸getPromisedTypeOfPromise®getAwaitedType¸getReturnTypeOfSignature®isNullableType¯getNullableType²getNonNullableType²getNonOptionalType°getTypeArguments®typeToTypeNodeÙ$indexInfoToIndexSignatureDeclaration¿signatureToSignatureDeclaration²symbolToEntityName²symbolToExpression¬symbolToNodeÙ!symbolToTypeParameterDeclarations¼symbolToParameterDeclarationºtypeParameterToDeclaration±getSymbolsInScope³getSymbolAtLocation·getIndexInfosAtLocationÙ!getShorthandAssignmentValueSymbolÙ#getExportSpecifierLocalTargetSymbol·getExportSymbolOfSymbol±getTypeAtLocationºgetTypeAtLocationForLinterÙ tryGetTypeAtLocationWithoutCheckºgetTypeOfAssignmentPatternÙ*getPropertySymbolOfDestructuringAssignment±signatureToString¬typeToString®symbolToStringµtypePredicateToString®writeSignature©writeType«writeSymbol²writeTypePredicate¼getAugmentedPropertiesOfType®getRootSymbols²getSymbolOfExpando±getContextualTypeÙ(getContextualTypeForObjectLiteralElementÙ#getContextualTypeForArgumentAtIndexÙ getContextualTypeForJsxAttribute²isContextSensitiveÙ!getTypeOfPropertyOfContextualTypeµgetFullyQualifiedNameÙ#tryGetResolvedSignatureWithoutCheck´getResolvedSignatureÙ/getResolvedSignatureForStringLiteralCompletionsÙ$getResolvedSignatureForSignatureHelpµgetExpandedParameters¹hasEffectiveRestParameterºcontainsArgumentsReference°getConstantValueµisValidPropertyAccessÙ#isValidPropertyAccessForCompletions»getSignatureFromDeclarationºisImplementationOfOverload¹getImmediateAliasedSymbol°getAliasedSymbol¯getEmitResolver²getExportsOfModule¿getExportsAndPropertiesOfModuleÙ forEachExportAndPropertyOfModule¯getSymbolWalker±getAmbientModules¹getJsxIntrinsicTagNamesAt³isOptionalParameter»tryGetMemberInModuleExportsÙ(tryGetMemberInModuleExportsAndProperties´tryFindAmbientModuleÙ(tryFindAmbientModuleWithoutAugmentations¯getApparentType¬getUnionType²isTypeAssignableTo³createAnonymousType¯createSignature¬createSymbol¯createIndexInfoªgetAnyType­getStringType­getNumberType±createPromiseType¯createArrayType¹getElementTypeOfArrayType®getBooleanType¬getFalseType«getTrueType«getVoidType°getUndefinedType«getNullType¯getESSymbolType¬getNeverType¯getOptionalType®getPromiseType²getPromiseLikeType´getAsyncIterableType²isSymbolAccessible«isArrayType«isTupleType¯isArrayLikeTypeÙ#isTypeInvalidDueToUnionDiscriminantºgetExactOptionalProperties¿getAllPossiblePropertiesOfTypesÙ(getSuggestedSymbolForNonexistentPropertyÙ#getSuggestionForNonexistentPropertyÙ,getSuggestedSymbolForNonexistentJSXAttributeÙ&getSuggestedSymbolForNonexistentSymbolÙ!getSuggestionForNonexistentSymbolÙ&getSuggestedSymbolForNonexistentModuleÙ!getSuggestionForNonexistentExportÙ+getSuggestedSymbolForNonexistentClassMember·getBaseConstraintOfType»getDefaultFromTypeParameter«resolveName¯getJsxNamespaceµgetJsxFragmentFactory¸getAccessibleSymbolChain»getTypePredicateOfSignature¹resolveExternalModuleName»resolveExternalModuleSymbol°tryGetThisTypeAt¹getTypeArgumentConstraint¸getSuggestionDiagnostics¸runWithCancellationTokenÙ3getLocalTypeParametersOfClassOrInterfaceOrTypeAlias´isDeclarationVisible´isPropertyAccessible»getTypeOnlyAliasDeclaration¿getMemberOverrideModifierStatusÙ!isTypeParameterPossiblyReferenced²getConstEnumRelate´clearConstEnumRelateµdeleteConstEnumRelateÙ$getTypeArgumentsForResolvedSignatureµgetCheckedSourceFilesÙ"collectHaveTsNoCheckFilesForLinter·clearQualifiedNameCache®isStaticRecord²isStaticSourceFileÔ  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  ÃÃÚ!/*
  * Copyright (c) 2021 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -196,6 +250,9 @@ export class PanelComponent extends ViewPU {
 
 import { Constants, SliderMode } from '../common/Constants';
 
+// æ–­ç‚¹ç±»å‹
+type BreakpointType = 'sm' | 'md' | 'lg';
+
 @Component
 export struct PanelComponent {
   @Prop text: string = '';
@@ -203,20 +260,21 @@ export struct PanelComponent {
   private mode?: SliderMode;
   private options?: SliderOptions;
   private callback: (value: number, mode: SliderChangeMode) => void = () => {};
+  private breakpoint: BreakpointType = 'sm';
 
   build() {
     Column() {
       Text(this.title)
-        .width(Constants.PANEL_WIDTH)
+        .width(this.getPanelWidth())
         .padding({ left: Constants.TITLE_PADDING })
-        .fontSize(Constants.FONT_SIZE)
+        .fontSize(this.getResponsiveFontSize(Constants.FONT_SIZE))
         .fontWeight(FontWeight.Medium)
         .fontColor($r('app.color.font_color'))
         .margin({ left: Constants.TITLE_MARGIN_HORIZONTAL,
           right: Constants.TITLE_MARGIN_HORIZONTAL })
       Column() {
         Text(this.text)
-          .fontSize(Constants.FONT_SIZE)
+          .fontSize(this.getResponsiveFontSize(Constants.FONT_SIZE))
           .fontWeight(FontWeight.Medium)
           .fontColor($r('app.color.font_color'))
           .margin({ bottom: Constants.SPEED_MARGIN_BOTTOM })
@@ -224,11 +282,11 @@ export struct PanelComponent {
           if (this.mode === SliderMode.SPEED) {
             Image($rawfile('speedLow.png'))
               .objectFit(ImageFit.Contain)
-              .height(Constants.PANEL_IMAGE_HEIGHT)
-              .width(Constants.PANEL_IMAGE_WIDTH)
+              .height(this.getResponsiveSize(Constants.PANEL_IMAGE_HEIGHT))
+              .width(this.getResponsiveSize(Constants.PANEL_IMAGE_WIDTH))
           } else {
             Text(Constants.PANEL_HOLDER)
-              .fontSize(Constants.PANEL_FONT_SIZE)
+              .fontSize(this.getResponsiveFontSize(Constants.PANEL_FONT_SIZE))
               .fontWeight(FontWeight.Medium)
               .fontColor($r('app.color.font_color'))
               .margin({ bottom: Constants.SPEED_MARGIN_BOTTOM })
@@ -246,13 +304,11 @@ export struct PanelComponent {
           if (this.mode === SliderMode.SPEED) {
             Image($rawfile('speed.png'))
               .objectFit(ImageFit.Contain)
-              .height(Constants.PANEL_IMAGE_BIG_HEIGHT)
-              .width(Constants.PANEL_IMAGE_BIG_WIDTH)
-              .height(Constants.PANEL_IMAGE_BIG_HEIGHT)
-              .width(Constants.PANEL_IMAGE_BIG_WIDTH)
+              .height(this.getResponsiveSize(Constants.PANEL_IMAGE_BIG_HEIGHT))
+              .width(this.getResponsiveSize(Constants.PANEL_IMAGE_BIG_WIDTH))
           } else {
             Text(Constants.PANEL_HOLDER)
-              .fontSize(Constants.PANEL_END_FONT_SIZE)
+              .fontSize(this.getResponsiveFontSize(Constants.PANEL_END_FONT_SIZE))
               .fontWeight(FontWeight.Medium)
               .fontColor($r('app.color.font_color'))
               .margin({ bottom: Constants.SPEED_MARGIN_BOTTOM })
@@ -263,8 +319,8 @@ export struct PanelComponent {
       .justifyContent(FlexAlign.Center)
       .backgroundColor(Color.White)
       .borderRadius(Constants.PANEL_RADIUS)
-      .height(Constants.PANEL_HEIGHT)
-      .width(Constants.PANEL_WIDTH)
+      .height(this.getPanelHeight())
+      .width(this.getPanelWidth())
       .padding({ left: Constants.PANEL_PADDING,
         right: Constants.PANEL_PADDING })
       .margin({ top: Constants.PANEL_MARGIN,
@@ -276,114 +332,174 @@ export struct PanelComponent {
     .alignItems(HorizontalAlign.Center)
     .justifyContent(FlexAlign.Center)
   }
-}ÀÔrE‘³../common/ConstantsÔrF—ªassertions¨external¢id¤meta±moduleSideEffectsªresolvedByµsyntheticNamedExportsAÂÙ1D:\Slider\entry\src\main\ets\common\Constants.etsAÃªoh-resolveÂ“ÔrG–§version¤fileªsourceRoot§sources¥names¨mappings±PanelComponent.js ‘²PanelComponent.etsÜ ±‘”    ‘” š”   ” ”	 	” ” ” ”   ”& &”; ;”< <””   ” ” ” ‘”  •” ÌF” ÌI” ÌK”  ÌM”! ÌN‘” <’” ” ’”! ”% ’” ” ’” ” ‘” ’” ” 
-›” ” 
-” Ì[” Ì[” Ì[” Ì[”! Ì[”# Ì[”, Ì[”- Ì[”: Ì[,—” Ì\” Ì\” Ì\”  Ì\”! Ì\”. Ì\$”0 Ì\&˜” ” 
-” Ì]” Ì]
-” Ì]”" Ì]”# Ì]”1 Ì]#˜” ” 
-” Ì^” Ì^” Ì^”- Ì^”. Ì^ ”4 Ì^&˜” ” 
-” Ì_”! Ì_”" Ì_”+ Ì_”, Ì_”2 Ì_$–” ” 
-” ” ” ”" ˜” ” 
-” 	” ” ”  ”! ”, $œ” ” 
-” 	” ” ” ” ”! ”* "”+ #”8 0”: 2˜” ” 
-” 	” ” ”# ”$ ”- %˜” ” 
-” 	” ” ”& ”' ”- %”” ” 
-”  	”  ›” ” 
-” !	” !” !” !” !”  !”) !!”* !"”ÌA !9—” "
-” "” "”  "”! "”8 "2”: "4’” ” 
-’” #” #˜” #” #” ÌQ”! ÌQ”" ÌQ”+ ÌQ”, ÌQ ”2 ÌQ&˜” #” #” ÌR”" ÌR”# ÌR”( ÌR”) ÌR”. ÌR"˜” #” #” ÌS” ÌS”  ÌS”) ÌS”* ÌS”6 ÌS*˜” #” #” ÌT” ÌT” ÌT”# ÌT”$ ÌT”0 ÌT$˜” #” #” ÌU” ÌU” ÌU”" ÌU”# ÌU”. ÌU"›” #” #” ÌV” ÌV” ÌV” ÌV”! ÌV”# ÌV”, ÌV ”- ÌV!”: ÌV.—” ÌW” ÌW” ÌW”  ÌW”! ÌW”. ÌW&”0 ÌW(›” #” #” ÌX” ÌX” ÌX” ÌX” ÌX”! ÌX”* ÌX”+ ÌX”7 ÌX+—” ÌY” ÌY” ÌY”! ÌY”" ÌY”. ÌY&”0 ÌY(–” $” $” $” $” $”! $˜” $” $” %” %” %”# %”$ %”- %'˜” $” $” &” &” &”& & ”' &!”- &'”” $” $” '” 'œ” $” $” (” (” (” (”  (”" (”+ (%”, (&”? (9”ÌA (;’” $” $’” )” )š” *
-” *” *” *” *” *”( *&”) *'”. *,”0 *.”” +” +”ÌH +”ÌV +)˜” +” +” ,”' ,”( ,”0 ,!”1 ,"”8 ,)˜” +” +” -”$ -”% -”. -”/ - ”ÌA -2˜” +” +” .”# .”$ .”- .”. .”? .0‘” /‘” /–” 0” 0”$ 0”- 0”. 0”: 0'˜” 0” 0” 1”% 1”& 1”/ 1!”0 1"”? 11˜” 0” 0” 2”' 2”( 2”2 2$”3 2%”9 2+”” 0” 0” 3”& 3œ” 0” 0” 4”# 4”$ 4”& 4”, 4”. 4 ”7 4)”8 4*”ÌK 4=”ÌM 4?’” 0” 0‘” 5–” 7
-” 7” 7” 7” 7”& 7˜” 7
-” 7” 8” 8”  8”) 8#”* 8$”7 81˜” 7
-” 7” 9”  9”! 9”* 9$”+ 9%”6 90›” 7
-” 7” :” :” :” :”" :$”$ :&”( :<”* :>”, :Ì@š” ;” ;” ;” ;” ;”# ;!”% ;#”) ;'”* ;(”+ ;)’” <” <›” 7
-” 7” =” =” =” =”  =”" =”+ =%”, =&”ÌD =>—” >” >” >”  >”! >”9 >7”; >9š” Ì@
-” Ì@” Ì@” Ì@” Ì@” Ì@”( Ì@&”) Ì@'”. Ì@,”0 Ì@.”” ÌA” ÌA”ÌH ÌA”ÌS ÌA&˜” ÌA” ÌA” ÌB”' ÌB”( ÌB”0 ÌB!”1 ÌB"”8 ÌB)˜” ÌA” ÌA” ÌC”$ ÌC”% ÌC”. ÌC”/ ÌC ”ÌE ÌC6˜” ÌA” ÌA” ÌD”# ÌD”$ ÌD”- ÌD”. ÌD”ÌC ÌD4˜” ÌA” ÌA” ÌE”$ ÌE”% ÌE”. ÌE”/ ÌE ”ÌE ÌE6˜” ÌA” ÌA” ÌF”# ÌF”$ ÌF”- ÌF”. ÌF”ÌC ÌF4‘” ÌG‘” ÌG–” ÌH” ÌH”$ ÌH”- ÌH”. ÌH”: ÌH'˜” ÌH” ÌH” ÌI”% ÌI”& ÌI”/ ÌI!”0 ÌI"”ÌC ÌI5˜” ÌH” ÌH” ÌJ”' ÌJ”( ÌJ”2 ÌJ$”3 ÌJ%”9 ÌJ+”” ÌH” ÌH” ÌK”& ÌKœ” ÌH” ÌH” ÌL”# ÌL”$ ÌL”& ÌL”, ÌL”. ÌL ”7 ÌL)”8 ÌL*”ÌK ÌL=”ÌM ÌL?’” ÌH” ÌH‘” ÌM’” )” )’” #” #’” ” 
-‘” Ì`ÔrH–§version¤file§sources®sourcesContent¥names¨mappingsÀ‘À‘ÀÜ ¶‘”    ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”  	 ‘”  
- ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”    ‘”  ! ‘”  " ‘”  # ‘”  $ ‘”  % ‘”  & ‘”  ' ‘”  ( ‘”  ) ‘”  * ‘”  + ‘”  , ‘”  - ‘”  . ‘”  / ‘”  0 ‘”  1 ‘”  2 ‘”  3 ‘”  4 ‘”  5 ‘”  6 ‘”  7 ‘”  8 ‘”  9 ‘”  : ‘”  ; ‘”  < ‘”  = ‘”  > ‘”  ? ‘”  Ì@ ‘”  ÌA ‘”  ÌB ‘”  ÌC ‘”  ÌD ‘”  ÌE ‘”  ÌF ‘”  ÌG ‘”  ÌH ‘”  ÌI ‘”  ÌJ ‘”  ÌK ‘”  ÌL ‘”  ÌM ‘”  ÌN ‘”  ÌO ‘”  ÌP ‘”  ÌQ ‘”  ÌR ‘”  ÌS ‘”  ÌT ‘”  ÌU ‘”  ÌV ‘”  ÌW ‘”  ÌX ‘”  ÌY ‘”  ÌZ ‘”  Ì[ ‘”  Ì\ ‘”  Ì] ‘”  Ì^ ‘”  Ì_ ‘”  Ì` ‘”  Ìa ‘”  Ìb ‘”  Ìc ‘”  Ìd ‘”  Ìe ‘”  Ìf ‘”  Ìg ‘”  Ìh ‘”  Ìi ‘”  Ìj ‘”  Ìk ‘”  Ìl ‘”  Ìm ‘”  Ìn ‘”  Ìo ‘”  Ìp ‘”  Ìq ‘”  Ìr ‘”  Ìs ‘”  Ìt ‘”  Ìu ‘”  Ìv ‘”  Ìw ‘”  Ìx ‘”  Ìy ‘”  Ìz ‘”  Ì{ ‘”  Ì| ‘”  Ì} ‘”  Ì~ ‘”  Ì ‘”  Ì€ ‘”  Ì ‘”  Ì‚ ‘”  Ìƒ ‘”  Ì„ ‘”  Ì… ‘”  Ì† ‘”  Ì‡ ‘”  Ìˆ ‘”  Ì‰ ‘”  ÌŠ ‘”  Ì‹ ‘”  ÌŒ ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì‘ ‘”  Ì’ ‘”  Ì“ ‘”  Ì” ‘”  Ì• ‘”  Ì– ‘”  Ì— ‘”  Ì˜ ‘”  Ì™ ‘”  Ìš ‘”  Ì› ‘”  Ìœ ‘”  Ì ‘”  Ì ‘”  ÌŸ ‘”  Ì  ‘”  Ì¡ ‘”  Ì¢ ‘”  Ì£ ‘”  Ì¤ ‘”  Ì¥ ‘”  Ì¦ ‘”  Ì§ ‘”  Ì¨ ‘”  Ì© ‘”  Ìª ‘”  Ì« ‘”  Ì¬ ‘”  Ì­ ‘”  Ì® ‘”  Ì¯ ‘”  Ì° ‘”  Ì± ‘”  Ì² ‘”  Ì³ ‘”  Ì´ ‘”  Ìµ ÔrI’§missing¦pluginÃ¦genAbcÂÔ  ÔrJ”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache‘ÔrK–¤type¥start£end«declarationªspecifiers¦source¶ExportNamedDeclarationÍ,Í ¡ÔrL–¤type¥start£end¢idªsuperClass¤body°ClassDeclarationÍ3Í ¡ÔrM”¤type¥start£end¤nameªIdentifierÍ9ÍG®PanelComponentMªIdentifierÍPÍV¦ViewPUÔrN”¤type¥start£end¤body©ClassBodyÍWÍ ¡™ÔrO˜¤type¥start£end¦static¨computed£key¤kind¥value°MethodDefinitionÍ^Í¤ÂÂMªIdentifierÍ^Íi«constructor«constructorÔrP™¤type¥start£end¢idªexpression©generator¥async¦params¤body²FunctionExpressionÍiÍ¤ÀÂÂÂ–MªIdentifierÍjÍp¦parentMªIdentifierÍrÍx¦paramsMªIdentifierÍzÍˆ®__localStorageÔrQ•¤type¥start£end¤left¥right±AssignmentPatternÍŠÍ•MªIdentifierÍŠÍ¦elmtIdÔrR–¤type¥start£end¨operator¦prefix¨argument¯UnaryExpressionÍ“Í•¡-ÃÔrS•¤type¥start£end¥value£raw§LiteralÍ”Í•¡1Q±AssignmentPatternÍ—Í¯MªIdentifierÍ—Í£¬paramsLambdaMªIdentifierÍ¦Í¯©undefinedMªIdentifierÍ±Íº©extraInfoN®BlockStatementÍ¼Í¤™ÔrT”¤type¥start£endªexpression³ExpressionStatementÍÇÍøÔrU–¤type¥start£end¦callee©arguments¨optional®CallExpressionÍÇÍ÷ÔrV“¤type¥start£end¥SuperÍÇÍÌ”MªIdentifierÍÍÍÓ¦parentMªIdentifierÍÕÍã®__localStorageMªIdentifierÍåÍë¦elmtIdMªIdentifierÍíÍö©extraInfoÂÔrW–¤type¥start£end¤testªconsequent©alternate«IfStatementÍÍiÔrX–¤type¥start£end¤left¨operator¥right°BinaryExpressionÍÍ(R¯UnaryExpressionÍÍ¦typeofÃMªIdentifierÍÍ¬paramsLambda£===S§LiteralÍÍ(¨functionª"function"N®BlockStatementÍ*Íi‘T³ExpressionStatementÍ9Í^ÔrY–¤type¥start£end¨operator¤left¥right´AssignmentExpressionÍ9Í]¡=ÔrZ—¤type¥start£end¦object¨property¨computed¨optional°MemberExpressionÍ9ÍNV®ThisExpressionÍ9Í=MªIdentifierÍ>ÍN°paramsGenerator_ÂÂMªIdentifierÍQÍ]¬paramsLambdaÀT³ExpressionStatementÍsÍ¾Y´AssignmentExpressionÍsÍ½¡=Z°MemberExpressionÍsÍ~V®ThisExpressionÍsÍwMªIdentifierÍxÍ~¦__textÂÂÔr[•¤type¥start£end¦callee©arguments­NewExpressionÍÍ½MªIdentifierÍ…Í¢½SynchedPropertySimpleOneWayPU“Z°MemberExpressionÍ£Í®MªIdentifierÍ£Í©¦paramsMªIdentifierÍªÍ®¤textÂÂV®ThisExpressionÍ°Í´S§LiteralÍ¶Í¼¤text¦"text"T³ExpressionStatementÍÈÍßY´AssignmentExpressionÍÈÍŞ¡=Z°MemberExpressionÍÈÍÒV®ThisExpressionÍÈÍÌMªIdentifierÍÍÍÒ¥titleÂÂMªIdentifierÍÕÍŞ©undefinedT³ExpressionStatementÍéÍÿY´AssignmentExpressionÍéÍş¡=Z°MemberExpressionÍéÍòV®ThisExpressionÍéÍíMªIdentifierÍîÍò¤modeÂÂMªIdentifierÍõÍş©undefinedT³ExpressionStatementÍ	Í"Y´AssignmentExpressionÍ	Í!¡=Z°MemberExpressionÍ	ÍV®ThisExpressionÍ	ÍMªIdentifierÍÍ§optionsÂÂMªIdentifierÍÍ!©undefinedT³ExpressionStatementÍ,ÍFY´AssignmentExpressionÍ,ÍE¡=Z°MemberExpressionÍ,Í9V®ThisExpressionÍ,Í0MªIdentifierÍ1Í9¨callbackÂÂP·ArrowFunctionExpressionÍ<ÍEÀÂÂÂN®BlockStatementÍBÍET³ExpressionStatementÍPÍwU®CallExpressionÍPÍvZ°MemberExpressionÍPÍnV®ThisExpressionÍPÍTMªIdentifierÍUÍn¹setInitiallyProvidedValueÂÂ‘MªIdentifierÍoÍu¦paramsÂT³ExpressionStatementÍÍU®CallExpressionÍÍœZ°MemberExpressionÍÍšV®ThisExpressionÍÍ…MªIdentifierÍ†Íš´finalizeConstructionÂÂÂO°MethodDefinitionÍªÍ¯ÂÂMªIdentifierÍªÍÃ¹setInitiallyProvidedValue¦methodP²FunctionExpressionÍÃÍ¯ÀÂÂÂ‘MªIdentifierÍÄÍÊ¦paramsN®BlockStatementÍÌÍ¯•W«IfStatementÍ×Í$X°BinaryExpressionÍÛÍôZ°MemberExpressionÍÛÍæMªIdentifierÍÛÍá¦paramsMªIdentifierÍâÍæ¤textÂÂ£===MªIdentifierÍëÍô©undefinedN®BlockStatementÍöÍ$‘T³ExpressionStatementÍÍU®CallExpressionÍÍZ°MemberExpressionÍÍZ°MemberExpressionÍÍV®ThisExpressionÍÍ	MªIdentifierÍ
-Í¦__textÂÂMªIdentifierÍÍ£setÂÂ‘S§LiteralÍÍ ¢''ÂÀW«IfStatementÍ.Í‚X°BinaryExpressionÍ2ÍLZ°MemberExpressionÍ2Í>MªIdentifierÍ2Í8¦paramsMªIdentifierÍ9Í>¥titleÂÂ£!==MªIdentifierÍCÍL©undefinedN®BlockStatementÍNÍ‚‘T³ExpressionStatementÍ]ÍwY´AssignmentExpressionÍ]Ív¡=Z°MemberExpressionÍ]ÍgV®ThisExpressionÍ]ÍaMªIdentifierÍbÍg¥titleÂÂZ°MemberExpressionÍjÍvMªIdentifierÍjÍp¦paramsMªIdentifierÍqÍv¥titleÂÂÀW«IfStatementÍŒÍİX°BinaryExpressionÍÍ©Z°MemberExpressionÍÍ›MªIdentifierÍÍ–¦paramsMªIdentifierÍ—Í›¤modeÂÂ£!==MªIdentifierÍ Í©©undefinedN®BlockStatementÍ«Íİ‘T³ExpressionStatementÍºÍÒY´AssignmentExpressionÍºÍÑ¡=Z°MemberExpressionÍºÍÃV®ThisExpressionÍºÍ¾MªIdentifierÍ¿ÍÃ¤modeÂÂZ°MemberExpressionÍÆÍÑMªIdentifierÍÆÍÌ¦paramsMªIdentifierÍÍÍÑ¤modeÂÂÀW«IfStatementÍçÍAX°BinaryExpressionÍëÍZ°MemberExpressionÍëÍùMªIdentifierÍëÍñ¦paramsMªIdentifierÍòÍù§optionsÂÂ£!==MªIdentifierÍşÍ©undefinedN®BlockStatementÍ	ÍA‘T³ExpressionStatementÍÍ6Y´AssignmentExpressionÍÍ5¡=Z°MemberExpressionÍÍ$V®ThisExpressionÍÍMªIdentifierÍÍ$§optionsÂÂZ°MemberExpressionÍ'Í5MªIdentifierÍ'Í-¦paramsMªIdentifierÍ.Í5§optionsÂÂÀW«IfStatementÍKÍ¨X°BinaryExpressionÍOÍlZ°MemberExpressionÍOÍ^MªIdentifierÍOÍU¦paramsMªIdentifierÍVÍ^¨callbackÂÂ£!==MªIdentifierÍcÍl©undefinedN®BlockStatementÍnÍ¨‘T³ExpressionStatementÍ}ÍY´AssignmentExpressionÍ}Íœ¡=Z°MemberExpressionÍ}ÍŠV®ThisExpressionÍ}ÍMªIdentifierÍ‚ÍŠ¨callbackÂÂZ°MemberExpressionÍÍœMªIdentifierÍÍ“¦paramsMªIdentifierÍ”Íœ¨callbackÂÂÀO°MethodDefinitionÍµÍşÂÂMªIdentifierÍµÍÄ¯updateStateVars¦methodP²FunctionExpressionÍÄÍşÀÂÂÂ‘MªIdentifierÍÅÍË¦paramsN®BlockStatementÍÍÍş‘T³ExpressionStatementÍØÍ÷U®CallExpressionÍØÍöZ°MemberExpressionÍØÍéZ°MemberExpressionÍØÍãV®ThisExpressionÍØÍÜMªIdentifierÍİÍã¦__textÂÂMªIdentifierÍäÍé¥resetÂÂ‘Z°MemberExpressionÍêÍõMªIdentifierÍêÍğ¦paramsMªIdentifierÍñÍõ¤textÂÂÂO°MethodDefinitionÍÍpÂÂMªIdentifierÍÍ%Ù!purgeVariableDependenciesOnElmtId¦methodP²FunctionExpressionÍ%ÍpÀÂÂÂ‘MªIdentifierÍ&Í.¨rmElmtIdN®BlockStatementÍ0Íp‘T³ExpressionStatementÍ;ÍiU®CallExpressionÍ;ÍhZ°MemberExpressionÍ;Í^Z°MemberExpressionÍ;ÍFV®ThisExpressionÍ;Í?MªIdentifierÍ@ÍF¦__textÂÂMªIdentifierÍGÍ^·purgeDependencyOnElmtIdÂÂ‘MªIdentifierÍ_Íg¨rmElmtIdÂO°MethodDefinitionÍvÍ	ÂÂMªIdentifierÍvÍ†°aboutToBeDeleted¦methodP²FunctionExpressionÍ†Í	ÀÂÂÂN®BlockStatementÍ‰Í	“T³ExpressionStatementÍ”Í³U®CallExpressionÍ”Í²Z°MemberExpressionÍ”Í°Z°MemberExpressionÍ”ÍŸV®ThisExpressionÍ”Í˜MªIdentifierÍ™ÍŸ¦__textÂÂMªIdentifierÍ Í°°aboutToBeDeletedÂÂÂT³ExpressionStatementÍ½ÍéU®CallExpressionÍ½ÍèZ°MemberExpressionÍ½ÍÛU®CallExpressionÍ½ÍÔZ°MemberExpressionÍ½ÍÒMªIdentifierÍ½ÍÎ±SubscriberManagerMªIdentifierÍÏÍÒ£GetÂÂÂMªIdentifierÍÕÍÛ¦deleteÂÂ‘U®CallExpressionÍÜÍçZ°MemberExpressionÍÜÍåV®ThisExpressionÍÜÍàMªIdentifierÍáÍå¤id__ÂÂÂÂT³ExpressionStatementÍóÍ	U®CallExpressionÍóÍ	Z°MemberExpressionÍóÍ	V®ThisExpressionÍóÍ÷MªIdentifierÍøÍ	¸aboutToBeDeletedInternalÂÂÂO°MethodDefinitionÍ	 Í	VÂÂMªIdentifierÍ	$Í	(¤text£getP²FunctionExpressionÍ	(Í	VÀÂÂÂN®BlockStatementÍ	+Í	V‘Ôr\”¤type¥start£end¨argument¯ReturnStatementÍ	6Í	OU®CallExpressionÍ	=Í	NZ°MemberExpressionÍ	=Í	LZ°MemberExpressionÍ	=Í	HV®ThisExpressionÍ	=Í	AMªIdentifierÍ	BÍ	H¦__textÂÂMªIdentifierÍ	IÍ	L£getÂÂÂO°MethodDefinitionÍ	\Í	›ÂÂMªIdentifierÍ	`Í	d¤text£setP²FunctionExpressionÍ	dÍ	›ÀÂÂÂ‘MªIdentifierÍ	eÍ	m¨newValueN®BlockStatementÍ	oÍ	›‘T³ExpressionStatementÍ	zÍ	”U®CallExpressionÍ	zÍ	“Z°MemberExpressionÍ	zÍ	‰Z°MemberExpressionÍ	zÍ	…V®ThisExpressionÍ	zÍ	~MªIdentifierÍ	Í	…¦__textÂÂMªIdentifierÍ	†Í	‰£setÂÂ‘MªIdentifierÍ	ŠÍ	’¨newValueÂO°MethodDefinitionÍ	¡Í `ÂÂMªIdentifierÍ	¡Í	®­initialRender¦methodP²FunctionExpressionÍ	®Í `ÀÂÂÂN®BlockStatementÍ	±Í `ŸT³ExpressionStatementÍ	¼Í@U®CallExpressionÍ	¼Í?Z°MemberExpressionÍ	¼Í	ÚV®ThisExpressionÍ	¼Í	ÀMªIdentifierÍ	ÁÍ	Ú¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍ	ÛÍ6ÀÂÂÂ’MªIdentifierÍ	ÜÍ	â¦elmtIdMªIdentifierÍ	äÍ	ó¯isInitialRenderN®BlockStatementÍ	øÍ6•T³ExpressionStatementÍ
-Í
-U®CallExpressionÍ
-Í
-Z°MemberExpressionÍ
-Í
-MªIdentifierÍ
-Í
-¦ColumnMªIdentifierÍ
-Í
-¦createÂÂÂT³ExpressionStatementÍ
-%Í
-ˆU®CallExpressionÍ
-%Í
-‡Z°MemberExpressionÍ
-%Í
-3MªIdentifierÍ
-%Í
-+¦ColumnMªIdentifierÍ
-,Í
-3§paddingÂÂ‘Ôr]”¤type¥start£endªproperties°ObjectExpressionÍ
-4Í
-†’Ôr^™¤type¥start£end¦method©shorthand¨computed£key¥value¤kind¨PropertyÍ
-6Í
-SÂÂÂMªIdentifierÍ
-6Í
-:¤leftZ°MemberExpressionÍ
-<Í
-SMªIdentifierÍ
-<Í
-E©ConstantsMªIdentifierÍ
-FÍ
-S­PANEL_PADDINGÂÂ¤init^¨PropertyÍ
-fÍ
-„ÂÂÂMªIdentifierÍ
-fÍ
-k¥rightZ°MemberExpressionÍ
-mÍ
-„MªIdentifierÍ
-mÍ
-v©ConstantsMªIdentifierÍ
-wÍ
-„­PANEL_PADDINGÂÂ¤initÂT³ExpressionStatementÍ
-–Í
-½U®CallExpressionÍ
-–Í
-¼Z°MemberExpressionÍ
-–Í
+
+  // æ ¹æ®æ–­ç‚¹è·å–é¢æ¿å®½åº¦
+  private getPanelWidth(): string | number {
+    switch (this.breakpoint) {
+      case 'sm':
+        return '96%';
+      case 'md':
+        return '85%';
+      case 'lg':
+        return '75%';
+      default:
+        return '96%';
+    }
+  }
+
+  // æ ¹æ®æ–­ç‚¹è·å–é¢æ¿é«˜åº¦
+  private getPanelHeight(): number {
+    switch (this.breakpoint) {
+      case 'sm':
+        return Constants.PANEL_HEIGHT;
+      case 'md':
+        return Constants.PANEL_HEIGHT * 1.3;
+      case 'lg':
+        return Constants.PANEL_HEIGHT * 1.6;
+      default:
+        return Constants.PANEL_HEIGHT;
+    }
+  }
+
+  // æ ¹æ®æ–­ç‚¹è·å–å“åº”å¼å°ºå¯¸
+  private getResponsiveSize(baseSize: number): number {
+    switch (this.breakpoint) {
+      case 'sm':
+        return baseSize;
+      case 'md':
+        return baseSize * 1.3;
+      case 'lg':
+        return baseSize * 1.6;
+      default:
+        return baseSize;
+    }
+  }
+
+  // æ ¹æ®æ–­ç‚¹è·å–å“åº”å¼å­—ä½“å¤§å°
+  private getResponsiveFontSize(baseSize: number): number {
+    switch (this.breakpoint) {
+      case 'sm':
+        return baseSize;
+      case 'md':
+        return baseSize * 1.2;
+      case 'lg':
+        return baseSize * 1.4;
+      default:
+        return baseSize;
+    }
+  }
+}ÀÔrE‘³../common/ConstantsÔrF—ªassertions¨external¢id¤meta±moduleSideEffectsªresolvedByµsyntheticNamedExportsAÂÙ1D:\Slider\entry\src\main\ets\common\Constants.etsAÃªoh-resolveÂ“ÔrG–§version¤fileªsourceRoot§sources¥names¨mappings±PanelComponent.js ‘²PanelComponent.etsÜ ç‘”    ‘” š”   ” ”	 	” ” ” ”   ”& &”; ;”< <””   ” ” ” ‘”  •” ÌF” ÌI” ÌK”  ÌM”! ÌN’” '” +‘” )’” ” ’”! ”% ’” ” ’” ” ‘” ’” ” 
+›” ” 
+” Ì]” Ì]” Ì]” Ì]”! Ì]”# Ì]”, Ì]”- Ì]”: Ì],—” Ì^” Ì^” Ì^”  Ì^”! Ì^”. Ì^$”0 Ì^&˜” ” 
+” Ì_” Ì_
+” Ì_”" Ì_”# Ì_”1 Ì_#˜” ” 
+” Ì`” Ì`” Ì`”- Ì`”. Ì` ”4 Ì`&˜” ” 
+” Ìa”! Ìa”" Ìa”+ Ìa”, Ìa”2 Ìa$–” ” 
+” ” ” ”" ™” ” 
+”  	”  ”  ”  ”  ”)  !”+  #œ” ” 
+” !	” !” !” !” !”! !”* !"”+ !#”8 !0”: !2” ” 
+” "	” "” "” "” "”4 ",”5 "-”> "6”? "7”ÌH "Ì@”ÌI "ÌA˜” ” 
+” #	” #” #”& #”' #”- #%”” ” 
+” $	” $›” ” 
+” %	” %” %” %” %”  %”) %!”* %"”ÌA %9—” &
+” &” &”  &”! &”8 &2”: &4’” ” 
+’” '” '˜” '” '” ÌS”! ÌS”" ÌS”+ ÌS”, ÌS ”2 ÌS&˜” '” '” ÌT”" ÌT”# ÌT”( ÌT”) ÌT”. ÌT"˜” '” '” ÌU” ÌU”  ÌU”) ÌU”* ÌU”6 ÌU*™” '” '” ÌV” ÌV” ÌV” ÌV” ÌV”- ÌV!”/ ÌV#™” '” '” ÌW” ÌW” ÌW” ÌW” ÌW”+ ÌW”- ÌW!›” '” '” ÌX” ÌX” ÌX” ÌX”! ÌX”# ÌX”, ÌX ”- ÌX!”: ÌX.—” ÌY” ÌY” ÌY”  ÌY”! ÌY”. ÌY&”0 ÌY(›” '” '” ÌZ” ÌZ” ÌZ” ÌZ” ÌZ”! ÌZ”* ÌZ”+ ÌZ”7 ÌZ+—” Ì[” Ì[” Ì[”! Ì[”" Ì[”. Ì[&”0 Ì[(–” (” (” (” (” (”! (” (” (” )” )” )” )” )”4 ).”5 )/”> )8”? )9”ÌH )ÌB”ÌI )ÌC˜” (” (” *” *” *”& * ”' *!”- *'”” (” (” +” +œ” (” (” ,” ,” ,” ,”  ,”" ,”+ ,%”, ,&”? ,9”ÌA ,;’” (” (’” -” -š” .
+” .” .” .” .” .”( .&”) .'”. .,”0 ..”” /” /”ÌH /”ÌV /)˜” /” /” 0”' 0”( 0”0 0!”1 0"”8 0)” /” /” 1”$ 1”% 1”) 1”* 1”; 1,”< 1-”ÌE 16”ÌF 17”ÌX 1ÌI”ÌY 1ÌJ” /” /” 2”# 2”$ 2”( 2”) 2”: 2+”; 2,”ÌD 25”ÌE 26”ÌV 2ÌG”ÌW 2ÌH‘” 3‘” 3–” 4” 4”$ 4”- 4”. 4”: 4'” 4” 4” 5”% 5”& 5”* 5”+ 5”Ì@ 52”ÌA 53”ÌJ 5<”ÌK 5=”ÌZ 5ÌL”Ì[ 5ÌM˜” 4” 4” 6”' 6”( 6”2 6$”3 6%”9 6+”” 4” 4” 7”& 7œ” 4” 4” 8”# 8”$ 8”& 8”, 8”. 8 ”7 8)”8 8*”ÌK 8=”ÌM 8?’” 4” 4‘” 9–” ;
+” ;” ;” ;” ;”& ;˜” ;
+” ;” <” <”  <”) <#”* <$”7 <1˜” ;
+” ;” =”  =”! =”* =$”+ =%”6 =0›” ;
+” ;” >” >” >” >”" >$”$ >&”( ><”* >>”, >Ì@š” ?” ?” ?” ?” ?”# ?!”% ?#”) ?'”* ?(”+ ?)’” Ì@” Ì@›” ;
+” ;” ÌA” ÌA” ÌA” ÌA”  ÌA”" ÌA”+ ÌA%”, ÌA&”ÌD ÌA>—” ÌB” ÌB” ÌB”  ÌB”! ÌB”9 ÌB7”; ÌB9š” ÌD
+” ÌD” ÌD” ÌD” ÌD” ÌD”( ÌD&”) ÌD'”. ÌD,”0 ÌD.”” ÌE” ÌE”ÌH ÌE”ÌS ÌE&˜” ÌE” ÌE” ÌF”' ÌF”( ÌF”0 ÌF!”1 ÌF"”8 ÌF)” ÌE” ÌE” ÌG”$ ÌG”% ÌG”) ÌG”* ÌG”; ÌG,”< ÌG-”ÌE ÌG6”ÌF ÌG7”Ì\ ÌGÌM”Ì] ÌGÌN” ÌE” ÌE” ÌH”# ÌH”$ ÌH”( ÌH”) ÌH”: ÌH+”; ÌH,”ÌD ÌH5”ÌE ÌH6”ÌZ ÌHÌK”Ì[ ÌHÌL‘” ÌI‘” ÌI–” ÌJ” ÌJ”$ ÌJ”- ÌJ”. ÌJ”: ÌJ'” ÌJ” ÌJ” ÌK”% ÌK”& ÌK”* ÌK”+ ÌK”Ì@ ÌK2”ÌA ÌK3”ÌJ ÌK<”ÌK ÌK=”Ì^ ÌKÌP”Ì_ ÌKÌQ˜” ÌJ” ÌJ” ÌL”' ÌL”( ÌL”2 ÌL$”3 ÌL%”9 ÌL+”” ÌJ” ÌJ” ÌM”& ÌMœ” ÌJ” ÌJ” ÌN”# ÌN”$ ÌN”& ÌN”, ÌN”. ÌN ”7 ÌN)”8 ÌN*”ÌK ÌN=”ÌM ÌN?’” ÌJ” ÌJ‘” ÌO’” -” -’” '” '’” ” 
+‘” Ìb’” Ìd” Ìd’” Ìe
+” Ìe–” Ìf” Ìf” Ìf” Ìf” Ìf”! Ìf“” Ìg” Ìg” Ìg”” Ìh” Ìh” Ìh” Ìh“” Ìi” Ìi” Ìi”” Ìj” Ìj” Ìj” Ìj“” Ìk” Ìk” Ìk”” Ìl” Ìl” Ìl” Ìl‘” Ìm”” Ìn” Ìn” Ìn” Ìn‘”	 Ìo’” Ìp” Ìp’” Ìr” Ìr’” Ìs
+” Ìs–” Ìt” Ìt” Ìt” Ìt” Ìt”! Ìt“” Ìu” Ìu” Ìu–” Ìv” Ìv”  Ìv”! Ìv”- Ìv%”. Ìv&“” Ìw” Ìw” Ìw˜” Ìx” Ìx”  Ìx”! Ìx”- Ìx%”0 Ìx(”3 Ìx+”4 Ìx,“” Ìy” Ìy” Ìy˜” Ìz” Ìz”  Ìz”! Ìz”- Ìz%”0 Ìz(”3 Ìz+”4 Ìz,‘” Ì{–” Ì|” Ì|”  Ì|”! Ì|”- Ì|%”. Ì|&‘”	 Ì}’” Ì~” Ì~’” Ì€” Ì€”” Ì
+” Ì” Ì” Ì,–” Ì‚” Ì‚” Ì‚” Ì‚” Ì‚”! Ì‚“” Ìƒ” Ìƒ” Ìƒ”” Ì„” Ì„” Ì„”  Ì„“” Ì…” Ì…” Ì…–” Ì†” Ì†” Ì†”" Ì†”% Ì†”& Ì†“” Ì‡” Ì‡” Ì‡–” Ìˆ” Ìˆ” Ìˆ”" Ìˆ”% Ìˆ”& Ìˆ‘” Ì‰”” ÌŠ” ÌŠ” ÌŠ”  ÌŠ‘”	 Ì‹’” ÌŒ” ÌŒ’” Ì” Ì”” Ì
+” Ì” Ì ”" Ì0–” Ì” Ì” Ì” Ì” Ì”! Ì“” Ì‘” Ì‘” Ì‘”” Ì’” Ì’” Ì’”  Ì’“” Ì“” Ì“” Ì“–” Ì”” Ì”” Ì””" Ì””% Ì””& Ì”“” Ì•” Ì•” Ì•–” Ì–” Ì–” Ì–”" Ì–”% Ì–”& Ì–‘” Ì—”” Ì˜” Ì˜” Ì˜”  Ì˜‘”	 Ì™’” Ìš” ÌšÔrH–§version¤file§sources®sourcesContent¥names¨mappingsÀ‘À‘ÀÜ ì‘”    ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”  	 ‘”  
+ ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”    ‘”  ! ‘”  " ‘”  # ‘”  $ ‘”  % ‘”  & ‘”  ' ‘”  ( ‘”  ) ‘”  * ‘”  + ‘”  , ‘”  - ‘”  . ‘”  / ‘”  0 ‘”  1 ‘”  2 ‘”  3 ‘”  4 ‘”  5 ‘”  6 ‘”  7 ‘”  8 ‘”  9 ‘”  : ‘”  ; ‘”  < ‘”  = ‘”  > ‘”  ? ‘”  Ì@ ‘”  ÌA ‘”  ÌB ‘”  ÌC ‘”  ÌD ‘”  ÌE ‘”  ÌF ‘”  ÌG ‘”  ÌH ‘”  ÌI ‘”  ÌJ ‘”  ÌK ‘”  ÌL ‘”  ÌM ‘”  ÌN ‘”  ÌO ‘”  ÌP ‘”  ÌQ ‘”  ÌR ‘”  ÌS ‘”  ÌT ‘”  ÌU ‘”  ÌV ‘”  ÌW ‘”  ÌX ‘”  ÌY ‘”  ÌZ ‘”  Ì[ ‘”  Ì\ ‘”  Ì] ‘”  Ì^ ‘”  Ì_ ‘”  Ì` ‘”  Ìa ‘”  Ìb ‘”  Ìc ‘”  Ìd ‘”  Ìe ‘”  Ìf ‘”  Ìg ‘”  Ìh ‘”  Ìi ‘”  Ìj ‘”  Ìk ‘”  Ìl ‘”  Ìm ‘”  Ìn ‘”  Ìo ‘”  Ìp ‘”  Ìq ‘”  Ìr ‘”  Ìs ‘”  Ìt ‘”  Ìu ‘”  Ìv ‘”  Ìw ‘”  Ìx ‘”  Ìy ‘”  Ìz ‘”  Ì{ ‘”  Ì| ‘”  Ì} ‘”  Ì~ ‘”  Ì ‘”  Ì€ ‘”  Ì ‘”  Ì‚ ‘”  Ìƒ ‘”  Ì„ ‘”  Ì… ‘”  Ì† ‘”  Ì‡ ‘”  Ìˆ ‘”  Ì‰ ‘”  ÌŠ ‘”  Ì‹ ‘”  ÌŒ ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì‘ ‘”  Ì’ ‘”  Ì“ ‘”  Ì” ‘”  Ì• ‘”  Ì– ‘”  Ì— ‘”  Ì˜ ‘”  Ì™ ‘”  Ìš ‘”  Ì› ‘”  Ìœ ‘”  Ì ‘”  Ì ‘”  ÌŸ ‘”  Ì  ‘”  Ì¡ ‘”  Ì¢ ‘”  Ì£ ‘”  Ì¤ ‘”  Ì¥ ‘”  Ì¦ ‘”  Ì§ ‘”  Ì¨ ‘”  Ì© ‘”  Ìª ‘”  Ì« ‘”  Ì¬ ‘”  Ì­ ‘”  Ì® ‘”  Ì¯ ‘”  Ì° ‘”  Ì± ‘”  Ì² ‘”  Ì³ ‘”  Ì´ ‘”  Ìµ ‘”  Ì¶ ‘”  Ì· ‘”  Ì¸ ‘”  Ì¹ ‘”  Ìº ‘”  Ì» ‘”  Ì¼ ‘”  Ì½ ‘”  Ì¾ ‘”  Ì¿ ‘”  ÌÀ ‘”  ÌÁ ‘”  ÌÂ ‘”  ÌÃ ‘”  ÌÄ ‘”  ÌÅ ‘”  ÌÆ ‘”  ÌÇ ‘”  ÌÈ ‘”  ÌÉ ‘”  ÌÊ ‘”  ÌË ‘”  ÌÌ ‘”  ÌÍ ‘”  ÌÎ ‘”  ÌÏ ‘”  ÌĞ ‘”  ÌÑ ‘”  ÌÒ ‘”  ÌÓ ‘”  ÌÔ ‘”  ÌÕ ‘”  ÌÖ ‘”  Ì× ‘”  ÌØ ‘”  ÌÙ ‘”  ÌÚ ‘”  ÌÛ ‘”  ÌÜ ‘”  Ìİ ‘”  ÌŞ ‘”  Ìß ‘”  Ìà ‘”  Ìá ‘”  Ìâ ‘”  Ìã ‘”  Ìä ‘”  Ìå ‘”  Ìæ ‘”  Ìç ‘”  Ìè ‘”  Ìé ‘”  Ìê ‘”  Ìë ÔrI’§missing¦pluginÃ¦genAbcÂÔ  ÔrJ”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache‘ÔrK–¤type¥start£end«declarationªspecifiers¦source¶ExportNamedDeclarationÍ,Í&õÔrL–¤type¥start£end¢idªsuperClass¤body°ClassDeclarationÍ3Í&õÔrM”¤type¥start£end¤nameªIdentifierÍ9ÍG®PanelComponentMªIdentifierÍPÍV¦ViewPUÔrN”¤type¥start£end¤body©ClassBodyÍWÍ&õÔrO˜¤type¥start£end¦static¨computed£key¤kind¥value°MethodDefinitionÍ^ÍÅÂÂMªIdentifierÍ^Íi«constructor«constructorÔrP™¤type¥start£end¢idªexpression©generator¥async¦params¤body²FunctionExpressionÍiÍÅÀÂÂÂ–MªIdentifierÍjÍp¦parentMªIdentifierÍrÍx¦paramsMªIdentifierÍzÍˆ®__localStorageÔrQ•¤type¥start£end¤left¥right±AssignmentPatternÍŠÍ•MªIdentifierÍŠÍ¦elmtIdÔrR–¤type¥start£end¨operator¦prefix¨argument¯UnaryExpressionÍ“Í•¡-ÃÔrS•¤type¥start£end¥value£raw§LiteralÍ”Í•¡1Q±AssignmentPatternÍ—Í¯MªIdentifierÍ—Í£¬paramsLambdaMªIdentifierÍ¦Í¯©undefinedMªIdentifierÍ±Íº©extraInfoN®BlockStatementÍ¼ÍÅšÔrT”¤type¥start£endªexpression³ExpressionStatementÍÇÍøÔrU–¤type¥start£end¦callee©arguments¨optional®CallExpressionÍÇÍ÷ÔrV“¤type¥start£end¥SuperÍÇÍÌ”MªIdentifierÍÍÍÓ¦parentMªIdentifierÍÕÍã®__localStorageMªIdentifierÍåÍë¦elmtIdMªIdentifierÍíÍö©extraInfoÂÔrW–¤type¥start£end¤testªconsequent©alternate«IfStatementÍÍiÔrX–¤type¥start£end¤left¨operator¥right°BinaryExpressionÍÍ(R¯UnaryExpressionÍÍ¦typeofÃMªIdentifierÍÍ¬paramsLambda£===S§LiteralÍÍ(¨functionª"function"N®BlockStatementÍ*Íi‘T³ExpressionStatementÍ9Í^ÔrY–¤type¥start£end¨operator¤left¥right´AssignmentExpressionÍ9Í]¡=ÔrZ—¤type¥start£end¦object¨property¨computed¨optional°MemberExpressionÍ9ÍNV®ThisExpressionÍ9Í=MªIdentifierÍ>ÍN°paramsGenerator_ÂÂMªIdentifierÍQÍ]¬paramsLambdaÀT³ExpressionStatementÍsÍ¾Y´AssignmentExpressionÍsÍ½¡=Z°MemberExpressionÍsÍ~V®ThisExpressionÍsÍwMªIdentifierÍxÍ~¦__textÂÂÔr[•¤type¥start£end¦callee©arguments­NewExpressionÍÍ½MªIdentifierÍ…Í¢½SynchedPropertySimpleOneWayPU“Z°MemberExpressionÍ£Í®MªIdentifierÍ£Í©¦paramsMªIdentifierÍªÍ®¤textÂÂV®ThisExpressionÍ°Í´S§LiteralÍ¶Í¼¤text¦"text"T³ExpressionStatementÍÈÍßY´AssignmentExpressionÍÈÍŞ¡=Z°MemberExpressionÍÈÍÒV®ThisExpressionÍÈÍÌMªIdentifierÍÍÍÒ¥titleÂÂMªIdentifierÍÕÍŞ©undefinedT³ExpressionStatementÍéÍÿY´AssignmentExpressionÍéÍş¡=Z°MemberExpressionÍéÍòV®ThisExpressionÍéÍíMªIdentifierÍîÍò¤modeÂÂMªIdentifierÍõÍş©undefinedT³ExpressionStatementÍ	Í"Y´AssignmentExpressionÍ	Í!¡=Z°MemberExpressionÍ	ÍV®ThisExpressionÍ	ÍMªIdentifierÍÍ§optionsÂÂMªIdentifierÍÍ!©undefinedT³ExpressionStatementÍ,ÍFY´AssignmentExpressionÍ,ÍE¡=Z°MemberExpressionÍ,Í9V®ThisExpressionÍ,Í0MªIdentifierÍ1Í9¨callbackÂÂP·ArrowFunctionExpressionÍ<ÍEÀÂÂÂN®BlockStatementÍBÍET³ExpressionStatementÍPÍgY´AssignmentExpressionÍPÍf¡=Z°MemberExpressionÍPÍ_V®ThisExpressionÍPÍTMªIdentifierÍUÍ_ªbreakpointÂÂS§LiteralÍbÍf¢sm¤'sm'T³ExpressionStatementÍqÍ˜U®CallExpressionÍqÍ—Z°MemberExpressionÍqÍV®ThisExpressionÍqÍuMªIdentifierÍvÍ¹setInitiallyProvidedValueÂÂ‘MªIdentifierÍÍ–¦paramsÂT³ExpressionStatementÍ¢Í¾U®CallExpressionÍ¢Í½Z°MemberExpressionÍ¢Í»V®ThisExpressionÍ¢Í¦MªIdentifierÍ§Í»´finalizeConstructionÂÂÂO°MethodDefinitionÍËÍ=ÂÂMªIdentifierÍËÍä¹setInitiallyProvidedValue¦methodP²FunctionExpressionÍäÍ=ÀÂÂÂ‘MªIdentifierÍåÍë¦paramsN®BlockStatementÍíÍ=–W«IfStatementÍøÍEX°BinaryExpressionÍüÍZ°MemberExpressionÍüÍMªIdentifierÍüÍ¦paramsMªIdentifierÍÍ¤textÂÂ£===MªIdentifierÍÍ©undefinedN®BlockStatementÍÍE‘T³ExpressionStatementÍ&Í:U®CallExpressionÍ&Í9Z°MemberExpressionÍ&Í5Z°MemberExpressionÍ&Í1V®ThisExpressionÍ&Í*MªIdentifierÍ+Í1¦__textÂÂMªIdentifierÍ2Í5£setÂÂ‘S§LiteralÍ6Í8 ¢''ÂÀW«IfStatementÍOÍ£X°BinaryExpressionÍSÍmZ°MemberExpressionÍSÍ_MªIdentifierÍSÍY¦paramsMªIdentifierÍZÍ_¥titleÂÂ£!==MªIdentifierÍdÍm©undefinedN®BlockStatementÍoÍ£‘T³ExpressionStatementÍ~Í˜Y´AssignmentExpressionÍ~Í—¡=Z°MemberExpressionÍ~ÍˆV®ThisExpressionÍ~Í‚MªIdentifierÍƒÍˆ¥titleÂÂZ°MemberExpressionÍ‹Í—MªIdentifierÍ‹Í‘¦paramsMªIdentifierÍ’Í—¥titleÂÂÀW«IfStatementÍ­ÍşX°BinaryExpressionÍ±ÍÊZ°MemberExpressionÍ±Í¼MªIdentifierÍ±Í·¦paramsMªIdentifierÍ¸Í¼¤modeÂÂ£!==MªIdentifierÍÁÍÊ©undefinedN®BlockStatementÍÌÍş‘T³ExpressionStatementÍÛÍóY´AssignmentExpressionÍÛÍò¡=Z°MemberExpressionÍÛÍäV®ThisExpressionÍÛÍßMªIdentifierÍàÍä¤modeÂÂZ°MemberExpressionÍçÍòMªIdentifierÍçÍí¦paramsMªIdentifierÍîÍò¤modeÂÂÀW«IfStatementÍÍbX°BinaryExpressionÍÍ(Z°MemberExpressionÍÍMªIdentifierÍÍ¦paramsMªIdentifierÍÍ§optionsÂÂ£!==MªIdentifierÍÍ(©undefinedN®BlockStatementÍ*Íb‘T³ExpressionStatementÍ9ÍWY´AssignmentExpressionÍ9ÍV¡=Z°MemberExpressionÍ9ÍEV®ThisExpressionÍ9Í=MªIdentifierÍ>ÍE§optionsÂÂZ°MemberExpressionÍHÍVMªIdentifierÍHÍN¦paramsMªIdentifierÍOÍV§optionsÂÂÀW«IfStatementÍlÍÉX°BinaryExpressionÍpÍZ°MemberExpressionÍpÍMªIdentifierÍpÍv¦paramsMªIdentifierÍwÍ¨callbackÂÂ£!==MªIdentifierÍ„Í©undefinedN®BlockStatementÍÍÉ‘T³ExpressionStatementÍÍ¾Y´AssignmentExpressionÍÍ½¡=Z°MemberExpressionÍÍ«V®ThisExpressionÍÍ¢MªIdentifierÍ£Í«¨callbackÂÂZ°MemberExpressionÍ®Í½MªIdentifierÍ®Í´¦paramsMªIdentifierÍµÍ½¨callbackÂÂÀW«IfStatementÍÓÍ6X°BinaryExpressionÍ×ÍöZ°MemberExpressionÍ×ÍèMªIdentifierÍ×Íİ¦paramsMªIdentifierÍŞÍèªbreakpointÂÂ£!==MªIdentifierÍíÍö©undefinedN®BlockStatementÍøÍ6‘T³ExpressionStatementÍÍ+Y´AssignmentExpressionÍÍ*¡=Z°MemberExpressionÍÍV®ThisExpressionÍÍMªIdentifierÍÍªbreakpointÂÂZ°MemberExpressionÍÍ*MªIdentifierÍÍ¦paramsMªIdentifierÍ Í*ªbreakpointÂÂÀO°MethodDefinitionÍCÍŒÂÂMªIdentifierÍCÍR¯updateStateVars¦methodP²FunctionExpressionÍRÍŒÀÂÂÂ‘MªIdentifierÍSÍY¦paramsN®BlockStatementÍ[ÍŒ‘T³ExpressionStatementÍfÍ…U®CallExpressionÍfÍ„Z°MemberExpressionÍfÍwZ°MemberExpressionÍfÍqV®ThisExpressionÍfÍjMªIdentifierÍkÍq¦__textÂÂMªIdentifierÍrÍw¥resetÂÂ‘Z°MemberExpressionÍxÍƒMªIdentifierÍxÍ~¦paramsMªIdentifierÍÍƒ¤textÂÂÂO°MethodDefinitionÍ’ÍşÂÂMªIdentifierÍ’Í³Ù!purgeVariableDependenciesOnElmtId¦methodP²FunctionExpressionÍ³ÍşÀÂÂÂ‘MªIdentifierÍ´Í¼¨rmElmtIdN®BlockStatementÍ¾Íş‘T³ExpressionStatementÍÉÍ÷U®CallExpressionÍÉÍöZ°MemberExpressionÍÉÍìZ°MemberExpressionÍÉÍÔV®ThisExpressionÍÉÍÍMªIdentifierÍÎÍÔ¦__textÂÂMªIdentifierÍÕÍì·purgeDependencyOnElmtIdÂÂ‘MªIdentifierÍíÍõ¨rmElmtIdÂO°MethodDefinitionÍ	Í	¨ÂÂMªIdentifierÍ	Í	°aboutToBeDeleted¦methodP²FunctionExpressionÍ	Í	¨ÀÂÂÂN®BlockStatementÍ	Í	¨“T³ExpressionStatementÍ	"Í	AU®CallExpressionÍ	"Í	@Z°MemberExpressionÍ	"Í	>Z°MemberExpressionÍ	"Í	-V®ThisExpressionÍ	"Í	&MªIdentifierÍ	'Í	-¦__textÂÂMªIdentifierÍ	.Í	>°aboutToBeDeletedÂÂÂT³ExpressionStatementÍ	KÍ	wU®CallExpressionÍ	KÍ	vZ°MemberExpressionÍ	KÍ	iU®CallExpressionÍ	KÍ	bZ°MemberExpressionÍ	KÍ	`MªIdentifierÍ	KÍ	\±SubscriberManagerMªIdentifierÍ	]Í	`£GetÂÂÂMªIdentifierÍ	cÍ	i¦deleteÂÂ‘U®CallExpressionÍ	jÍ	uZ°MemberExpressionÍ	jÍ	sV®ThisExpressionÍ	jÍ	nMªIdentifierÍ	oÍ	s¤id__ÂÂÂÂT³ExpressionStatementÍ	Í	¡U®CallExpressionÍ	Í	 Z°MemberExpressionÍ	Í	V®ThisExpressionÍ	Í	…MªIdentifierÍ	†Í	¸aboutToBeDeletedInternalÂÂÂO°MethodDefinitionÍ	®Í	äÂÂMªIdentifierÍ	²Í	¶¤text£getP²FunctionExpressionÍ	¶Í	äÀÂÂÂN®BlockStatementÍ	¹Í	ä‘Ôr\”¤type¥start£end¨argument¯ReturnStatementÍ	ÄÍ	İU®CallExpressionÍ	ËÍ	ÜZ°MemberExpressionÍ	ËÍ	ÚZ°MemberExpressionÍ	ËÍ	ÖV®ThisExpressionÍ	ËÍ	ÏMªIdentifierÍ	ĞÍ	Ö¦__textÂÂMªIdentifierÍ	×Í	Ú£getÂÂÂO°MethodDefinitionÍ	êÍ
+)ÂÂMªIdentifierÍ	îÍ	ò¤text£setP²FunctionExpressionÍ	òÍ
+)ÀÂÂÂ‘MªIdentifierÍ	óÍ	û¨newValueN®BlockStatementÍ	ıÍ
+)‘T³ExpressionStatementÍ
+Í
+"U®CallExpressionÍ
+Í
+!Z°MemberExpressionÍ
+Í
+Z°MemberExpressionÍ
+Í
+V®ThisExpressionÍ
+Í
+MªIdentifierÍ
+Í
+¦__textÂÂMªIdentifierÍ
+Í
+£setÂÂ‘MªIdentifierÍ
+Í
+ ¨newValueÂO°MethodDefinitionÍ
+/Í!+ÂÂMªIdentifierÍ
+/Í
+<­initialRender¦methodP²FunctionExpressionÍ
+<Í!+ÀÂÂÂN®BlockStatementÍ
+?Í!+ŸT³ExpressionStatementÍ
+JÍÎU®CallExpressionÍ
+JÍÍZ°MemberExpressionÍ
+JÍ
+hV®ThisExpressionÍ
+JÍ
+NMªIdentifierÍ
+OÍ
+h¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍ
+iÍÄÀÂÂÂ’MªIdentifierÍ
+jÍ
+p¦elmtIdMªIdentifierÍ
+rÍ
+¯isInitialRenderN®BlockStatementÍ
+†ÍÄ•T³ExpressionStatementÍ
+•Í
+¥U®CallExpressionÍ
+•Í
+¤Z°MemberExpressionÍ
+•Í
 ¢MªIdentifierÍ
-–Í
-œ¦ColumnMªIdentifierÍ
-Í
-¢¥widthÂÂ‘Z°MemberExpressionÍ
-£Í
-»MªIdentifierÍ
-£Í
-¬©ConstantsMªIdentifierÍ
-­Í
-»®PERCENTAGE_100ÂÂÂT³ExpressionStatementÍ
-ËÍ
-õU®CallExpressionÍ
-ËÍ
-ôZ°MemberExpressionÍ
-ËÍ
-ÜMªIdentifierÍ
-ËÍ
-Ñ¦ColumnMªIdentifierÍ
-ÒÍ
-ÜªalignItemsÂÂ‘Z°MemberExpressionÍ
-İÍ
-óMªIdentifierÍ
-İÍ
-ì¯HorizontalAlignMªIdentifierÍ
-íÍ
-ó¦CenterÂÂÂT³ExpressionStatementÍÍ+U®CallExpressionÍÍ*Z°MemberExpressionÍÍMªIdentifierÍÍ	¦ColumnMªIdentifierÍ
-Í®justifyContentÂÂ‘Z°MemberExpressionÍÍ)MªIdentifierÍÍ"©FlexAlignMªIdentifierÍ#Í)¦CenterÂÂÂMªIdentifierÍ8Í>¦ColumnÂT³ExpressionStatementÍJÍ U®CallExpressionÍJÍŸZ°MemberExpressionÍJÍhV®ThisExpressionÍJÍNMªIdentifierÍOÍh¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍiÍ˜ÀÂÂÂ’MªIdentifierÍjÍp¦elmtIdMªIdentifierÍrÍ¯isInitialRenderN®BlockStatementÍ†Í˜—T³ExpressionStatementÍ•Í­U®CallExpressionÍ•Í¬Z°MemberExpressionÍ•Í MªIdentifierÍ•Í™¤TextMªIdentifierÍšÍ ¦createÂÂ‘Z°MemberExpressionÍ¡Í«V®ThisExpressionÍ¡Í¥MªIdentifierÍ¦Í«¥titleÂÂÂT³ExpressionStatementÍ»ÍİU®CallExpressionÍ»ÍÜZ°MemberExpressionÍ»ÍÅMªIdentifierÍ»Í¿¤TextMªIdentifierÍÀÍÅ¥widthÂÂ‘Z°MemberExpressionÍÆÍÛMªIdentifierÍÆÍÏ©ConstantsMªIdentifierÍĞÍÛ«PANEL_WIDTHÂÂÂT³ExpressionStatementÍëÍU®CallExpressionÍëÍZ°MemberExpressionÍëÍ÷MªIdentifierÍëÍï¤TextMªIdentifierÍğÍ÷§paddingÂÂ‘]°ObjectExpressionÍøÍ‘^¨PropertyÍúÍÂÂÂMªIdentifierÍúÍş¤leftZ°MemberExpressionÍ ÍMªIdentifierÍ Í	©ConstantsMªIdentifierÍ
-Í­TITLE_PADDINGÂÂ¤initÂT³ExpressionStatementÍ)ÍLU®CallExpressionÍ)ÍKZ°MemberExpressionÍ)Í6MªIdentifierÍ)Í-¤TextMªIdentifierÍ.Í6¨fontSizeÂÂ‘Z°MemberExpressionÍ7ÍJMªIdentifierÍ7Í@©ConstantsMªIdentifierÍAÍJ©FONT_SIZEÂÂÂT³ExpressionStatementÍZÍ}U®CallExpressionÍZÍ|Z°MemberExpressionÍZÍiMªIdentifierÍZÍ^¤TextMªIdentifierÍ_ÍiªfontWeightÂÂ‘Z°MemberExpressionÍjÍ{MªIdentifierÍjÍtªFontWeightMªIdentifierÍuÍ{¦MediumÂÂÂT³ExpressionStatementÍ‹ÍU®CallExpressionÍ‹Í
-Z°MemberExpressionÍ‹Í™MªIdentifierÍ‹Í¤TextMªIdentifierÍÍ™©fontColorÂÂ‘]°ObjectExpressionÍšÍ	•^¨PropertyÍœÍªÂÂÂS§LiteralÍœÍ ¢id¤"id"S§LiteralÍ¢ÍªÎ  ¨16777224¤init^¨PropertyÍ¬Í¹ÂÂÂS§LiteralÍ¬Í²¤type¦"type"S§LiteralÍ´Í¹Í'¥10001¤init^¨PropertyÍ»ÍÅÂÂÂMªIdentifierÍ»ÍÁ¦paramsÔr_”¤type¥start£end¨elements¯ArrayExpressionÍÃÍÅ¤init^¨PropertyÍÇÍğÂÂÂS§LiteralÍÇÍÓªbundleName¬"bundleName"S§LiteralÍÕÍğ¹com.example.sliderexample»"com.example.sliderexample"¤init^¨PropertyÍòÍÂÂÂS§LiteralÍòÍşªmoduleName¬"moduleName"S§LiteralÍ Í¥entry§"entry"¤initÂT³ExpressionStatementÍÍU®CallExpressionÍÍŒZ°MemberExpressionÍÍ$MªIdentifierÍÍ¤TextMªIdentifierÍÍ$¦marginÂÂ‘]°ObjectExpressionÍ%Í‹’^¨PropertyÍ'ÍNÂÂÂMªIdentifierÍ'Í+¤leftZ°MemberExpressionÍ-ÍNMªIdentifierÍ-Í6©ConstantsMªIdentifierÍ7ÍN·TITLE_MARGIN_HORIZONTALÂÂ¤init^¨PropertyÍaÍ‰ÂÂÂMªIdentifierÍaÍf¥rightZ°MemberExpressionÍhÍ‰MªIdentifierÍhÍq©ConstantsMªIdentifierÍrÍ‰·TITLE_MARGIN_HORIZONTALÂÂ¤initÂMªIdentifierÍšÍ¤TextÂT³ExpressionStatementÍªÍµU®CallExpressionÍªÍ´Z°MemberExpressionÍªÍ²MªIdentifierÍªÍ®¤TextMªIdentifierÍ¯Í²£popÂÂÂT³ExpressionStatementÍ¿ÍU®CallExpressionÍ¿ÍZ°MemberExpressionÍ¿ÍİV®ThisExpressionÍ¿ÍÃMªIdentifierÍÄÍİ¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍŞÍÀÂÂÂ’MªIdentifierÍßÍå¦elmtIdMªIdentifierÍçÍö¯isInitialRenderN®BlockStatementÍûÍ˜T³ExpressionStatementÍ
-ÍU®CallExpressionÍ
-ÍZ°MemberExpressionÍ
-ÍMªIdentifierÍ
-Í¦ColumnMªIdentifierÍÍ¦createÂÂÂT³ExpressionStatementÍ(ÍPU®CallExpressionÍ(ÍOZ°MemberExpressionÍ(Í=MªIdentifierÍ(Í.¦ColumnMªIdentifierÍ/Í=®justifyContentÂÂ‘Z°MemberExpressionÍ>ÍNMªIdentifierÍ>ÍG©FlexAlignMªIdentifierÍHÍN¦CenterÂÂÂT³ExpressionStatementÍ^Í‚U®CallExpressionÍ^ÍZ°MemberExpressionÍ^ÍtMªIdentifierÍ^Íd¦ColumnMªIdentifierÍeÍt¯backgroundColorÂÂ‘Z°MemberExpressionÍuÍ€MªIdentifierÍuÍz¥ColorMªIdentifierÍ{Í€¥WhiteÂÂÂT³ExpressionStatementÍÍ¼U®CallExpressionÍÍ»Z°MemberExpressionÍÍ£MªIdentifierÍÍ–¦ColumnMªIdentifierÍ—Í£¬borderRadiusÂÂ‘Z°MemberExpressionÍ¤ÍºMªIdentifierÍ¤Í­©ConstantsMªIdentifierÍ®Íº¬PANEL_RADIUSÂÂÂT³ExpressionStatementÍÊÍğU®CallExpressionÍÊÍïZ°MemberExpressionÍÊÍ×MªIdentifierÍÊÍĞ¦ColumnMªIdentifierÍÑÍ×¦heightÂÂ‘Z°MemberExpressionÍØÍîMªIdentifierÍØÍá©ConstantsMªIdentifierÍâÍî¬PANEL_HEIGHTÂÂÂT³ExpressionStatementÍşÍ"U®CallExpressionÍşÍ!Z°MemberExpressionÍşÍ
-MªIdentifierÍşÍ¦ColumnMªIdentifierÍÍ
-¥widthÂÂ‘Z°MemberExpressionÍÍ MªIdentifierÍÍ©ConstantsMªIdentifierÍÍ «PANEL_WIDTHÂÂÂT³ExpressionStatementÍ0Í“U®CallExpressionÍ0Í’Z°MemberExpressionÍ0Í>MªIdentifierÍ0Í6¦ColumnMªIdentifierÍ7Í>§paddingÂÂ‘]°ObjectExpressionÍ?Í‘’^¨PropertyÍAÍ^ÂÂÂMªIdentifierÍAÍE¤leftZ°MemberExpressionÍGÍ^MªIdentifierÍGÍP©ConstantsMªIdentifierÍQÍ^­PANEL_PADDINGÂÂ¤init^¨PropertyÍqÍÂÂÂMªIdentifierÍqÍv¥rightZ°MemberExpressionÍxÍMªIdentifierÍxÍ©ConstantsMªIdentifierÍ‚Í­PANEL_PADDINGÂÂ¤initÂT³ExpressionStatementÍ¡ÍU®CallExpressionÍ¡Í Z°MemberExpressionÍ¡Í®MªIdentifierÍ¡Í§¦ColumnMªIdentifierÍ¨Í®¦marginÂÂ‘]°ObjectExpressionÍ¯Íÿ’^¨PropertyÍ±ÍÌÂÂÂMªIdentifierÍ±Í´£topZ°MemberExpressionÍ¶ÍÌMªIdentifierÍ¶Í¿©ConstantsMªIdentifierÍÀÍÌ¬PANEL_MARGINÂÂ¤init^¨PropertyÍßÍıÂÂÂMªIdentifierÍßÍå¦bottomZ°MemberExpressionÍçÍıMªIdentifierÍçÍğ©ConstantsMªIdentifierÍñÍı¬PANEL_MARGINÂÂ¤initÂMªIdentifierÍÍ¦ColumnÂT³ExpressionStatementÍ ÍÊU®CallExpressionÍ ÍÉZ°MemberExpressionÍ Í>V®ThisExpressionÍ Í$MªIdentifierÍ%Í>¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍ?ÍÂÀÂÂÂ’MªIdentifierÍ@ÍF¦elmtIdMªIdentifierÍHÍW¯isInitialRenderN®BlockStatementÍ\ÍÂ•T³ExpressionStatementÍkÍ‚U®CallExpressionÍkÍZ°MemberExpressionÍkÍvMªIdentifierÍkÍo¤TextMªIdentifierÍpÍv¦createÂÂ‘Z°MemberExpressionÍwÍ€V®ThisExpressionÍwÍ{MªIdentifierÍ|Í€¤textÂÂÂT³ExpressionStatementÍÍ³U®CallExpressionÍÍ²Z°MemberExpressionÍÍMªIdentifierÍÍ”¤TextMªIdentifierÍ•Í¨fontSizeÂÂ‘Z°MemberExpressionÍÍ±MªIdentifierÍÍ§©ConstantsMªIdentifierÍ¨Í±©FONT_SIZEÂÂÂT³ExpressionStatementÍÁÍäU®CallExpressionÍÁÍãZ°MemberExpressionÍÁÍĞMªIdentifierÍÁÍÅ¤TextMªIdentifierÍÆÍĞªfontWeightÂÂ‘Z°MemberExpressionÍÑÍâMªIdentifierÍÑÍÛªFontWeightMªIdentifierÍÜÍâ¦MediumÂÂÂT³ExpressionStatementÍòÍrU®CallExpressionÍòÍqZ°MemberExpressionÍòÍ MªIdentifierÍòÍö¤TextMªIdentifierÍ÷Í ©fontColorÂÂ‘]°ObjectExpressionÍÍp•^¨PropertyÍÍÂÂÂS§LiteralÍÍ¢id¤"id"S§LiteralÍ	ÍÎ  ¨16777224¤init^¨PropertyÍÍ ÂÂÂS§LiteralÍÍ¤type¦"type"S§LiteralÍÍ Í'¥10001¤init^¨PropertyÍ"Í,ÂÂÂMªIdentifierÍ"Í(¦params_¯ArrayExpressionÍ*Í,¤init^¨PropertyÍ.ÍWÂÂÂS§LiteralÍ.Í:ªbundleName¬"bundleName"S§LiteralÍ<ÍW¹com.example.sliderexample»"com.example.sliderexample"¤init^¨PropertyÍYÍnÂÂÂS§LiteralÍYÍeªmoduleName¬"moduleName"S§LiteralÍgÍn¥entry§"entry"¤initÂT³ExpressionStatementÍ€Í·U®CallExpressionÍ€Í¶Z°MemberExpressionÍ€Í‹MªIdentifierÍ€Í„¤TextMªIdentifierÍ…Í‹¦marginÂÂ‘]°ObjectExpressionÍŒÍµ‘^¨PropertyÍÍ³ÂÂÂMªIdentifierÍÍ”¦bottomZ°MemberExpressionÍ–Í³MªIdentifierÍ–ÍŸ©ConstantsMªIdentifierÍ Í³³SPEED_MARGIN_BOTTOMÂÂ¤initÂMªIdentifierÍÄÍÈ¤TextÂT³ExpressionStatementÍÔÍßU®CallExpressionÍÔÍŞZ°MemberExpressionÍÔÍÜMªIdentifierÍÔÍØ¤TextMªIdentifierÍÙÍÜ£popÂÂÂT³ExpressionStatementÍéÍSU®CallExpressionÍéÍRZ°MemberExpressionÍéÍV®ThisExpressionÍéÍíMªIdentifierÍîÍ¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍÍLÀÂÂÂ’MªIdentifierÍ	Í¦elmtIdMªIdentifierÍÍ ¯isInitialRenderN®BlockStatementÍ%ÍL‘T³ExpressionStatementÍ4ÍAU®CallExpressionÍ4Í@Z°MemberExpressionÍ4Í>MªIdentifierÍ4Í7£RowMªIdentifierÍ8Í>¦createÂÂÂMªIdentifierÍNÍQ£RowÂT³ExpressionStatementÍ]ÍŞU®CallExpressionÍ]ÍİZ°MemberExpressionÍ]Í{V®ThisExpressionÍ]ÍaMªIdentifierÍbÍ{¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍ|ÍØÀÂÂÂ’MªIdentifierÍ}Íƒ¦elmtIdMªIdentifierÍ…Í”¯isInitialRenderN®BlockStatementÍ™ÍØ’T³ExpressionStatementÍ¨Í´U®CallExpressionÍ¨Í³Z°MemberExpressionÍ¨Í±MªIdentifierÍ¨Íª¢IfMªIdentifierÍ«Í±¦createÂÂÂW«IfStatementÍÂÍÍX°BinaryExpressionÍÆÍäZ°MemberExpressionÍÆÍÏV®ThisExpressionÍÆÍÊMªIdentifierÍËÍÏ¤modeÂÂ£===Z°MemberExpressionÍÔÍäMªIdentifierÍÔÍŞªSliderModeMªIdentifierÍßÍä¥SPEEDÂÂN®BlockStatementÍæÍ‘T³ExpressionStatementÍùÍU®CallExpressionÍùÍZ°MemberExpressionÍùÍV®ThisExpressionÍùÍıMªIdentifierÍşÍºifElseBranchUpdateFunctionÂÂ’S§LiteralÍÍ ¡0P·ArrowFunctionExpressionÍÍÀÂÂÂN®BlockStatementÍ"Í‘T³ExpressionStatementÍ9ÍùU®CallExpressionÍ9ÍøZ°MemberExpressionÍ9ÍWV®ThisExpressionÍ9Í=MªIdentifierÍ>ÍW¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍXÍğÀÂÂÂ’MªIdentifierÍYÍ_¦elmtIdMªIdentifierÍaÍp¯isInitialRenderN®BlockStatementÍuÍğ”T³ExpressionStatementÍÍU®CallExpressionÍÍZ°MemberExpressionÍÍœMªIdentifierÍÍ•¥ImageMªIdentifierÍ–Íœ¦createÂÂ‘]°ObjectExpressionÍÍ•^¨PropertyÍŸÍ¦ÂÂÂS§LiteralÍŸÍ£¢id¤"id"S§LiteralÍ¥Í¦ ¡0¤init^¨PropertyÍ¨ÍµÂÂÂS§LiteralÍ¨Í®¤type¦"type"S§LiteralÍ°ÍµÍu0¥30000¤init^¨PropertyÍ·ÍÏÂÂÂMªIdentifierÍ·Í½¦params_¯ArrayExpressionÍ¿ÍÏ‘S§LiteralÍÀÍÎ¬speedLow.png®'speedLow.png'¤init^¨PropertyÍÑÍúÂÂÂS§LiteralÍÑÍİªbundleName¬"bundleName"S§LiteralÍßÍú¹com.example.sliderexample»"com.example.sliderexample"¤init^¨PropertyÍüÍÂÂÂS§LiteralÍüÍªmoduleName¬"moduleName"S§LiteralÍ
-Í¥entry§"entry"¤initÂT³ExpressionStatementÍ/ÍQU®CallExpressionÍ/ÍPZ°MemberExpressionÍ/Í>MªIdentifierÍ/Í4¥ImageMªIdentifierÍ5Í>©objectFitÂÂ‘Z°MemberExpressionÍ?ÍOMªIdentifierÍ?ÍG¨ImageFitMªIdentifierÍHÍO§ContainÂÂÂT³ExpressionStatementÍkÍ–U®CallExpressionÍkÍ•Z°MemberExpressionÍkÍwMªIdentifierÍkÍp¥ImageMªIdentifierÍqÍw¦heightÂÂ‘Z°MemberExpressionÍxÍ”MªIdentifierÍxÍ©ConstantsMªIdentifierÍ‚Í”²PANEL_IMAGE_HEIGHTÂÂÂT³ExpressionStatementÍ°ÍÙU®CallExpressionÍ°ÍØZ°MemberExpressionÍ°Í»MªIdentifierÍ°Íµ¥ImageMªIdentifierÍ¶Í»¥widthÂÂ‘Z°MemberExpressionÍ¼Í×MªIdentifierÍ¼ÍÅ©ConstantsMªIdentifierÍÆÍ×±PANEL_IMAGE_WIDTHÂÂÂMªIdentifierÍòÍ÷¥ImageÂÂN®BlockStatementÍ0ÍÍ‘T³ExpressionStatementÍCÍ¾U®CallExpressionÍCÍ½Z°MemberExpressionÍCÍbV®ThisExpressionÍCÍGMªIdentifierÍHÍbºifElseBranchUpdateFunctionÂÂ’S§LiteralÍcÍd¡1P·ArrowFunctionExpressionÍfÍ¼ÀÂÂÂN®BlockStatementÍlÍ¼’T³ExpressionStatementÍƒÍˆU®CallExpressionÍƒÍ‡Z°MemberExpressionÍƒÍ¡V®ThisExpressionÍƒÍ‡MªIdentifierÍˆÍ¡¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍ¢Í€ÀÂÂÂ’MªIdentifierÍ£Í©¦elmtIdMªIdentifierÍ«Íº¯isInitialRenderN®BlockStatementÍ¿Í€•T³ExpressionStatementÍÚÍşU®CallExpressionÍÚÍıZ°MemberExpressionÍÚÍåMªIdentifierÍÚÍŞ¤TextMªIdentifierÍßÍå¦createÂÂ‘Z°MemberExpressionÍæÍüMªIdentifierÍæÍï©ConstantsMªIdentifierÍğÍü¬PANEL_HOLDERÂÂÂT³ExpressionStatementÍÍAU®CallExpressionÍÍ@Z°MemberExpressionÍÍ%MªIdentifierÍÍ¤TextMªIdentifierÍÍ%¨fontSizeÂÂ‘Z°MemberExpressionÍ&Í?MªIdentifierÍ&Í/©ConstantsMªIdentifierÍ0Í?¯PANEL_FONT_SIZEÂÂÂT³ExpressionStatementÍ[Í~U®CallExpressionÍ[Í}Z°MemberExpressionÍ[ÍjMªIdentifierÍ[Í_¤TextMªIdentifierÍ`ÍjªfontWeightÂÂ‘Z°MemberExpressionÍkÍ|MªIdentifierÍkÍuªFontWeightMªIdentifierÍvÍ|¦MediumÂÂÂT³ExpressionStatementÍ˜ÍU®CallExpressionÍ˜ÍZ°MemberExpressionÍ˜Í¦MªIdentifierÍ˜Íœ¤TextMªIdentifierÍÍ¦©fontColorÂÂ‘]°ObjectExpressionÍ§Í•^¨PropertyÍ©Í·ÂÂÂS§LiteralÍ©Í­¢id¤"id"S§LiteralÍ¯Í·Î  ¨16777224¤init^¨PropertyÍ¹ÍÆÂÂÂS§LiteralÍ¹Í¿¤type¦"type"S§LiteralÍÁÍÆÍ'¥10001¤init^¨PropertyÍÈÍÒÂÂÂMªIdentifierÍÈÍÎ¦params_¯ArrayExpressionÍĞÍÒ¤init^¨PropertyÍÔÍıÂÂÂS§LiteralÍÔÍàªbundleName¬"bundleName"S§LiteralÍâÍı¹com.example.sliderexample»"com.example.sliderexample"¤init^¨PropertyÍÿÍÂÂÂS§LiteralÍÿÍªmoduleName¬"moduleName"S§LiteralÍÍ¥entry§"entry"¤initÂT³ExpressionStatementÍ2ÍiU®CallExpressionÍ2ÍhZ°MemberExpressionÍ2Í=MªIdentifierÍ2Í6¤TextMªIdentifierÍ7Í=¦marginÂÂ‘]°ObjectExpressionÍ>Íg‘^¨PropertyÍ@ÍeÂÂÂMªIdentifierÍ@ÍF¦bottomZ°MemberExpressionÍHÍeMªIdentifierÍHÍQ©ConstantsMªIdentifierÍRÍe³SPEED_MARGIN_BOTTOMÂÂ¤initÂMªIdentifierÍ‚Í†¤TextÂT³ExpressionStatementÍÍ©U®CallExpressionÍÍ¨Z°MemberExpressionÍÍ¦MªIdentifierÍÍ¢¤TextMªIdentifierÍ£Í¦£popÂÂÂÂMªIdentifierÍÚÍÜ¢IfÂT³ExpressionStatementÍèÍñU®CallExpressionÍèÍğZ°MemberExpressionÍèÍîMªIdentifierÍèÍê¢IfMªIdentifierÍëÍî£popÂÂÂT³ExpressionStatementÍûÍàU®CallExpressionÍûÍßZ°MemberExpressionÍûÍV®ThisExpressionÍûÍÿMªIdentifierÍ Í¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍÍÖÀÂÂÂ’MªIdentifierÍÍ!¦elmtIdMªIdentifierÍ#Í2¯isInitialRenderN®BlockStatementÍ7ÍÖ•T³ExpressionStatementÍFÍbU®CallExpressionÍFÍaZ°MemberExpressionÍFÍSMªIdentifierÍFÍL¦SliderMªIdentifierÍMÍS¦createÂÂ‘Z°MemberExpressionÍTÍ`V®ThisExpressionÍTÍXMªIdentifierÍYÍ`§optionsÂÂÂT³ExpressionStatementÍpÍU®CallExpressionÍpÍœZ°MemberExpressionÍpÍƒMªIdentifierÍpÍv¦SliderMªIdentifierÍwÍƒ¬layoutWeightÂÂ‘Z°MemberExpressionÍ„Í›MªIdentifierÍ„Í©ConstantsMªIdentifierÍÍ›­LAYOUT_WEIGHTÂÂÂT³ExpressionStatementÍ«Í×U®CallExpressionÍ«ÍÖZ°MemberExpressionÍ«Í¿MªIdentifierÍ«Í±¦SliderMªIdentifierÍ²Í¿­selectedColorÂÂ‘Z°MemberExpressionÍÀÍÕMªIdentifierÍÀÍÉ©ConstantsMªIdentifierÍÊÍÕ«SLIDER_SKINÂÂÂT³ExpressionStatementÍåÍEU®CallExpressionÍåÍDZ°MemberExpressionÍåÍôMªIdentifierÍåÍë¦SliderMªIdentifierÍìÍô¨onChangeÂÂ‘P·ArrowFunctionExpressionÍõÍCÀÂÂÂ’MªIdentifierÍöÍû¥valueMªIdentifierÍıÍ¤modeN®BlockStatementÍÍC‘T³ExpressionStatementÍÍ4U®CallExpressionÍÍ3Z°MemberExpressionÍÍ&V®ThisExpressionÍÍMªIdentifierÍÍ&¨callbackÂÂ’MªIdentifierÍ'Í,¥valueMªIdentifierÍ.Í2¤modeÂÂT³ExpressionStatementÍSÍËU®CallExpressionÍSÍÊZ°MemberExpressionÍSÍ`MªIdentifierÍSÍY¦SliderMªIdentifierÍZÍ`¦marginÂÂ‘]°ObjectExpressionÍaÍÉ’^¨PropertyÍcÍ‹ÂÂÂMªIdentifierÍcÍg¤leftZ°MemberExpressionÍiÍ‹MªIdentifierÍiÍr©ConstantsMªIdentifierÍsÍ‹¸SLIDER_MARGIN_HORIZONTALÂÂ¤init^¨PropertyÍÍÇÂÂÂMªIdentifierÍÍ£¥rightZ°MemberExpressionÍ¥ÍÇMªIdentifierÍ¥Í®©ConstantsMªIdentifierÍ¯ÍÇ¸SLIDER_MARGIN_HORIZONTALÂÂ¤initÂMªIdentifierÍØÍŞ¦SliderÂT³ExpressionStatementÍêÍ U®CallExpressionÍêÍ Z°MemberExpressionÍêÍV®ThisExpressionÍêÍîMªIdentifierÍïÍ¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍ	ÍşÀÂÂÂ’MªIdentifierÍ
-Í¦elmtIdMªIdentifierÍÍ!¯isInitialRenderN®BlockStatementÍ&Íş’T³ExpressionStatementÍ5ÍAU®CallExpressionÍ5Í@Z°MemberExpressionÍ5Í>MªIdentifierÍ5Í7¢IfMªIdentifierÍ8Í>¦createÂÂÂW«IfStatementÍOÍóX°BinaryExpressionÍSÍqZ°MemberExpressionÍSÍ\V®ThisExpressionÍSÍWMªIdentifierÍXÍ\¤modeÂÂ£===Z°MemberExpressionÍaÍqMªIdentifierÍaÍkªSliderModeMªIdentifierÍlÍq¥SPEEDÂÂN®BlockStatementÍsÍ?‘T³ExpressionStatementÍ†Í0U®CallExpressionÍ†Í/Z°MemberExpressionÍ†Í¥V®ThisExpressionÍ†ÍŠMªIdentifierÍ‹Í¥ºifElseBranchUpdateFunctionÂÂ’S§LiteralÍ¦Í§ ¡0P·ArrowFunctionExpressionÍ©Í.ÀÂÂÂN®BlockStatementÍ¯Í.‘T³ExpressionStatementÍÆÍU®CallExpressionÍÆÍZ°MemberExpressionÍÆÍäV®ThisExpressionÍÆÍÊMªIdentifierÍËÍä¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍåÍÀÂÂÂ’MªIdentifierÍæÍì¦elmtIdMªIdentifierÍîÍı¯isInitialRenderN®BlockStatementÍÍ–T³ExpressionStatementÍÍŸU®CallExpressionÍÍZ°MemberExpressionÍÍ)MªIdentifierÍÍ"¥ImageMªIdentifierÍ#Í)¦createÂÂ‘]°ObjectExpressionÍ*Í•^¨PropertyÍ,Í3ÂÂÂS§LiteralÍ,Í0¢id¤"id"S§LiteralÍ2Í3 ¡0¤init^¨PropertyÍ5ÍBÂÂÂS§LiteralÍ5Í;¤type¦"type"S§LiteralÍ=ÍBÍu0¥30000¤init^¨PropertyÍDÍYÂÂÂMªIdentifierÍDÍJ¦params_¯ArrayExpressionÍLÍY‘S§LiteralÍMÍX©speed.png«'speed.png'¤init^¨PropertyÍ[Í„ÂÂÂS§LiteralÍ[ÍgªbundleName¬"bundleName"S§LiteralÍiÍ„¹com.example.sliderexample»"com.example.sliderexample"¤init^¨PropertyÍ†Í›ÂÂÂS§LiteralÍ†Í’ªmoduleName¬"moduleName"S§LiteralÍ”Í›¥entry§"entry"¤initÂT³ExpressionStatementÍ¹ÍÛU®CallExpressionÍ¹ÍÚZ°MemberExpressionÍ¹ÍÈMªIdentifierÍ¹Í¾¥ImageMªIdentifierÍ¿ÍÈ©objectFitÂÂ‘Z°MemberExpressionÍÉÍÙMªIdentifierÍÉÍÑ¨ImageFitMªIdentifierÍÒÍÙ§ContainÂÂÂT³ExpressionStatementÍõÍ$U®CallExpressionÍõÍ#Z°MemberExpressionÍõÍMªIdentifierÍõÍú¥ImageMªIdentifierÍûÍ¦heightÂÂ‘Z°MemberExpressionÍÍ"MªIdentifierÍÍ©ConstantsMªIdentifierÍÍ"¶PANEL_IMAGE_BIG_HEIGHTÂÂÂT³ExpressionStatementÍ>ÍkU®CallExpressionÍ>ÍjZ°MemberExpressionÍ>ÍIMªIdentifierÍ>ÍC¥ImageMªIdentifierÍDÍI¥widthÂÂ‘Z°MemberExpressionÍJÍiMªIdentifierÍJÍS©ConstantsMªIdentifierÍTÍiµPANEL_IMAGE_BIG_WIDTHÂÂÂT³ExpressionStatementÍ…Í´U®CallExpressionÍ…Í³Z°MemberExpressionÍ…Í‘MªIdentifierÍ…ÍŠ¥ImageMªIdentifierÍ‹Í‘¦heightÂÂ‘Z°MemberExpressionÍ’Í²MªIdentifierÍ’Í›©ConstantsMªIdentifierÍœÍ²¶PANEL_IMAGE_BIG_HEIGHTÂÂÂT³ExpressionStatementÍÎÍûU®CallExpressionÍÎÍúZ°MemberExpressionÍÎÍÙMªIdentifierÍÎÍÓ¥ImageMªIdentifierÍÔÍÙ¥widthÂÂ‘Z°MemberExpressionÍÚÍùMªIdentifierÍÚÍã©ConstantsMªIdentifierÍäÍùµPANEL_IMAGE_BIG_WIDTHÂÂÂMªIdentifierÍÍ¥ImageÂÂN®BlockStatementÍRÍó‘T³ExpressionStatementÍeÍäU®CallExpressionÍeÍãZ°MemberExpressionÍeÍ„V®ThisExpressionÍeÍiMªIdentifierÍjÍ„ºifElseBranchUpdateFunctionÂÂ’S§LiteralÍ…Í†¡1P·ArrowFunctionExpressionÍˆÍâÀÂÂÂN®BlockStatementÍÍâ’T³ExpressionStatementÍ¥Í®U®CallExpressionÍ¥Í­Z°MemberExpressionÍ¥ÍÃV®ThisExpressionÍ¥Í©MªIdentifierÍªÍÃ¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍÄÍ¦ÀÂÂÂ’MªIdentifierÍÅÍË¦elmtIdMªIdentifierÍÍÍÜ¯isInitialRenderN®BlockStatementÍáÍ¦•T³ExpressionStatementÍüÍ U®CallExpressionÍüÍZ°MemberExpressionÍüÍMªIdentifierÍüÍ ¤TextMªIdentifierÍÍ¦createÂÂ‘Z°MemberExpressionÍÍMªIdentifierÍÍ©ConstantsMªIdentifierÍÍ¬PANEL_HOLDERÂÂÂT³ExpressionStatementÍ:ÍgU®CallExpressionÍ:ÍfZ°MemberExpressionÍ:ÍGMªIdentifierÍ:Í>¤TextMªIdentifierÍ?ÍG¨fontSizeÂÂ‘Z°MemberExpressionÍHÍeMªIdentifierÍHÍQ©ConstantsMªIdentifierÍRÍe³PANEL_END_FONT_SIZEÂÂÂT³ExpressionStatementÍÍ¤U®CallExpressionÍÍ£Z°MemberExpressionÍÍMªIdentifierÍÍ…¤TextMªIdentifierÍ†ÍªfontWeightÂÂ‘Z°MemberExpressionÍ‘Í¢MªIdentifierÍ‘Í›ªFontWeightMªIdentifierÍœÍ¢¦MediumÂÂÂT³ExpressionStatementÍ¾Í>U®CallExpressionÍ¾Í=Z°MemberExpressionÍ¾ÍÌMªIdentifierÍ¾ÍÂ¤TextMªIdentifierÍÃÍÌ©fontColorÂÂ‘]°ObjectExpressionÍÍÍ<•^¨PropertyÍÏÍİÂÂÂS§LiteralÍÏÍÓ¢id¤"id"S§LiteralÍÕÍİÎ  ¨16777224¤init^¨PropertyÍßÍìÂÂÂS§LiteralÍßÍå¤type¦"type"S§LiteralÍçÍìÍ'¥10001¤init^¨PropertyÍîÍøÂÂÂMªIdentifierÍîÍô¦params_¯ArrayExpressionÍöÍø¤init^¨PropertyÍúÍ#ÂÂÂS§LiteralÍúÍªbundleName¬"bundleName"S§LiteralÍÍ#¹com.example.sliderexample»"com.example.sliderexample"¤init^¨PropertyÍ%Í:ÂÂÂS§LiteralÍ%Í1ªmoduleName¬"moduleName"S§LiteralÍ3Í:¥entry§"entry"¤initÂT³ExpressionStatementÍXÍU®CallExpressionÍXÍZ°MemberExpressionÍXÍcMªIdentifierÍXÍ\¤TextMªIdentifierÍ]Íc¦marginÂÂ‘]°ObjectExpressionÍdÍ‘^¨PropertyÍfÍ‹ÂÂÂMªIdentifierÍfÍl¦bottomZ°MemberExpressionÍnÍ‹MªIdentifierÍnÍw©ConstantsMªIdentifierÍxÍ‹³SPEED_MARGIN_BOTTOMÂÂ¤initÂMªIdentifierÍ¨Í¬¤TextÂT³ExpressionStatementÍÄÍÏU®CallExpressionÍÄÍÎZ°MemberExpressionÍÄÍÌMªIdentifierÍÄÍÈ¤TextMªIdentifierÍÉÍÌ£popÂÂÂÂMªIdentifierÍ  Í ¢IfÂT³ExpressionStatementÍ Í U®CallExpressionÍ Í Z°MemberExpressionÍ Í MªIdentifierÍ Í ¢IfMªIdentifierÍ Í £popÂÂÂT³ExpressionStatementÍ !Í +U®CallExpressionÍ !Í *Z°MemberExpressionÍ !Í (MªIdentifierÍ !Í $£RowMªIdentifierÍ %Í (£popÂÂÂT³ExpressionStatementÍ 5Í BU®CallExpressionÍ 5Í AZ°MemberExpressionÍ 5Í ?MªIdentifierÍ 5Í ;¦ColumnMªIdentifierÍ <Í ?£popÂÂÂT³ExpressionStatementÍ LÍ YU®CallExpressionÍ LÍ XZ°MemberExpressionÍ LÍ VMªIdentifierÍ LÍ R¦ColumnMªIdentifierÍ SÍ V£popÂÂÂO°MethodDefinitionÍ fÍ ÂÂMªIdentifierÍ fÍ n¨rerender¦methodP²FunctionExpressionÍ nÍ ÀÂÂÂN®BlockStatementÍ qÍ ‘T³ExpressionStatementÍ |Í —U®CallExpressionÍ |Í –Z°MemberExpressionÍ |Í ”V®ThisExpressionÍ |Í €MªIdentifierÍ Í ”³updateDirtyElementsÂÂÂÀ‘Ôr`•¤type¥start£endªspecifiers¦source±ImportDeclarationÍîÍ*’Ôra•¤type¥start£end¨imported¥local¯ImportSpecifierÍ÷Í MªIdentifierÍ÷Í ©ConstantsMªIdentifierÍ÷Í ©Constantsa¯ImportSpecifierÍÍMªIdentifierÍÍªSliderModeMªIdentifierÍÍªSliderModeS§LiteralÍÍ)³../common/Constantsµ'../common/Constants'
+•Í
+›¦ColumnMªIdentifierÍ
+œÍ
+¢¦createÂÂÂT³ExpressionStatementÍ
+³ÍU®CallExpressionÍ
+³ÍZ°MemberExpressionÍ
+³Í
+ÁMªIdentifierÍ
+³Í
+¹¦ColumnMªIdentifierÍ
+ºÍ
+Á§paddingÂÂ‘Ôr]”¤type¥start£endªproperties°ObjectExpressionÍ
+ÂÍ’Ôr^™¤type¥start£end¦method©shorthand¨computed£key¥value¤kind¨PropertyÍ
+ÄÍ
+áÂÂÂMªIdentifierÍ
+ÄÍ
+È¤leftZ°MemberExpressionÍ
+ÊÍ
+áMªIdentifierÍ
+ÊÍ
+Ó©ConstantsMªIdentifierÍ
+ÔÍ
+á­PANEL_PADDINGÂÂ¤init^¨PropertyÍ
+ôÍÂÂÂMªIdentifierÍ
+ôÍ
+ù¥rightZ°MemberExpressionÍ
+ûÍMªIdentifierÍ
+ûÍ©ConstantsMªIdentifierÍÍ­PANEL_PADDINGÂÂ¤initÂT³ExpressionStatementÍ$ÍKU®CallExpressionÍ$ÍJZ°MemberExpressionÍ$Í0MªIdentifierÍ$Í*¦ColumnMªIdentifierÍ+Í0¥widthÂÂ‘Z°MemberExpressionÍ1ÍIMªIdentifierÍ1Í:©ConstantsMªIdentifierÍ;ÍI®PERCENTAGE_100ÂÂÂT³ExpressionStatementÍYÍƒU®CallExpressionÍYÍ‚Z°MemberExpressionÍYÍjMªIdentifierÍYÍ_¦ColumnMªIdentifierÍ`ÍjªalignItemsÂÂ‘Z°MemberExpressionÍkÍMªIdentifierÍkÍz¯HorizontalAlignMªIdentifierÍ{Í¦CenterÂÂÂT³ExpressionStatementÍ‘Í¹U®CallExpressionÍ‘Í¸Z°MemberExpressionÍ‘Í¦MªIdentifierÍ‘Í—¦ColumnMªIdentifierÍ˜Í¦®justifyContentÂÂ‘Z°MemberExpressionÍ§Í·MªIdentifierÍ§Í°©FlexAlignMªIdentifierÍ±Í·¦CenterÂÂÂMªIdentifierÍÆÍÌ¦ColumnÂT³ExpressionStatementÍØÍIU®CallExpressionÍØÍHZ°MemberExpressionÍØÍöV®ThisExpressionÍØÍÜMªIdentifierÍİÍö¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍ÷ÍAÀÂÂÂ’MªIdentifierÍøÍş¦elmtIdMªIdentifierÍ Í¯isInitialRenderN®BlockStatementÍÍA—T³ExpressionStatementÍ#Í;U®CallExpressionÍ#Í:Z°MemberExpressionÍ#Í.MªIdentifierÍ#Í'¤TextMªIdentifierÍ(Í.¦createÂÂ‘Z°MemberExpressionÍ/Í9V®ThisExpressionÍ/Í3MªIdentifierÍ4Í9¥titleÂÂÂT³ExpressionStatementÍIÍjU®CallExpressionÍIÍiZ°MemberExpressionÍIÍSMªIdentifierÍIÍM¤TextMªIdentifierÍNÍS¥widthÂÂ‘U®CallExpressionÍTÍhZ°MemberExpressionÍTÍfV®ThisExpressionÍTÍXMªIdentifierÍYÍf­getPanelWidthÂÂÂÂT³ExpressionStatementÍxÍ¨U®CallExpressionÍxÍ§Z°MemberExpressionÍxÍ„MªIdentifierÍxÍ|¤TextMªIdentifierÍ}Í„§paddingÂÂ‘]°ObjectExpressionÍ…Í¦‘^¨PropertyÍ‡Í¤ÂÂÂMªIdentifierÍ‡Í‹¤leftZ°MemberExpressionÍÍ¤MªIdentifierÍÍ–©ConstantsMªIdentifierÍ—Í¤­TITLE_PADDINGÂÂ¤initÂT³ExpressionStatementÍ¶ÍõU®CallExpressionÍ¶ÍôZ°MemberExpressionÍ¶ÍÃMªIdentifierÍ¶Íº¤TextMªIdentifierÍ»ÍÃ¨fontSizeÂÂ‘U®CallExpressionÍÄÍóZ°MemberExpressionÍÄÍŞV®ThisExpressionÍÄÍÈMªIdentifierÍÉÍŞµgetResponsiveFontSizeÂÂ‘Z°MemberExpressionÍßÍòMªIdentifierÍßÍè©ConstantsMªIdentifierÍéÍò©FONT_SIZEÂÂÂÂT³ExpressionStatementÍÍ&U®CallExpressionÍÍ%Z°MemberExpressionÍÍMªIdentifierÍÍ¤TextMªIdentifierÍÍªfontWeightÂÂ‘Z°MemberExpressionÍÍ$MªIdentifierÍÍªFontWeightMªIdentifierÍÍ$¦MediumÂÂÂT³ExpressionStatementÍ4Í´U®CallExpressionÍ4Í³Z°MemberExpressionÍ4ÍBMªIdentifierÍ4Í8¤TextMªIdentifierÍ9ÍB©fontColorÂÂ‘]°ObjectExpressionÍCÍ²•^¨PropertyÍEÍSÂÂÂS§LiteralÍEÍI¢id¤"id"S§LiteralÍKÍSÎ  ¨16777224¤init^¨PropertyÍUÍbÂÂÂS§LiteralÍUÍ[¤type¦"type"S§LiteralÍ]ÍbÍ'¥10001¤init^¨PropertyÍdÍnÂÂÂMªIdentifierÍdÍj¦paramsÔr_”¤type¥start£end¨elements¯ArrayExpressionÍlÍn¤init^¨PropertyÍpÍ™ÂÂÂS§LiteralÍpÍ|ªbundleName¬"bundleName"S§LiteralÍ~Í™¹com.example.sliderexample»"com.example.sliderexample"¤init^¨PropertyÍ›Í°ÂÂÂS§LiteralÍ›Í§ªmoduleName¬"moduleName"S§LiteralÍ©Í°¥entry§"entry"¤initÂT³ExpressionStatementÍÂÍ6U®CallExpressionÍÂÍ5Z°MemberExpressionÍÂÍÍMªIdentifierÍÂÍÆ¤TextMªIdentifierÍÇÍÍ¦marginÂÂ‘]°ObjectExpressionÍÎÍ4’^¨PropertyÍĞÍ÷ÂÂÂMªIdentifierÍĞÍÔ¤leftZ°MemberExpressionÍÖÍ÷MªIdentifierÍÖÍß©ConstantsMªIdentifierÍàÍ÷·TITLE_MARGIN_HORIZONTALÂÂ¤init^¨PropertyÍ
+Í2ÂÂÂMªIdentifierÍ
+Í¥rightZ°MemberExpressionÍÍ2MªIdentifierÍÍ©ConstantsMªIdentifierÍÍ2·TITLE_MARGIN_HORIZONTALÂÂ¤initÂMªIdentifierÍCÍG¤TextÂT³ExpressionStatementÍSÍ^U®CallExpressionÍSÍ]Z°MemberExpressionÍSÍ[MªIdentifierÍSÍW¤TextMªIdentifierÍXÍ[£popÂÂÂT³ExpressionStatementÍhÍ½U®CallExpressionÍhÍ¼Z°MemberExpressionÍhÍ†V®ThisExpressionÍhÍlMªIdentifierÍmÍ†¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍ‡Í³ÀÂÂÂ’MªIdentifierÍˆÍ¦elmtIdMªIdentifierÍÍŸ¯isInitialRenderN®BlockStatementÍ¤Í³˜T³ExpressionStatementÍ³ÍÃU®CallExpressionÍ³ÍÂZ°MemberExpressionÍ³ÍÀMªIdentifierÍ³Í¹¦ColumnMªIdentifierÍºÍÀ¦createÂÂÂT³ExpressionStatementÍÑÍùU®CallExpressionÍÑÍøZ°MemberExpressionÍÑÍæMªIdentifierÍÑÍ×¦ColumnMªIdentifierÍØÍæ®justifyContentÂÂ‘Z°MemberExpressionÍçÍ÷MªIdentifierÍçÍğ©FlexAlignMªIdentifierÍñÍ÷¦CenterÂÂÂT³ExpressionStatementÍÍ+U®CallExpressionÍÍ*Z°MemberExpressionÍÍMªIdentifierÍÍ¦ColumnMªIdentifierÍÍ¯backgroundColorÂÂ‘Z°MemberExpressionÍÍ)MªIdentifierÍÍ#¥ColorMªIdentifierÍ$Í)¥WhiteÂÂÂT³ExpressionStatementÍ9ÍeU®CallExpressionÍ9ÍdZ°MemberExpressionÍ9ÍLMªIdentifierÍ9Í?¦ColumnMªIdentifierÍ@ÍL¬borderRadiusÂÂ‘Z°MemberExpressionÍMÍcMªIdentifierÍMÍV©ConstantsMªIdentifierÍWÍc¬PANEL_RADIUSÂÂÂT³ExpressionStatementÍsÍ˜U®CallExpressionÍsÍ—Z°MemberExpressionÍsÍ€MªIdentifierÍsÍy¦ColumnMªIdentifierÍzÍ€¦heightÂÂ‘U®CallExpressionÍÍ–Z°MemberExpressionÍÍ”V®ThisExpressionÍÍ…MªIdentifierÍ†Í”®getPanelHeightÂÂÂÂT³ExpressionStatementÍ¦ÍÉU®CallExpressionÍ¦ÍÈZ°MemberExpressionÍ¦Í²MªIdentifierÍ¦Í¬¦ColumnMªIdentifierÍ­Í²¥widthÂÂ‘U®CallExpressionÍ³ÍÇZ°MemberExpressionÍ³ÍÅV®ThisExpressionÍ³Í·MªIdentifierÍ¸ÍÅ­getPanelWidthÂÂÂÂT³ExpressionStatementÍ×Í:U®CallExpressionÍ×Í9Z°MemberExpressionÍ×ÍåMªIdentifierÍ×Íİ¦ColumnMªIdentifierÍŞÍå§paddingÂÂ‘]°ObjectExpressionÍæÍ8’^¨PropertyÍèÍÂÂÂMªIdentifierÍèÍì¤leftZ°MemberExpressionÍîÍMªIdentifierÍîÍ÷©ConstantsMªIdentifierÍøÍ­PANEL_PADDINGÂÂ¤init^¨PropertyÍÍ6ÂÂÂMªIdentifierÍÍ¥rightZ°MemberExpressionÍÍ6MªIdentifierÍÍ(©ConstantsMªIdentifierÍ)Í6­PANEL_PADDINGÂÂ¤initÂT³ExpressionStatementÍHÍ¨U®CallExpressionÍHÍ§Z°MemberExpressionÍHÍUMªIdentifierÍHÍN¦ColumnMªIdentifierÍOÍU¦marginÂÂ‘]°ObjectExpressionÍVÍ¦’^¨PropertyÍXÍsÂÂÂMªIdentifierÍXÍ[£topZ°MemberExpressionÍ]ÍsMªIdentifierÍ]Íf©ConstantsMªIdentifierÍgÍs¬PANEL_MARGINÂÂ¤init^¨PropertyÍ†Í¤ÂÂÂMªIdentifierÍ†ÍŒ¦bottomZ°MemberExpressionÍÍ¤MªIdentifierÍÍ—©ConstantsMªIdentifierÍ˜Í¤¬PANEL_MARGINÂÂ¤initÂMªIdentifierÍµÍ»¦ColumnÂT³ExpressionStatementÍÇÍU®CallExpressionÍÇÍŒZ°MemberExpressionÍÇÍåV®ThisExpressionÍÇÍËMªIdentifierÍÌÍå¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍæÍ…ÀÂÂÂ’MªIdentifierÍçÍí¦elmtIdMªIdentifierÍïÍş¯isInitialRenderN®BlockStatementÍÍ…•T³ExpressionStatementÍÍ)U®CallExpressionÍÍ(Z°MemberExpressionÍÍMªIdentifierÍÍ¤TextMªIdentifierÍÍ¦createÂÂ‘Z°MemberExpressionÍÍ'V®ThisExpressionÍÍ"MªIdentifierÍ#Í'¤textÂÂÂT³ExpressionStatementÍ7ÍvU®CallExpressionÍ7ÍuZ°MemberExpressionÍ7ÍDMªIdentifierÍ7Í;¤TextMªIdentifierÍ<ÍD¨fontSizeÂÂ‘U®CallExpressionÍEÍtZ°MemberExpressionÍEÍ_V®ThisExpressionÍEÍIMªIdentifierÍJÍ_µgetResponsiveFontSizeÂÂ‘Z°MemberExpressionÍ`ÍsMªIdentifierÍ`Íi©ConstantsMªIdentifierÍjÍs©FONT_SIZEÂÂÂÂT³ExpressionStatementÍ„Í§U®CallExpressionÍ„Í¦Z°MemberExpressionÍ„Í“MªIdentifierÍ„Íˆ¤TextMªIdentifierÍ‰Í“ªfontWeightÂÂ‘Z°MemberExpressionÍ”Í¥MªIdentifierÍ”ÍªFontWeightMªIdentifierÍŸÍ¥¦MediumÂÂÂT³ExpressionStatementÍµÍ5U®CallExpressionÍµÍ4Z°MemberExpressionÍµÍÃMªIdentifierÍµÍ¹¤TextMªIdentifierÍºÍÃ©fontColorÂÂ‘]°ObjectExpressionÍÄÍ3•^¨PropertyÍÆÍÔÂÂÂS§LiteralÍÆÍÊ¢id¤"id"S§LiteralÍÌÍÔÎ  ¨16777224¤init^¨PropertyÍÖÍãÂÂÂS§LiteralÍÖÍÜ¤type¦"type"S§LiteralÍŞÍãÍ'¥10001¤init^¨PropertyÍåÍïÂÂÂMªIdentifierÍåÍë¦params_¯ArrayExpressionÍíÍï¤init^¨PropertyÍñÍÂÂÂS§LiteralÍñÍıªbundleName¬"bundleName"S§LiteralÍÿÍ¹com.example.sliderexample»"com.example.sliderexample"¤init^¨PropertyÍÍ1ÂÂÂS§LiteralÍÍ(ªmoduleName¬"moduleName"S§LiteralÍ*Í1¥entry§"entry"¤initÂT³ExpressionStatementÍCÍzU®CallExpressionÍCÍyZ°MemberExpressionÍCÍNMªIdentifierÍCÍG¤TextMªIdentifierÍHÍN¦marginÂÂ‘]°ObjectExpressionÍOÍx‘^¨PropertyÍQÍvÂÂÂMªIdentifierÍQÍW¦bottomZ°MemberExpressionÍYÍvMªIdentifierÍYÍb©ConstantsMªIdentifierÍcÍv³SPEED_MARGIN_BOTTOMÂÂ¤initÂMªIdentifierÍ‡Í‹¤TextÂT³ExpressionStatementÍ—Í¢U®CallExpressionÍ—Í¡Z°MemberExpressionÍ—ÍŸMªIdentifierÍ—Í›¤TextMªIdentifierÍœÍŸ£popÂÂÂT³ExpressionStatementÍ¬ÍU®CallExpressionÍ¬ÍZ°MemberExpressionÍ¬ÍÊV®ThisExpressionÍ¬Í°MªIdentifierÍ±ÍÊ¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍËÍÀÂÂÂ’MªIdentifierÍÌÍÒ¦elmtIdMªIdentifierÍÔÍã¯isInitialRenderN®BlockStatementÍèÍ‘T³ExpressionStatementÍ÷ÍU®CallExpressionÍ÷ÍZ°MemberExpressionÍ÷ÍMªIdentifierÍ÷Íú£RowMªIdentifierÍûÍ¦createÂÂÂMªIdentifierÍÍ£RowÂT³ExpressionStatementÍ ÍíU®CallExpressionÍ ÍìZ°MemberExpressionÍ Í>V®ThisExpressionÍ Í$MªIdentifierÍ%Í>¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍ?ÍçÀÂÂÂ’MªIdentifierÍ@ÍF¦elmtIdMªIdentifierÍHÍW¯isInitialRenderN®BlockStatementÍ\Íç’T³ExpressionStatementÍkÍwU®CallExpressionÍkÍvZ°MemberExpressionÍkÍtMªIdentifierÍkÍm¢IfMªIdentifierÍnÍt¦createÂÂÂW«IfStatementÍ…ÍÜX°BinaryExpressionÍ‰Í§Z°MemberExpressionÍ‰Í’V®ThisExpressionÍ‰ÍMªIdentifierÍÍ’¤modeÂÂ£===Z°MemberExpressionÍ—Í§MªIdentifierÍ—Í¡ªSliderModeMªIdentifierÍ¢Í§¥SPEEDÂÂN®BlockStatementÍ©Í‘T³ExpressionStatementÍ¼ÍU®CallExpressionÍ¼Í Z°MemberExpressionÍ¼ÍÛV®ThisExpressionÍ¼ÍÀMªIdentifierÍÁÍÛºifElseBranchUpdateFunctionÂÂ’S§LiteralÍÜÍİ ¡0P·ArrowFunctionExpressionÍßÍÿÀÂÂÂN®BlockStatementÍåÍÿ‘T³ExpressionStatementÍüÍìU®CallExpressionÍüÍëZ°MemberExpressionÍüÍV®ThisExpressionÍüÍ MªIdentifierÍÍ¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍÍãÀÂÂÂ’MªIdentifierÍÍ"¦elmtIdMªIdentifierÍ$Í3¯isInitialRenderN®BlockStatementÍ8Íã”T³ExpressionStatementÍSÍØU®CallExpressionÍSÍ×Z°MemberExpressionÍSÍ_MªIdentifierÍSÍX¥ImageMªIdentifierÍYÍ_¦createÂÂ‘]°ObjectExpressionÍ`ÍÖ•^¨PropertyÍbÍiÂÂÂS§LiteralÍbÍf¢id¤"id"S§LiteralÍhÍi ¡0¤init^¨PropertyÍkÍxÂÂÂS§LiteralÍkÍq¤type¦"type"S§LiteralÍsÍxÍu0¥30000¤init^¨PropertyÍzÍ’ÂÂÂMªIdentifierÍzÍ€¦params_¯ArrayExpressionÍ‚Í’‘S§LiteralÍƒÍ‘¬speedLow.png®'speedLow.png'¤init^¨PropertyÍ”Í½ÂÂÂS§LiteralÍ”Í ªbundleName¬"bundleName"S§LiteralÍ¢Í½¹com.example.sliderexample»"com.example.sliderexample"¤init^¨PropertyÍ¿ÍÔÂÂÂS§LiteralÍ¿ÍËªmoduleName¬"moduleName"S§LiteralÍÍÍÔ¥entry§"entry"¤initÂT³ExpressionStatementÍòÍU®CallExpressionÍòÍZ°MemberExpressionÍòÍMªIdentifierÍòÍ÷¥ImageMªIdentifierÍøÍ©objectFitÂÂ‘Z°MemberExpressionÍÍMªIdentifierÍÍ
+¨ImageFitMªIdentifierÍÍ§ContainÂÂÂT³ExpressionStatementÍ.ÍqU®CallExpressionÍ.ÍpZ°MemberExpressionÍ.Í:MªIdentifierÍ.Í3¥ImageMªIdentifierÍ4Í:¦heightÂÂ‘U®CallExpressionÍ;ÍoZ°MemberExpressionÍ;ÍQV®ThisExpressionÍ;Í?MªIdentifierÍ@ÍQ±getResponsiveSizeÂÂ‘Z°MemberExpressionÍRÍnMªIdentifierÍRÍ[©ConstantsMªIdentifierÍ\Ín²PANEL_IMAGE_HEIGHTÂÂÂÂT³ExpressionStatementÍ‹ÍÌU®CallExpressionÍ‹ÍËZ°MemberExpressionÍ‹Í–MªIdentifierÍ‹Í¥ImageMªIdentifierÍ‘Í–¥widthÂÂ‘U®CallExpressionÍ—ÍÊZ°MemberExpressionÍ—Í­V®ThisExpressionÍ—Í›MªIdentifierÍœÍ­±getResponsiveSizeÂÂ‘Z°MemberExpressionÍ®ÍÉMªIdentifierÍ®Í·©ConstantsMªIdentifierÍ¸ÍÉ±PANEL_IMAGE_WIDTHÂÂÂÂMªIdentifierÍåÍê¥ImageÂÂN®BlockStatementÍ#ÍÜ‘T³ExpressionStatementÍ6ÍÍU®CallExpressionÍ6ÍÌZ°MemberExpressionÍ6ÍUV®ThisExpressionÍ6Í:MªIdentifierÍ;ÍUºifElseBranchUpdateFunctionÂÂ’S§LiteralÍVÍW¡1P·ArrowFunctionExpressionÍYÍËÀÂÂÂN®BlockStatementÍ_ÍË’T³ExpressionStatementÍvÍ—U®CallExpressionÍvÍ–Z°MemberExpressionÍvÍ”V®ThisExpressionÍvÍzMªIdentifierÍ{Í”¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍ•ÍÀÂÂÂ’MªIdentifierÍ–Íœ¦elmtIdMªIdentifierÍÍ­¯isInitialRenderN®BlockStatementÍ²Í•T³ExpressionStatementÍÍÍñU®CallExpressionÍÍÍğZ°MemberExpressionÍÍÍØMªIdentifierÍÍÍÑ¤TextMªIdentifierÍÒÍØ¦createÂÂ‘Z°MemberExpressionÍÙÍïMªIdentifierÍÙÍâ©ConstantsMªIdentifierÍãÍï¬PANEL_HOLDERÂÂÂT³ExpressionStatementÍÍPU®CallExpressionÍÍOZ°MemberExpressionÍÍMªIdentifierÍÍ¤TextMªIdentifierÍÍ¨fontSizeÂÂ‘U®CallExpressionÍÍNZ°MemberExpressionÍÍ3V®ThisExpressionÍÍMªIdentifierÍÍ3µgetResponsiveFontSizeÂÂ‘Z°MemberExpressionÍ4ÍMMªIdentifierÍ4Í=©ConstantsMªIdentifierÍ>ÍM¯PANEL_FONT_SIZEÂÂÂÂT³ExpressionStatementÍjÍU®CallExpressionÍjÍŒZ°MemberExpressionÍjÍyMªIdentifierÍjÍn¤TextMªIdentifierÍoÍyªfontWeightÂÂ‘Z°MemberExpressionÍzÍ‹MªIdentifierÍzÍ„ªFontWeightMªIdentifierÍ…Í‹¦MediumÂÂÂT³ExpressionStatementÍ§Í'U®CallExpressionÍ§Í&Z°MemberExpressionÍ§ÍµMªIdentifierÍ§Í«¤TextMªIdentifierÍ¬Íµ©fontColorÂÂ‘]°ObjectExpressionÍ¶Í%•^¨PropertyÍ¸ÍÆÂÂÂS§LiteralÍ¸Í¼¢id¤"id"S§LiteralÍ¾ÍÆÎ  ¨16777224¤init^¨PropertyÍÈÍÕÂÂÂS§LiteralÍÈÍÎ¤type¦"type"S§LiteralÍĞÍÕÍ'¥10001¤init^¨PropertyÍ×ÍáÂÂÂMªIdentifierÍ×Íİ¦params_¯ArrayExpressionÍßÍá¤init^¨PropertyÍãÍÂÂÂS§LiteralÍãÍïªbundleName¬"bundleName"S§LiteralÍñÍ¹com.example.sliderexample»"com.example.sliderexample"¤init^¨PropertyÍÍ#ÂÂÂS§LiteralÍÍªmoduleName¬"moduleName"S§LiteralÍÍ#¥entry§"entry"¤initÂT³ExpressionStatementÍAÍxU®CallExpressionÍAÍwZ°MemberExpressionÍAÍLMªIdentifierÍAÍE¤TextMªIdentifierÍFÍL¦marginÂÂ‘]°ObjectExpressionÍMÍv‘^¨PropertyÍOÍtÂÂÂMªIdentifierÍOÍU¦bottomZ°MemberExpressionÍWÍtMªIdentifierÍWÍ`©ConstantsMªIdentifierÍaÍt³SPEED_MARGIN_BOTTOMÂÂ¤initÂMªIdentifierÍ‘Í•¤TextÂT³ExpressionStatementÍ­Í¸U®CallExpressionÍ­Í·Z°MemberExpressionÍ­ÍµMªIdentifierÍ­Í±¤TextMªIdentifierÍ²Íµ£popÂÂÂÂMªIdentifierÍéÍë¢IfÂT³ExpressionStatementÍ÷Í U®CallExpressionÍ÷ÍÿZ°MemberExpressionÍ÷ÍıMªIdentifierÍ÷Íù¢IfMªIdentifierÍúÍı£popÂÂÂT³ExpressionStatementÍ
+ÍïU®CallExpressionÍ
+ÍîZ°MemberExpressionÍ
+Í(V®ThisExpressionÍ
+ÍMªIdentifierÍÍ(¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍ)ÍåÀÂÂÂ’MªIdentifierÍ*Í0¦elmtIdMªIdentifierÍ2ÍA¯isInitialRenderN®BlockStatementÍFÍå•T³ExpressionStatementÍUÍqU®CallExpressionÍUÍpZ°MemberExpressionÍUÍbMªIdentifierÍUÍ[¦SliderMªIdentifierÍ\Íb¦createÂÂ‘Z°MemberExpressionÍcÍoV®ThisExpressionÍcÍgMªIdentifierÍhÍo§optionsÂÂÂT³ExpressionStatementÍÍ¬U®CallExpressionÍÍ«Z°MemberExpressionÍÍ’MªIdentifierÍÍ…¦SliderMªIdentifierÍ†Í’¬layoutWeightÂÂ‘Z°MemberExpressionÍ“ÍªMªIdentifierÍ“Íœ©ConstantsMªIdentifierÍÍª­LAYOUT_WEIGHTÂÂÂT³ExpressionStatementÍºÍæU®CallExpressionÍºÍåZ°MemberExpressionÍºÍÎMªIdentifierÍºÍÀ¦SliderMªIdentifierÍÁÍÎ­selectedColorÂÂ‘Z°MemberExpressionÍÏÍäMªIdentifierÍÏÍØ©ConstantsMªIdentifierÍÙÍä«SLIDER_SKINÂÂÂT³ExpressionStatementÍôÍTU®CallExpressionÍôÍSZ°MemberExpressionÍôÍMªIdentifierÍôÍú¦SliderMªIdentifierÍûÍ¨onChangeÂÂ‘P·ArrowFunctionExpressionÍÍRÀÂÂÂ’MªIdentifierÍÍ
+¥valueMªIdentifierÍÍ¤modeN®BlockStatementÍÍR‘T³ExpressionStatementÍ(ÍCU®CallExpressionÍ(ÍBZ°MemberExpressionÍ(Í5V®ThisExpressionÍ(Í,MªIdentifierÍ-Í5¨callbackÂÂ’MªIdentifierÍ6Í;¥valueMªIdentifierÍ=ÍA¤modeÂÂT³ExpressionStatementÍbÍÚU®CallExpressionÍbÍÙZ°MemberExpressionÍbÍoMªIdentifierÍbÍh¦SliderMªIdentifierÍiÍo¦marginÂÂ‘]°ObjectExpressionÍpÍØ’^¨PropertyÍrÍšÂÂÂMªIdentifierÍrÍv¤leftZ°MemberExpressionÍxÍšMªIdentifierÍxÍ©ConstantsMªIdentifierÍ‚Íš¸SLIDER_MARGIN_HORIZONTALÂÂ¤init^¨PropertyÍ­ÍÖÂÂÂMªIdentifierÍ­Í²¥rightZ°MemberExpressionÍ´ÍÖMªIdentifierÍ´Í½©ConstantsMªIdentifierÍ¾ÍÖ¸SLIDER_MARGIN_HORIZONTALÂÂ¤initÂMªIdentifierÍçÍí¦SliderÂT³ExpressionStatementÍùÍ ÏU®CallExpressionÍùÍ ÎZ°MemberExpressionÍùÍV®ThisExpressionÍùÍıMªIdentifierÍşÍ¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍÍ ÉÀÂÂÂ’MªIdentifierÍÍ¦elmtIdMªIdentifierÍ!Í0¯isInitialRenderN®BlockStatementÍ5Í É’T³ExpressionStatementÍDÍPU®CallExpressionÍDÍOZ°MemberExpressionÍDÍMMªIdentifierÍDÍF¢IfMªIdentifierÍGÍM¦createÂÂÂW«IfStatementÍ^Í ¾X°BinaryExpressionÍbÍ€Z°MemberExpressionÍbÍkV®ThisExpressionÍbÍfMªIdentifierÍgÍk¤modeÂÂ£===Z°MemberExpressionÍpÍ€MªIdentifierÍpÍzªSliderModeMªIdentifierÍ{Í€¥SPEEDÂÂN®BlockStatementÍ‚Íî‘T³ExpressionStatementÍ•ÍßU®CallExpressionÍ•ÍŞZ°MemberExpressionÍ•Í´V®ThisExpressionÍ•Í™MªIdentifierÍšÍ´ºifElseBranchUpdateFunctionÂÂ’S§LiteralÍµÍ¶ ¡0P·ArrowFunctionExpressionÍ¸ÍİÀÂÂÂN®BlockStatementÍ¾Íİ‘T³ExpressionStatementÍÕÍÊU®CallExpressionÍÕÍÉZ°MemberExpressionÍÕÍóV®ThisExpressionÍÕÍÙMªIdentifierÍÚÍó¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍôÍÁÀÂÂÂ’MªIdentifierÍõÍû¦elmtIdMªIdentifierÍıÍ¯isInitialRenderN®BlockStatementÍÍÁ”T³ExpressionStatementÍ,Í®U®CallExpressionÍ,Í­Z°MemberExpressionÍ,Í8MªIdentifierÍ,Í1¥ImageMªIdentifierÍ2Í8¦createÂÂ‘]°ObjectExpressionÍ9Í¬•^¨PropertyÍ;ÍBÂÂÂS§LiteralÍ;Í?¢id¤"id"S§LiteralÍAÍB ¡0¤init^¨PropertyÍDÍQÂÂÂS§LiteralÍDÍJ¤type¦"type"S§LiteralÍLÍQÍu0¥30000¤init^¨PropertyÍSÍhÂÂÂMªIdentifierÍSÍY¦params_¯ArrayExpressionÍ[Íh‘S§LiteralÍ\Íg©speed.png«'speed.png'¤init^¨PropertyÍjÍ“ÂÂÂS§LiteralÍjÍvªbundleName¬"bundleName"S§LiteralÍxÍ“¹com.example.sliderexample»"com.example.sliderexample"¤init^¨PropertyÍ•ÍªÂÂÂS§LiteralÍ•Í¡ªmoduleName¬"moduleName"S§LiteralÍ£Íª¥entry§"entry"¤initÂT³ExpressionStatementÍÈÍêU®CallExpressionÍÈÍéZ°MemberExpressionÍÈÍ×MªIdentifierÍÈÍÍ¥ImageMªIdentifierÍÎÍ×©objectFitÂÂ‘Z°MemberExpressionÍØÍèMªIdentifierÍØÍà¨ImageFitMªIdentifierÍáÍè§ContainÂÂÂT³ExpressionStatementÍÍKU®CallExpressionÍÍJZ°MemberExpressionÍÍMªIdentifierÍÍ	¥ImageMªIdentifierÍ
+Í¦heightÂÂ‘U®CallExpressionÍÍIZ°MemberExpressionÍÍ'V®ThisExpressionÍÍMªIdentifierÍÍ'±getResponsiveSizeÂÂ‘Z°MemberExpressionÍ(ÍHMªIdentifierÍ(Í1©ConstantsMªIdentifierÍ2ÍH¶PANEL_IMAGE_BIG_HEIGHTÂÂÂÂT³ExpressionStatementÍeÍªU®CallExpressionÍeÍ©Z°MemberExpressionÍeÍpMªIdentifierÍeÍj¥ImageMªIdentifierÍkÍp¥widthÂÂ‘U®CallExpressionÍqÍ¨Z°MemberExpressionÍqÍ‡V®ThisExpressionÍqÍuMªIdentifierÍvÍ‡±getResponsiveSizeÂÂ‘Z°MemberExpressionÍˆÍ§MªIdentifierÍˆÍ‘©ConstantsMªIdentifierÍ’Í§µPANEL_IMAGE_BIG_WIDTHÂÂÂÂMªIdentifierÍÃÍÈ¥ImageÂÂN®BlockStatementÍÍ ¾‘T³ExpressionStatementÍÍ ¯U®CallExpressionÍÍ ®Z°MemberExpressionÍÍ3V®ThisExpressionÍÍMªIdentifierÍÍ3ºifElseBranchUpdateFunctionÂÂ’S§LiteralÍ4Í5¡1P·ArrowFunctionExpressionÍ7Í ­ÀÂÂÂN®BlockStatementÍ=Í ­’T³ExpressionStatementÍTÍ yU®CallExpressionÍTÍ xZ°MemberExpressionÍTÍrV®ThisExpressionÍTÍXMªIdentifierÍYÍr¹observeComponentCreation2ÂÂ’P·ArrowFunctionExpressionÍsÍ qÀÂÂÂ’MªIdentifierÍtÍz¦elmtIdMªIdentifierÍ|Í‹¯isInitialRenderN®BlockStatementÍÍ q•T³ExpressionStatementÍ«ÍÏU®CallExpressionÍ«ÍÎZ°MemberExpressionÍ«Í¶MªIdentifierÍ«Í¯¤TextMªIdentifierÍ°Í¶¦createÂÂ‘Z°MemberExpressionÍ·ÍÍMªIdentifierÍ·ÍÀ©ConstantsMªIdentifierÍÁÍÍ¬PANEL_HOLDERÂÂÂT³ExpressionStatementÍéÍ2U®CallExpressionÍéÍ1Z°MemberExpressionÍéÍöMªIdentifierÍéÍí¤TextMªIdentifierÍîÍö¨fontSizeÂÂ‘U®CallExpressionÍ÷Í0Z°MemberExpressionÍ÷ÍV®ThisExpressionÍ÷ÍûMªIdentifierÍüÍµgetResponsiveFontSizeÂÂ‘Z°MemberExpressionÍÍ/MªIdentifierÍÍ©ConstantsMªIdentifierÍÍ/³PANEL_END_FONT_SIZEÂÂÂÂT³ExpressionStatementÍLÍoU®CallExpressionÍLÍnZ°MemberExpressionÍLÍ[MªIdentifierÍLÍP¤TextMªIdentifierÍQÍ[ªfontWeightÂÂ‘Z°MemberExpressionÍ\ÍmMªIdentifierÍ\ÍfªFontWeightMªIdentifierÍgÍm¦MediumÂÂÂT³ExpressionStatementÍ‰Í 	U®CallExpressionÍ‰Í Z°MemberExpressionÍ‰Í—MªIdentifierÍ‰Í¤TextMªIdentifierÍÍ—©fontColorÂÂ‘]°ObjectExpressionÍ˜Í •^¨PropertyÍšÍ¨ÂÂÂS§LiteralÍšÍ¢id¤"id"S§LiteralÍ Í¨Î  ¨16777224¤init^¨PropertyÍªÍ·ÂÂÂS§LiteralÍªÍ°¤type¦"type"S§LiteralÍ²Í·Í'¥10001¤init^¨PropertyÍ¹ÍÃÂÂÂMªIdentifierÍ¹Í¿¦params_¯ArrayExpressionÍÁÍÃ¤init^¨PropertyÍÅÍîÂÂÂS§LiteralÍÅÍÑªbundleName¬"bundleName"S§LiteralÍÓÍî¹com.example.sliderexample»"com.example.sliderexample"¤init^¨PropertyÍğÍ ÂÂÂS§LiteralÍğÍüªmoduleName¬"moduleName"S§LiteralÍşÍ ¥entry§"entry"¤initÂT³ExpressionStatementÍ #Í ZU®CallExpressionÍ #Í YZ°MemberExpressionÍ #Í .MªIdentifierÍ #Í '¤TextMªIdentifierÍ (Í .¦marginÂÂ‘]°ObjectExpressionÍ /Í X‘^¨PropertyÍ 1Í VÂÂÂMªIdentifierÍ 1Í 7¦bottomZ°MemberExpressionÍ 9Í VMªIdentifierÍ 9Í B©ConstantsMªIdentifierÍ CÍ V³SPEED_MARGIN_BOTTOMÂÂ¤initÂMªIdentifierÍ sÍ w¤TextÂT³ExpressionStatementÍ Í šU®CallExpressionÍ Í ™Z°MemberExpressionÍ Í —MªIdentifierÍ Í “¤TextMªIdentifierÍ ”Í —£popÂÂÂÂMªIdentifierÍ ËÍ Í¢IfÂT³ExpressionStatementÍ ÙÍ âU®CallExpressionÍ ÙÍ áZ°MemberExpressionÍ ÙÍ ßMªIdentifierÍ ÙÍ Û¢IfMªIdentifierÍ ÜÍ ß£popÂÂÂT³ExpressionStatementÍ ìÍ öU®CallExpressionÍ ìÍ õZ°MemberExpressionÍ ìÍ óMªIdentifierÍ ìÍ ï£RowMªIdentifierÍ ğÍ ó£popÂÂÂT³ExpressionStatementÍ! Í!U®CallExpressionÍ! Í!Z°MemberExpressionÍ! Í!
+MªIdentifierÍ! Í!¦ColumnMªIdentifierÍ!Í!
+£popÂÂÂT³ExpressionStatementÍ!Í!$U®CallExpressionÍ!Í!#Z°MemberExpressionÍ!Í!!MªIdentifierÍ!Í!¦ColumnMªIdentifierÍ!Í!!£popÂÂÂO°MethodDefinitionÍ!DÍ"eÂÂMªIdentifierÍ!DÍ!Q­getPanelWidth¦methodP²FunctionExpressionÍ!QÍ"eÀÂÂÂN®BlockStatementÍ!TÍ"e‘Ôr`•¤type¥start£end¬discriminant¥cases¯SwitchStatementÍ!_Í"^Z°MemberExpressionÍ!gÍ!vV®ThisExpressionÍ!gÍ!kMªIdentifierÍ!lÍ!vªbreakpointÂÂ”Ôra•¤type¥start£endªconsequent¤testªSwitchCaseÍ!‡Í!°‘\¯ReturnStatementÍ!£Í!°S§LiteralÍ!ªÍ!¯£96%¥'96%'S§LiteralÍ!ŒÍ!¢sm¤'sm'aªSwitchCaseÍ!¾Í!ç‘\¯ReturnStatementÍ!ÚÍ!çS§LiteralÍ!áÍ!æ£85%¥'85%'S§LiteralÍ!ÃÍ!Ç¢md¤'md'aªSwitchCaseÍ!õÍ"‘\¯ReturnStatementÍ"Í"S§LiteralÍ"Í"£75%¥'75%'S§LiteralÍ!úÍ!ş¢lg¤'lg'aªSwitchCaseÍ",Í"S‘\¯ReturnStatementÍ"FÍ"SS§LiteralÍ"MÍ"R£96%¥'96%'ÀO°MethodDefinitionÍ"~Í#ğÂÂMªIdentifierÍ"~Í"Œ®getPanelHeight¦methodP²FunctionExpressionÍ"ŒÍ#ğÀÂÂÂN®BlockStatementÍ"Í#ğ‘`¯SwitchStatementÍ"šÍ#éZ°MemberExpressionÍ"¢Í"±V®ThisExpressionÍ"¢Í"¦MªIdentifierÍ"§Í"±ªbreakpointÂÂ”aªSwitchCaseÍ"ÂÍ"ü‘\¯ReturnStatementÍ"ŞÍ"üZ°MemberExpressionÍ"åÍ"ûMªIdentifierÍ"åÍ"î©ConstantsMªIdentifierÍ"ïÍ"û¬PANEL_HEIGHTÂÂS§LiteralÍ"ÇÍ"Ë¢sm¤'sm'aªSwitchCaseÍ#
+Í#J‘\¯ReturnStatementÍ#&Í#JX°BinaryExpressionÍ#-Í#IZ°MemberExpressionÍ#-Í#CMªIdentifierÍ#-Í#6©ConstantsMªIdentifierÍ#7Í#C¬PANEL_HEIGHTÂÂ¡*S§LiteralÍ#FÍ#IË?ôÌÌÌÌÌÍ£1.3S§LiteralÍ#Í#¢md¤'md'aªSwitchCaseÍ#XÍ#˜‘\¯ReturnStatementÍ#tÍ#˜X°BinaryExpressionÍ#{Í#—Z°MemberExpressionÍ#{Í#‘MªIdentifierÍ#{Í#„©ConstantsMªIdentifierÍ#…Í#‘¬PANEL_HEIGHTÂÂ¡*S§LiteralÍ#”Í#—Ë?ù™™™™™š£1.6S§LiteralÍ#]Í#a¢lg¤'lg'aªSwitchCaseÍ#¦Í#Ş‘\¯ReturnStatementÍ#ÀÍ#ŞZ°MemberExpressionÍ#ÇÍ#İMªIdentifierÍ#ÇÍ#Ğ©ConstantsMªIdentifierÍ#ÑÍ#İ¬PANEL_HEIGHTÂÂÀO°MethodDefinitionÍ$
+Í%OÂÂMªIdentifierÍ$
+Í$±getResponsiveSize¦methodP²FunctionExpressionÍ$Í%OÀÂÂÂ‘MªIdentifierÍ$Í$$¨baseSizeN®BlockStatementÍ$&Í%O‘`¯SwitchStatementÍ$1Í%HZ°MemberExpressionÍ$9Í$HV®ThisExpressionÍ$9Í$=MªIdentifierÍ$>Í$HªbreakpointÂÂ”aªSwitchCaseÍ$YÍ$…‘\¯ReturnStatementÍ$uÍ$…MªIdentifierÍ$|Í$„¨baseSizeS§LiteralÍ$^Í$b¢sm¤'sm'aªSwitchCaseÍ$“Í$Å‘\¯ReturnStatementÍ$¯Í$ÅX°BinaryExpressionÍ$¶Í$ÄMªIdentifierÍ$¶Í$¾¨baseSize¡*S§LiteralÍ$ÁÍ$ÄË?ôÌÌÌÌÌÍ£1.3S§LiteralÍ$˜Í$œ¢md¤'md'aªSwitchCaseÍ$ÓÍ%‘\¯ReturnStatementÍ$ïÍ%X°BinaryExpressionÍ$öÍ%MªIdentifierÍ$öÍ$ş¨baseSize¡*S§LiteralÍ%Í%Ë?ù™™™™™š£1.6S§LiteralÍ$ØÍ$Ü¢lg¤'lg'aªSwitchCaseÍ%Í%=‘\¯ReturnStatementÍ%-Í%=MªIdentifierÍ%4Í%<¨baseSizeÀO°MethodDefinitionÍ%kÍ&´ÂÂMªIdentifierÍ%kÍ%€µgetResponsiveFontSize¦methodP²FunctionExpressionÍ%€Í&´ÀÂÂÂ‘MªIdentifierÍ%Í%‰¨baseSizeN®BlockStatementÍ%‹Í&´‘`¯SwitchStatementÍ%–Í&­Z°MemberExpressionÍ%Í%­V®ThisExpressionÍ%Í%¢MªIdentifierÍ%£Í%­ªbreakpointÂÂ”aªSwitchCaseÍ%¾Í%ê‘\¯ReturnStatementÍ%ÚÍ%êMªIdentifierÍ%áÍ%é¨baseSizeS§LiteralÍ%ÃÍ%Ç¢sm¤'sm'aªSwitchCaseÍ%øÍ&*‘\¯ReturnStatementÍ&Í&*X°BinaryExpressionÍ&Í&)MªIdentifierÍ&Í&#¨baseSize¡*S§LiteralÍ&&Í&)Ë?ó333333£1.2S§LiteralÍ%ıÍ&¢md¤'md'aªSwitchCaseÍ&8Í&j‘\¯ReturnStatementÍ&TÍ&jX°BinaryExpressionÍ&[Í&iMªIdentifierÍ&[Í&c¨baseSize¡*S§LiteralÍ&fÍ&iË?öffffff£1.4S§LiteralÍ&=Í&A¢lg¤'lg'aªSwitchCaseÍ&xÍ&¢‘\¯ReturnStatementÍ&’Í&¢MªIdentifierÍ&™Í&¡¨baseSizeÀO°MethodDefinitionÍ&ºÍ&òÂÂMªIdentifierÍ&ºÍ&Â¨rerender¦methodP²FunctionExpressionÍ&ÂÍ&òÀÂÂÂN®BlockStatementÍ&ÅÍ&ò‘T³ExpressionStatementÍ&ĞÍ&ëU®CallExpressionÍ&ĞÍ&êZ°MemberExpressionÍ&ĞÍ&èV®ThisExpressionÍ&ĞÍ&ÔMªIdentifierÍ&ÕÍ&è³updateDirtyElementsÂÂÂÀ‘Ôrb•¤type¥start£endªspecifiers¦source±ImportDeclarationÍîÍ*’Ôrc•¤type¥start£end¨imported¥local¯ImportSpecifierÍ÷Í MªIdentifierÍ÷Í ©ConstantsMªIdentifierÍ÷Í ©Constantsc¯ImportSpecifierÍÍMªIdentifierÍÍªSliderModeMªIdentifierÍÍªSliderModeS§LiteralÍÍ)³../common/Constantsµ'../common/Constants'

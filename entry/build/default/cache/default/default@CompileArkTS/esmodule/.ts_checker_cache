@@ -157,7 +157,8 @@
         "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.web.webview.d.ts",
         "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.security.cert.d.ts",
         "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.security.cryptoFramework.d.ts",
-        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.print.d.ts"
+        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.print.d.ts",
+        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.display.d.ts"
       ],
       "error": false
     },
@@ -539,7 +540,8 @@
       "children": [],
       "parent": [
         "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.multimedia.image.d.ts",
-        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.graphics.drawing.d.ts"
+        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.graphics.drawing.d.ts",
+        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.display.d.ts"
       ],
       "error": false
     },
@@ -591,7 +593,8 @@
         "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.base.d.ts"
       ],
       "parent": [
-        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.arkui.UIContext.d.ts"
+        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.arkui.UIContext.d.ts",
+        "D:\\Slider\\entry\\src\\main\\ets\\pages\\SliderPage.ets"
       ],
       "error": false
     },
@@ -1494,7 +1497,7 @@
       "error": false
     },
     "D:\\Slider\\entry\\src\\main\\ets\\common\\Constants.ets": {
-      "mtimeMs": 1779179971227.636,
+      "mtimeMs": 1780394788186.5715,
       "children": [],
       "parent": [
         "D:\\Slider\\entry\\src\\main\\ets\\pages\\SliderPage.ets",
@@ -1503,7 +1506,7 @@
       "error": false
     },
     "D:\\Slider\\entry\\src\\main\\ets\\view\\PanelComponent.ets": {
-      "mtimeMs": 1778578495557.4458,
+      "mtimeMs": 1780394892945.956,
       "children": [
         "D:\\Slider\\entry\\src\\main\\ets\\common\\Constants.ets"
       ],
@@ -1513,13 +1516,18 @@
       "error": false
     },
     "D:\\Slider\\entry\\src\\main\\ets\\pages\\SliderPage.ets": {
-      "mtimeMs": 1779191956898.316,
+      "mtimeMs": 1780394805707.4636,
       "children": [
         "D:\\Slider\\entry\\src\\main\\ets\\common\\Constants.ets",
-        "D:\\Slider\\entry\\src\\main\\ets\\view\\PanelComponent.ets"
+        "D:\\Slider\\entry\\src\\main\\ets\\view\\PanelComponent.ets",
+        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.mediaquery.d.ts",
+        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.display.d.ts"
       ],
       "parent": [],
-      "error": false
+      "error": true,
+      "errorCodes": [
+        28007
+      ]
     },
     "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\build-tools\\ets-loader\\declarations\\action_sheet.d.ts": {
       "mtimeMs": 1774582692000,
@@ -1984,6 +1992,26 @@
       ],
       "parent": [
         "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.security.cert.d.ts"
+      ],
+      "error": false
+    },
+    "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.display.d.ts": {
+      "mtimeMs": 1774582692000,
+      "children": [
+        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.base.d.ts",
+        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.graphics.colorSpaceManager.d.ts",
+        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.graphics.hdrCapability.d.ts"
+      ],
+      "parent": [
+        "D:\\Slider\\entry\\src\\main\\ets\\pages\\SliderPage.ets"
+      ],
+      "error": false
+    },
+    "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.graphics.hdrCapability.d.ts": {
+      "mtimeMs": 1774582692000,
+      "children": [],
+      "parent": [
+        "D:\\DevEco Studio\\sdk\\default\\openharmony\\ets\\api\\@ohos.display.d.ts"
       ],
       "error": false
     }

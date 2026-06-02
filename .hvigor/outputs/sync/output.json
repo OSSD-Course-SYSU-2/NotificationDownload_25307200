@@ -26,10 +26,64 @@
         "BUILD_OPTION": {
           "debuggable": true
         }
+      },
+      "tablet": {
+        "SOURCE_ROOT": "D:\\Slider\\entry\\src\\main",
+        "RESOURCES_PATH": [
+          "D:\\Slider\\entry\\src\\main\\resources"
+        ],
+        "BUILD_PATH": {
+          "OUTPUT_PATH": "D:\\Slider\\entry\\build\\default\\outputs\\tablet",
+          "INTERMEDIA_PATH": "D:\\Slider\\entry\\build\\default\\intermediates",
+          "JS_ASSETS_PATH": "D:\\Slider\\entry\\build\\default\\intermediates\\loader_out\\tablet",
+          "JS_LITE_ASSETS_PATH": "D:\\Slider\\entry\\build\\default\\intermediates\\loader_out_lite\\tablet",
+          "RES_PATH": "D:\\Slider\\entry\\build\\default\\intermediates\\res\\tablet",
+          "RES_PROFILE_PATH": "D:\\Slider\\entry\\build\\default\\intermediates\\res\\tablet\\resources\\base\\profile",
+          "ETS_SUPER_VISUAL_PATH": "D:\\Slider\\entry\\build\\default\\cache\\tablet\\tablet@CompileArkTS\\esmodule",
+          "JS_SUPER_VISUAL_PATH": "D:\\Slider\\entry\\build\\default\\cache\\tablet\\tablet@CompileJS\\jsbundle",
+          "WORKER_LOADER": "D:\\Slider\\entry\\build\\default\\intermediates\\loader\\tablet\\loader.json",
+          "MANIFEST_JSON": "D:\\Slider\\entry\\build\\default\\intermediates\\manifest\\tablet",
+          "OUTPUT_METADATA_JSON": "D:\\Slider\\entry\\build\\default\\intermediates\\hap_metadata\\tablet\\output_metadata.json",
+          "SOURCE_MAP_DIR": "D:\\Slider\\entry\\build\\default\\intermediates\\source_map\\tablet"
+        },
+        "BUILD_OPTION": {
+          "debuggable": true
+        }
+      },
+      "2in1": {
+        "SOURCE_ROOT": "D:\\Slider\\entry\\src\\main",
+        "RESOURCES_PATH": [
+          "D:\\Slider\\entry\\src\\main\\resources"
+        ],
+        "BUILD_PATH": {
+          "OUTPUT_PATH": "D:\\Slider\\entry\\build\\default\\outputs\\2in1",
+          "INTERMEDIA_PATH": "D:\\Slider\\entry\\build\\default\\intermediates",
+          "JS_ASSETS_PATH": "D:\\Slider\\entry\\build\\default\\intermediates\\loader_out\\2in1",
+          "JS_LITE_ASSETS_PATH": "D:\\Slider\\entry\\build\\default\\intermediates\\loader_out_lite\\2in1",
+          "RES_PATH": "D:\\Slider\\entry\\build\\default\\intermediates\\res\\2in1",
+          "RES_PROFILE_PATH": "D:\\Slider\\entry\\build\\default\\intermediates\\res\\2in1\\resources\\base\\profile",
+          "ETS_SUPER_VISUAL_PATH": "D:\\Slider\\entry\\build\\default\\cache\\2in1\\2in1@CompileArkTS\\esmodule",
+          "JS_SUPER_VISUAL_PATH": "D:\\Slider\\entry\\build\\default\\cache\\2in1\\2in1@CompileJS\\jsbundle",
+          "WORKER_LOADER": "D:\\Slider\\entry\\build\\default\\intermediates\\loader\\2in1\\loader.json",
+          "MANIFEST_JSON": "D:\\Slider\\entry\\build\\default\\intermediates\\manifest\\2in1",
+          "OUTPUT_METADATA_JSON": "D:\\Slider\\entry\\build\\default\\intermediates\\hap_metadata\\2in1\\output_metadata.json",
+          "SOURCE_MAP_DIR": "D:\\Slider\\entry\\build\\default\\intermediates\\source_map\\2in1"
+        },
+        "BUILD_OPTION": {
+          "debuggable": true
+        }
       }
     },
     "BUILD_OPTION": {
       "default-default": {
+        "debuggable": true,
+        "copyFrom": "default"
+      },
+      "default-tablet": {
+        "debuggable": true,
+        "copyFrom": "default"
+      },
+      "default-2in1": {
         "debuggable": true,
         "copyFrom": "default"
       }
@@ -40,6 +94,14 @@
       "targets": [
         {
           "name": "default",
+          "runtimeOS": "HarmonyOS"
+        },
+        {
+          "name": "tablet",
+          "runtimeOS": "HarmonyOS"
+        },
+        {
+          "name": "2in1",
           "runtimeOS": "HarmonyOS"
         }
       ]

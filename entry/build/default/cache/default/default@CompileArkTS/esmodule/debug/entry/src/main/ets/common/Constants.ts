@@ -103,7 +103,7 @@ export class Constants {
     /**
      * The size of the windmill image.
      */
-    static readonly IMAGE_SIZE = 150;
+    static readonly IMAGE_SIZE = 140;
     /**
      * The angle of the windmill image.
      */
@@ -189,23 +189,23 @@ export class Constants {
     /**
      * The button size for weather selection.
      */
-    static readonly WEATHER_BUTTON_SIZE = 60;
+    static readonly WEATHER_BUTTON_SIZE = 55;
     /**
      * The button margin for weather selection.
      */
-    static readonly WEATHER_BUTTON_MARGIN = 10;
+    static readonly WEATHER_BUTTON_MARGIN = 8;
     /**
      * The button radius for weather selection.
      */
-    static readonly WEATHER_BUTTON_RADIUS = 30;
+    static readonly WEATHER_BUTTON_RADIUS = 28;
     /**
      * The font size for weather button text.
      */
-    static readonly WEATHER_BUTTON_FONT_SIZE = 16;
+    static readonly WEATHER_BUTTON_FONT_SIZE = 14;
     /**
      * The margin for weather selection row.
      */
-    static readonly WEATHER_ROW_MARGIN = 20;
+    static readonly WEATHER_ROW_MARGIN = 15;
     /**
      * The button size for blade count selection.
      */

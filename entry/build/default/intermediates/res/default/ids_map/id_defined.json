@@ -103,5 +103,13 @@
 			"type":	"string",
 			"name":	"blade_switch_title",
 			"id":	"0x01000019"
+		}, {
+			"type":	"string",
+			"name":	"EntryAbility_desc",
+			"id":	"0x0100001A"
+		}, {
+			"type":	"string",
+			"name":	"EntryAbility_label",
+			"id":	"0x0100001B"
 		}]
 }

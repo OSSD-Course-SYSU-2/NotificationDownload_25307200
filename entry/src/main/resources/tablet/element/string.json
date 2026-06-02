@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "风车动画演示 - 平板版本"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "风车动画主界面 - 大屏优化"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "风车动画 HD"
+    }
+  ]
+}

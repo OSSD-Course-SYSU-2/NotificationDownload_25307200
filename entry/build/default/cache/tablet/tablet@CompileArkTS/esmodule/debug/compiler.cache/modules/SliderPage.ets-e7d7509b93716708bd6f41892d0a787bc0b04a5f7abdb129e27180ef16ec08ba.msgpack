@@ -1,0 +1,1707 @@
+Ôr@Ÿªassertions¤code´customTransformCache¬dependencies¢id¤meta±moduleSideEffects¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies®transformFiles¨cacheAstÔrAÚ¤¦if (!("finalizeConstruction" in ViewPU.prototype)) {
+    Reflect.set(ViewPU.prototype, "finalizeConstruction", () => { });
+}
+/*
+ * Copyright (c) 2021 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+import { Constants, RotatePosition, SliderMode, SliderSpeed, BackgroundWeather } from '../common/Constants';
+import { PanelComponent } from '../view/PanelComponent';
+import mediaquery from "@ohos.mediaquery";
+import display from "@ohos.display";
+class SliderPage extends ViewPU {
+    constructor(parent, params, __localStorage, elmtId = -1, paramsLambda = undefined, extraInfo) {
+        super(parent, __localStorage, elmtId, extraInfo);
+        if (typeof paramsLambda === "function") {
+            this.paramsGenerator_ = paramsLambda;
+        }
+        this.__speed = new ObservedPropertySimplePU(Constants.SPEED, this, "speed");
+        this.__imageSize = new ObservedPropertySimplePU(Constants.IMAGE_SIZE_INITIAL, this, "imageSize");
+        this.__angle = new ObservedPropertySimplePU(Constants.ANGLE, this, "angle");
+        this.__currentWeather = new ObservedPropertySimplePU(BackgroundWeather.DAY, this, "currentWeather");
+        this.__score = new ObservedPropertySimplePU(0, this, "score");
+        this.__combo = new ObservedPropertySimplePU(0, this, "combo");
+        this.__showConfetti = new ObservedPropertySimplePU(false, this, "showConfetti");
+        this.__confettiItems = new ObservedPropertyObjectPU([], this, "confettiItems");
+        this.__showGoldenHalo = new ObservedPropertySimplePU(false, this, "showGoldenHalo");
+        this.__showRedHalo = new ObservedPropertySimplePU(false, this, "showRedHalo");
+        this.__currentBreakpoint = new ObservedPropertySimplePU('sm', this, "currentBreakpoint");
+        this.__screenWidth = new ObservedPropertySimplePU(360, this, "screenWidth");
+        this.__screenHeight = new ObservedPropertySimplePU(800, this, "screenHeight");
+        this.interval = Constants.INTERVAL;
+        this.comboTimer = -1;
+        this.confettiTimer = -1;
+        this.mediaQueryListener = null;
+        this.setInitiallyProvidedValue(params);
+        this.finalizeConstruction();
+    }
+    setInitiallyProvidedValue(params) {
+        if (params.speed !== undefined) {
+            this.speed = params.speed;
+        }
+        if (params.imageSize !== undefined) {
+            this.imageSize = params.imageSize;
+        }
+        if (params.angle !== undefined) {
+            this.angle = params.angle;
+        }
+        if (params.currentWeather !== undefined) {
+            this.currentWeather = params.currentWeather;
+        }
+        if (params.score !== undefined) {
+            this.score = params.score;
+        }
+        if (params.combo !== undefined) {
+            this.combo = params.combo;
+        }
+        if (params.showConfetti !== undefined) {
+            this.showConfetti = params.showConfetti;
+        }
+        if (params.confettiItems !== undefined) {
+            this.confettiItems = params.confettiItems;
+        }
+        if (params.showGoldenHalo !== undefined) {
+            this.showGoldenHalo = params.showGoldenHalo;
+        }
+        if (params.showRedHalo !== undefined) {
+            this.showRedHalo = params.showRedHalo;
+        }
+        if (params.currentBreakpoint !== undefined) {
+            this.currentBreakpoint = params.currentBreakpoint;
+        }
+        if (params.screenWidth !== undefined) {
+            this.screenWidth = params.screenWidth;
+        }
+        if (params.screenHeight !== undefined) {
+            this.screenHeight = params.screenHeight;
+        }
+        if (params.interval !== undefined) {
+            this.interval = params.interval;
+        }
+        if (params.comboTimer !== undefined) {
+            this.comboTimer = params.comboTimer;
+        }
+        if (params.confettiTimer !== undefined) {
+            this.confettiTimer = params.confettiTimer;
+        }
+        if (params.mediaQueryListener !== undefined) {
+            this.mediaQueryListener = params.mediaQueryListener;
+        }
+    }
+    updateStateVars(params) {
+    }
+    purgeVariableDependenciesOnElmtId(rmElmtId) {
+        this.__speed.purgeDependencyOnElmtId(rmElmtId);
+        this.__imageSize.purgeDependencyOnElmtId(rmElmtId);
+        this.__angle.purgeDependencyOnElmtId(rmElmtId);
+        this.__currentWeather.purgeDependencyOnElmtId(rmElmtId);
+        this.__score.purgeDependencyOnElmtId(rmElmtId);
+        this.__combo.purgeDependencyOnElmtId(rmElmtId);
+        this.__showConfetti.purgeDependencyOnElmtId(rmElmtId);
+        this.__confettiItems.purgeDependencyOnElmtId(rmElmtId);
+        this.__showGoldenHalo.purgeDependencyOnElmtId(rmElmtId);
+        this.__showRedHalo.purgeDependencyOnElmtId(rmElmtId);
+        this.__currentBreakpoint.purgeDependencyOnElmtId(rmElmtId);
+        this.__screenWidth.purgeDependencyOnElmtId(rmElmtId);
+        this.__screenHeight.purgeDependencyOnElmtId(rmElmtId);
+    }
+    aboutToBeDeleted() {
+        this.__speed.aboutToBeDeleted();
+        this.__imageSize.aboutToBeDeleted();
+        this.__angle.aboutToBeDeleted();
+        this.__currentWeather.aboutToBeDeleted();
+        this.__score.aboutToBeDeleted();
+        this.__combo.aboutToBeDeleted();
+        this.__showConfetti.aboutToBeDeleted();
+        this.__confettiItems.aboutToBeDeleted();
+        this.__showGoldenHalo.aboutToBeDeleted();
+        this.__showRedHalo.aboutToBeDeleted();
+        this.__currentBreakpoint.aboutToBeDeleted();
+        this.__screenWidth.aboutToBeDeleted();
+        this.__screenHeight.aboutToBeDeleted();
+        SubscriberManager.Get().delete(this.id__());
+        this.aboutToBeDeletedInternal();
+    }
+    get speed() {
+        return this.__speed.get();
+    }
+    set speed(newValue) {
+        this.__speed.set(newValue);
+    }
+    get imageSize() {
+        return this.__imageSize.get();
+    }
+    set imageSize(newValue) {
+        this.__imageSize.set(newValue);
+    }
+    get angle() {
+        return this.__angle.get();
+    }
+    set angle(newValue) {
+        this.__angle.set(newValue);
+    }
+    get currentWeather() {
+        return this.__currentWeather.get();
+    }
+    set currentWeather(newValue) {
+        this.__currentWeather.set(newValue);
+    }
+    get score() {
+        return this.__score.get();
+    }
+    set score(newValue) {
+        this.__score.set(newValue);
+    }
+    get combo() {
+        return this.__combo.get();
+    }
+    set combo(newValue) {
+        this.__combo.set(newValue);
+    }
+    get showConfetti() {
+        return this.__showConfetti.get();
+    }
+    set showConfetti(newValue) {
+        this.__showConfetti.set(newValue);
+    }
+    get confettiItems() {
+        return this.__confettiItems.get();
+    }
+    set confettiItems(newValue) {
+        this.__confettiItems.set(newValue);
+    }
+    get showGoldenHalo() {
+        return this.__showGoldenHalo.get();
+    }
+    set showGoldenHalo(newValue) {
+        this.__showGoldenHalo.set(newValue);
+    }
+    get showRedHalo() {
+        return this.__showRedHalo.get();
+    }
+    set showRedHalo(newValue) {
+        this.__showRedHalo.set(newValue);
+    }
+    get currentBreakpoint() {
+        return this.__currentBreakpoint.get();
+    }
+    set currentBreakpoint(newValue) {
+        this.__currentBreakpoint.set(newValue);
+    }
+    get screenWidth() {
+        return this.__screenWidth.get();
+    }
+    set screenWidth(newValue) {
+        this.__screenWidth.set(newValue);
+    }
+    get screenHeight() {
+        return this.__screenHeight.get();
+    }
+    set screenHeight(newValue) {
+        this.__screenHeight.set(newValue);
+    }
+    initialRender() {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Stack.create();
+            Stack.width(Constants.PERCENTAGE_100);
+            Stack.height(Constants.PERCENTAGE_100);
+        }, Stack);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            If.create();
+            // ä¸»å†…å®¹ - æ ¹æ®æ–­ç‚¹é€‰æ‹©ä¸åŒå¸ƒå±€
+            if (this.currentBreakpoint === 'lg') {
+                this.ifElseBranchUpdateFunction(0, () => {
+                    // å¤§å±å¸ƒå±€ï¼šå·¦å³åˆ†æ 
+                    this.buildLargeScreenLayout.bind(this)();
+                });
+            }
+            else {
+                this.ifElseBranchUpdateFunction(1, () => {
+                    // å°å±å’Œä¸­å±å¸ƒå±€ï¼šå‚ç›´æ’åˆ—
+                    this.buildSmallScreenLayout.bind(this)();
+                });
+            }
+        }, If);
+        If.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            // å½©å¸¦æ•ˆæœå±‚ï¼ˆåœ¨ä¸»å†…å®¹ä¹‹ä¸Šï¼‰
+            ForEach.create();
+            const forEachItemGenFunction = (_item, index) => {
+                const item = _item;
+                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                    Column.create();
+                    Column.width(25);
+                    Column.height(40);
+                    Column.backgroundColor(item.color);
+                    Column.borderRadius(5);
+                    Column.position({ x: item.x, y: item.y });
+                    Column.rotate({ angle: item.rotation });
+                    Column.zIndex(999);
+                }, Column);
+                Column.pop();
+            };
+            this.forEachUpdateFunction(elmtId, this.confettiItems, forEachItemGenFunction, (item, index) => index.toString(), true, true);
+        }, ForEach);
+        // å½©å¸¦æ•ˆæœå±‚ï¼ˆåœ¨ä¸»å†…å®¹ä¹‹ä¸Šï¼‰
+        ForEach.pop();
+        Stack.pop();
+    }
+    // å¤§å±å¸ƒå±€ï¼ˆå¹³æ¿ã€2in1è®¾å¤‡ï¼‰
+    buildLargeScreenLayout(parent = null) {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Row.create();
+            Row.width(Constants.PERCENTAGE_100);
+            Row.height(Constants.PERCENTAGE_100);
+            Row.backgroundColor(this.getBackgroundColor());
+        }, Row);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            // å·¦ä¾§ï¼šé£è½¦å’Œæ§åˆ¶é¢æ¿
+            Column.create();
+            // å·¦ä¾§ï¼šé£è½¦å’Œæ§åˆ¶é¢æ¿
+            Column.layoutWeight(1);
+            // å·¦ä¾§ï¼šé£è½¦å’Œæ§åˆ¶é¢æ¿
+            Column.justifyContent(FlexAlign.Start);
+            // å·¦ä¾§ï¼šé£è½¦å’Œæ§åˆ¶é¢æ¿
+            Column.padding({ left: 40, right: 20 });
+        }, Column);
+        // å¤©æ°”åˆ‡æ¢æŒ‰é’®è¡Œ
+        this.buildWeatherButtons.bind(this)();
+        // åˆ†æ•°å’Œè¿å‡»æ˜¾ç¤º
+        this.buildScoreDisplay.bind(this)();
+        // é£è½¦å›¾åƒ
+        this.buildWindmill.bind(this)();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Row.create();
+            Row.height('5%');
+        }, Row);
+        Row.pop();
+        // å·¦ä¾§ï¼šé£è½¦å’Œæ§åˆ¶é¢æ¿
+        Column.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            // å³ä¾§ï¼šæ»‘å—æ§åˆ¶é¢æ¿
+            Column.create();
+            // å³ä¾§ï¼šæ»‘å—æ§åˆ¶é¢æ¿
+            Column.layoutWeight(1);
+            // å³ä¾§ï¼šæ»‘å—æ§åˆ¶é¢æ¿
+            Column.justifyContent(FlexAlign.Center);
+            // å³ä¾§ï¼šæ»‘å—æ§åˆ¶é¢æ¿
+            Column.padding({ left: 20, right: 40 });
+        }, Column);
+        {
+            this.observeComponentCreation2((elmtId, isInitialRender) => {
+                if (isInitialRender) {
+                    let componentCall = new PanelComponent(this, {
+                        mode: SliderMode.SPEED,
+                        title: { "id": 16777225, "type": 10003, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" },
+                        text: this.speed.toFixed(Constants.FRACTION_DIGITS),
+                        callback: ((value, mode) => {
+                            this.speed = value;
+                            clearInterval(this.interval);
+                            this.speedChange();
+                        }),
+                        options: {
+                            value: this.speed,
+                            min: SliderSpeed.MIN,
+                            max: SliderSpeed.MAX,
+                            step: SliderSpeed.STEP,
+                            style: SliderStyle.InSet
+                        },
+                        breakpoint: this.currentBreakpoint
+                    }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/SliderPage.ets", line: 103, col: 9 });
+                    ViewPU.create(componentCall);
+                    let paramsLambda = () => {
+                        return {
+                            mode: SliderMode.SPEED,
+                            title: { "id": 16777225, "type": 10003, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" },
+                            text: this.speed.toFixed(Constants.FRACTION_DIGITS),
+                            callback: ((value, mode) => {
+                                this.speed = value;
+                                clearInterval(this.interval);
+                                this.speedChange();
+                            }),
+                            options: {
+                                value: this.speed,
+                                min: SliderSpeed.MIN,
+                                max: SliderSpeed.MAX,
+                                step: SliderSpeed.STEP,
+                                style: SliderStyle.InSet
+                            },
+                            breakpoint: this.currentBreakpoint
+                        };
+                    };
+                    componentCall.paramsGenerator_ = paramsLambda;
+                }
+                else {
+                    this.updateStateVarsOfChildByElmtId(elmtId, {
+                        text: this.speed.toFixed(Constants.FRACTION_DIGITS)
+                    });
+                }
+            }, { name: "PanelComponent" });
+        }
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            __Common__.create();
+            __Common__.margin({
+                bottom: Constants.PANEL_MARGIN_BOTTOM,
+                top: Constants.PANEL_MARGIN_TOP
+            });
+        }, __Common__);
+        {
+            this.observeComponentCreation2((elmtId, isInitialRender) => {
+                if (isInitialRender) {
+                    let componentCall = new PanelComponent(this, {
+                        mode: SliderMode.SCALE,
+                        title: { "id": 16777224, "type": 10003, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" },
+                        text: this.imageSize.toFixed(Constants.FRACTION_DIGITS),
+                        callback: ((value, mode) => {
+                            this.imageSize = value;
+                        }),
+                        options: {
+                            value: this.imageSize,
+                            min: Constants.MIN,
+                            max: Constants.MAX,
+                            step: Constants.STEP,
+                            style: SliderStyle.InSet
+                        },
+                        breakpoint: this.currentBreakpoint
+                    }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/SliderPage.ets", line: 122, col: 9 });
+                    ViewPU.create(componentCall);
+                    let paramsLambda = () => {
+                        return {
+                            mode: SliderMode.SCALE,
+                            title: { "id": 16777224, "type": 10003, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" },
+                            text: this.imageSize.toFixed(Constants.FRACTION_DIGITS),
+                            callback: ((value, mode) => {
+                                this.imageSize = value;
+                            }),
+                            options: {
+                                value: this.imageSize,
+                                min: Constants.MIN,
+                                max: Constants.MAX,
+                                step: Constants.STEP,
+                                style: SliderStyle.InSet
+                            },
+                            breakpoint: this.currentBreakpoint
+                        };
+                    };
+                    componentCall.paramsGenerator_ = paramsLambda;
+                }
+                else {
+                    this.updateStateVarsOfChildByElmtId(elmtId, {
+                        text: this.imageSize.toFixed(Constants.FRACTION_DIGITS)
+                    });
+                }
+            }, { name: "PanelComponent" });
+        }
+        __Common__.pop();
+        // å³ä¾§ï¼šæ»‘å—æ§åˆ¶é¢æ¿
+        Column.pop();
+        Row.pop();
+    }
+    // å°å±å’Œä¸­å±å¸ƒå±€ï¼ˆæ‰‹æœºï¼‰
+    buildSmallScreenLayout(parent = null) {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Column.create();
+            Column.justifyContent(FlexAlign.Start);
+            Column.height(Constants.PERCENTAGE_100);
+            Column.width(Constants.PERCENTAGE_100);
+            Column.backgroundColor(this.getBackgroundColor());
+        }, Column);
+        // å¤©æ°”åˆ‡æ¢æŒ‰é’®è¡Œ
+        this.buildWeatherButtons.bind(this)();
+        // åˆ†æ•°å’Œè¿å‡»æ˜¾ç¤º
+        this.buildScoreDisplay.bind(this)();
+        // é£è½¦å›¾åƒ
+        this.buildWindmill.bind(this)();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Row.create();
+            Row.height(Constants.WEIGHT_BLANK_IMAGE);
+        }, Row);
+        Row.pop();
+        {
+            this.observeComponentCreation2((elmtId, isInitialRender) => {
+                if (isInitialRender) {
+                    let componentCall = new PanelComponent(this, {
+                        mode: SliderMode.SPEED,
+                        title: { "id": 16777225, "type": 10003, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" },
+                        text: this.speed.toFixed(Constants.FRACTION_DIGITS),
+                        callback: ((value, mode) => {
+                            this.speed = value;
+                            clearInterval(this.interval);
+                            this.speedChange();
+                        }),
+                        options: {
+                            value: this.speed,
+                            min: SliderSpeed.MIN,
+                            max: SliderSpeed.MAX,
+                            step: SliderSpeed.STEP,
+                            style: SliderStyle.InSet
+                        },
+                        breakpoint: this.currentBreakpoint
+                    }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/SliderPage.ets", line: 167, col: 7 });
+                    ViewPU.create(componentCall);
+                    let paramsLambda = () => {
+                        return {
+                            mode: SliderMode.SPEED,
+                            title: { "id": 16777225, "type": 10003, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" },
+                            text: this.speed.toFixed(Constants.FRACTION_DIGITS),
+                            callback: ((value, mode) => {
+                                this.speed = value;
+                                clearInterval(this.interval);
+                                this.speedChange();
+                            }),
+                            options: {
+                                value: this.speed,
+                                min: SliderSpeed.MIN,
+                                max: SliderSpeed.MAX,
+                                step: SliderSpeed.STEP,
+                                style: SliderStyle.InSet
+                            },
+                            breakpoint: this.currentBreakpoint
+                        };
+                    };
+                    componentCall.paramsGenerator_ = paramsLambda;
+                }
+                else {
+                    this.updateStateVarsOfChildByElmtId(elmtId, {
+                        text: this.speed.toFixed(Constants.FRACTION_DIGITS)
+                    });
+                }
+            }, { name: "PanelComponent" });
+        }
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            __Common__.create();
+            __Common__.margin({
+                bottom: Constants.PANEL_MARGIN_BOTTOM,
+                top: Constants.PANEL_MARGIN_TOP
+            });
+        }, __Common__);
+        {
+            this.observeComponentCreation2((elmtId, isInitialRender) => {
+                if (isInitialRender) {
+                    let componentCall = new PanelComponent(this, {
+                        mode: SliderMode.SCALE,
+                        title: { "id": 16777224, "type": 10003, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" },
+                        text: this.imageSize.toFixed(Constants.FRACTION_DIGITS),
+                        callback: ((value, mode) => {
+                            this.imageSize = value;
+                        }),
+                        options: {
+                            value: this.imageSize,
+                            min: Constants.MIN,
+                            max: Constants.MAX,
+                            step: Constants.STEP,
+                            style: SliderStyle.InSet
+                        },
+                        breakpoint: this.currentBreakpoint
+                    }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/SliderPage.ets", line: 186, col: 7 });
+                    ViewPU.create(componentCall);
+                    let paramsLambda = () => {
+                        return {
+                            mode: SliderMode.SCALE,
+                            title: { "id": 16777224, "type": 10003, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" },
+                            text: this.imageSize.toFixed(Constants.FRACTION_DIGITS),
+                            callback: ((value, mode) => {
+                                this.imageSize = value;
+                            }),
+                            options: {
+                                value: this.imageSize,
+                                min: Constants.MIN,
+                                max: Constants.MAX,
+                                step: Constants.STEP,
+                                style: SliderStyle.InSet
+                            },
+                            breakpoint: this.currentBreakpoint
+                        };
+                    };
+                    componentCall.paramsGenerator_ = paramsLambda;
+                }
+                else {
+                    this.updateStateVarsOfChildByElmtId(elmtId, {
+                        text: this.imageSize.toFixed(Constants.FRACTION_DIGITS)
+                    });
+                }
+            }, { name: "PanelComponent" });
+        }
+        __Common__.pop();
+        Column.pop();
+    }
+    // å¤©æ°”åˆ‡æ¢æŒ‰é’®è¡Œ
+    buildWeatherButtons(parent = null) {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Row.create();
+            Row.justifyContent(FlexAlign.Center);
+            Row.margin({ top: this.getResponsiveSize(Constants.WEATHER_ROW_MARGIN),
+                bottom: this.getResponsiveSize(Constants.WEATHER_ROW_MARGIN) });
+            Row.width(Constants.PERCENTAGE_100);
+        }, Row);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create({ "id": 16777229, "type": 10003, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
+            Text.fontSize(this.getResponsiveFontSize(Constants.FONT_SIZE));
+            Text.fontWeight(FontWeight.Medium);
+            Text.fontColor({ "id": 16777234, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
+            Text.margin({ right: this.getResponsiveSize(Constants.WEATHER_BUTTON_MARGIN) });
+        }, Text);
+        Text.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            // ç™½å¤©æŒ‰é’®
+            Button.createWithLabel(this.getWeatherButtonText(BackgroundWeather.DAY));
+            // ç™½å¤©æŒ‰é’®
+            Button.size({
+                width: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE),
+                height: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE)
+            });
+            // ç™½å¤©æŒ‰é’®
+            Button.backgroundColor(this.getWeatherButtonColor(BackgroundWeather.DAY));
+            // ç™½å¤©æŒ‰é’®
+            Button.fontColor({ "id": 16777240, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
+            // ç™½å¤©æŒ‰é’®
+            Button.fontSize(this.getResponsiveFontSize(Constants.WEATHER_BUTTON_FONT_SIZE));
+            // ç™½å¤©æŒ‰é’®
+            Button.fontWeight(FontWeight.Medium);
+            // ç™½å¤©æŒ‰é’®
+            Button.borderRadius(this.getResponsiveSize(Constants.WEATHER_BUTTON_RADIUS));
+            // ç™½å¤©æŒ‰é’®
+            Button.margin({ right: this.getResponsiveSize(Constants.WEATHER_BUTTON_MARGIN) });
+            // ç™½å¤©æŒ‰é’®
+            Button.onClick(() => {
+                this.switchWeather(BackgroundWeather.DAY);
+            });
+        }, Button);
+        // ç™½å¤©æŒ‰é’®
+        Button.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            // é»„æ˜æŒ‰é’®
+            Button.createWithLabel(this.getWeatherButtonText(BackgroundWeather.DUSK));
+            // é»„æ˜æŒ‰é’®
+            Button.size({
+                width: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE),
+                height: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE)
+            });
+            // é»„æ˜æŒ‰é’®
+            Button.backgroundColor(this.getWeatherButtonColor(BackgroundWeather.DUSK));
+            // é»„æ˜æŒ‰é’®
+            Button.fontColor({ "id": 16777240, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
+            // é»„æ˜æŒ‰é’®
+            Button.fontSize(this.getResponsiveFontSize(Constants.WEATHER_BUTTON_FONT_SIZE));
+            // é»„æ˜æŒ‰é’®
+            Button.fontWeight(FontWeight.Medium);
+            // é»„æ˜æŒ‰é’®
+            Button.borderRadius(this.getResponsiveSize(Constants.WEATHER_BUTTON_RADIUS));
+            // é»„æ˜æŒ‰é’®
+            Button.margin({ right: this.getResponsiveSize(Constants.WEATHER_BUTTON_MARGIN) });
+            // é»„æ˜æŒ‰é’®
+            Button.onClick(() => {
+                this.switchWeather(BackgroundWeather.DUSK);
+            });
+        }, Button);
+        // é»„æ˜æŒ‰é’®
+        Button.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            // å¤œæ™šæŒ‰é’®
+            Button.createWithLabel(this.getWeatherButtonText(BackgroundWeather.NIGHT));
+            // å¤œæ™šæŒ‰é’®
+            Button.size({
+                width: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE),
+                height: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE)
+            });
+            // å¤œæ™šæŒ‰é’®
+            Button.backgroundColor(this.getWeatherButtonColor(BackgroundWeather.NIGHT));
+            // å¤œæ™šæŒ‰é’®
+            Button.fontColor({ "id": 16777240, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
+            // å¤œæ™šæŒ‰é’®
+            Button.fontSize(this.getResponsiveFontSize(Constants.WEATHER_BUTTON_FONT_SIZE));
+            // å¤œæ™šæŒ‰é’®
+            Button.fontWeight(FontWeight.Medium);
+            // å¤œæ™šæŒ‰é’®
+            Button.borderRadius(this.getResponsiveSize(Constants.WEATHER_BUTTON_RADIUS));
+            // å¤œæ™šæŒ‰é’®
+            Button.onClick(() => {
+                this.switchWeather(BackgroundWeather.NIGHT);
+            });
+        }, Button);
+        // å¤œæ™šæŒ‰é’®
+        Button.pop();
+        Row.pop();
+    }
+    // åˆ†æ•°å’Œè¿å‡»æ˜¾ç¤º
+    buildScoreDisplay(parent = null) {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Row.create();
+            Row.justifyContent(FlexAlign.Center);
+            Row.margin({ top: 10, bottom: 10 });
+            Row.width(Constants.PERCENTAGE_100);
+        }, Row);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create(`åˆ†æ•°: ${this.score}`);
+            Text.fontSize(this.getResponsiveFontSize(24));
+            Text.fontWeight(FontWeight.Bold);
+            Text.fontColor('#FFD700');
+            Text.margin({ right: this.getResponsiveSize(30) });
+        }, Text);
+        Text.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create(`è¿å‡»: ${this.combo}`);
+            Text.fontSize(this.getResponsiveFontSize(20));
+            Text.fontWeight(FontWeight.Medium);
+            Text.fontColor(this.combo > 0 ? '#FF4500' : '#FFFFFF');
+        }, Text);
+        Text.pop();
+        Row.pop();
+    }
+    // é£è½¦å›¾åƒï¼ˆå¯ç‚¹å‡»ï¼‰
+    buildWindmill(parent = null) {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Stack.create();
+            Stack.width(this.getResponsiveSize(Constants.IMAGE_SIZE) + 60);
+            Stack.height(this.getResponsiveSize(Constants.IMAGE_SIZE) + 60);
+        }, Stack);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Stack.create();
+            Stack.width(this.getResponsiveSize(Constants.IMAGE_SIZE));
+            Stack.height(this.getResponsiveSize(Constants.IMAGE_SIZE));
+            Stack.shadow(this.showRedHalo ? {
+                radius: 40,
+                color: '#FFFF0000',
+                offsetX: 0,
+                offsetY: 0
+            } : { radius: 0, color: Color.Transparent, offsetX: 0, offsetY: 0 });
+        }, Stack);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Image.create({ "id": 0, "type": 30000, params: ['windmill.png'], "bundleName": "com.example.sliderexample", "moduleName": "entry" });
+            Image.objectFit(ImageFit.Contain);
+            Image.height(this.getResponsiveSize(Constants.IMAGE_SIZE));
+            Image.width(this.getResponsiveSize(Constants.IMAGE_SIZE));
+            Image.rotate({
+                x: RotatePosition.X,
+                y: RotatePosition.Y,
+                z: RotatePosition.Z,
+                angle: this.angle
+            });
+            Image.scale({ x: this.imageSize, y: this.imageSize });
+            Image.shadow(this.showGoldenHalo ? {
+                radius: 30,
+                color: '#FFFFD700',
+                offsetX: 0,
+                offsetY: 0
+            } : { radius: 0, color: Color.Transparent, offsetX: 0, offsetY: 0 });
+            Image.onClick(() => {
+                this.handleWindmillClick();
+            });
+        }, Image);
+        Stack.pop();
+        Stack.pop();
+    }
+    speedChange() {
+        let that = this;
+        this.angle = Constants.ANGLE;
+        this.interval = setInterval(() => {
+            that.angle += that.speed;
+        }, Constants.DELAY_TIME);
+    }
+    onPageShow() {
+        clearInterval(this.interval);
+        this.speedChange();
+    }
+    // è·å–å½“å‰èƒŒæ™¯é¢œè‰²
+    getBackgroundColor() {
+        switch (this.currentWeather) {
+            case BackgroundWeather.DAY:
+                return { "id": 16777231, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" };
+            case BackgroundWeather.DUSK:
+                return { "id": 16777232, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" };
+            case BackgroundWeather.NIGHT:
+                return { "id": 16777233, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" };
+            default:
+                return { "id": 16777230, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" };
+        }
+    }
+    // è·å–å¤©æ°”æŒ‰é’®çš„èƒŒæ™¯é¢œè‰²
+    getWeatherButtonColor(weatherType) {
+        switch (weatherType) {
+            case BackgroundWeather.DAY:
+                return { "id": 16777237, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" };
+            case BackgroundWeather.DUSK:
+                return { "id": 16777238, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" };
+            case BackgroundWeather.NIGHT:
+                return { "id": 16777239, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" };
+            default:
+                return { "id": 16777235, "type": 10001, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" };
+        }
+    }
+    // è·å–å¤©æ°”æŒ‰é’®çš„æ–‡æœ¬
+    getWeatherButtonText(weatherType) {
+        switch (weatherType) {
+            case BackgroundWeather.DAY:
+                return { "id": 16777226, "type": 10003, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" };
+            case BackgroundWeather.DUSK:
+                return { "id": 16777227, "type": 10003, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" };
+            case BackgroundWeather.NIGHT:
+                return { "id": 16777228, "type": 10003, params: [], "bundleName": "com.example.sliderexample", "moduleName": "entry" };
+            default:
+                return '';
+        }
+    }
+    // åˆ‡æ¢å¤©æ°”èƒŒæ™¯
+    switchWeather(weatherType) {
+        this.currentWeather = weatherType;
+    }
+    // å¤„ç†é£è½¦ç‚¹å‡»
+    handleWindmillClick() {
+        // å¢åŠ è¿å‡»æ•°
+        this.combo++;
+        // è®¡ç®—åˆ†æ•°ï¼šè¿å‡»æ•° * 2ï¼Œæ— ä¸Šé™
+        const previousScore = this.score;
+        this.score = this.combo * 2;
+        // åè¿å‡»æ—¶æ˜¾ç¤ºé‡‘è‰²å…‰æ™•
+        if (this.combo >= 10) {
+            this.showGoldenHalo = true;
+        }
+        // äº”åè¿å‡»æ—¶æ˜¾ç¤ºçº¢è‰²å…‰æ™•
+        if (this.combo >= 50) {
+            this.showRedHalo = true;
+        }
+        // åˆ†æ•°è¾¾åˆ°100æ—¶è§¦å‘å½©å¸¦æ•ˆæœï¼ˆåªåœ¨ç¬¬ä¸€æ¬¡è¾¾åˆ°æ—¶è§¦å‘ï¼‰
+        if (previousScore < 100 && this.score >= 100) {
+            this.triggerConfetti();
+        }
+        // æ¸…é™¤ä¹‹å‰çš„è®¡æ—¶å™¨
+        if (this.comboTimer !== -1) {
+            clearTimeout(this.comboTimer);
+        }
+        // è®¾ç½®æ–°çš„è®¡æ—¶å™¨ï¼š1ç§’åé‡ç½®è¿å‡»
+        this.comboTimer = setTimeout(() => {
+            this.combo = 0;
+            this.comboTimer = -1;
+            this.showGoldenHalo = false; // é‡ç½®é‡‘è‰²å…‰æ™•
+            this.showRedHalo = false; // é‡ç½®çº¢è‰²å…‰æ™•
+        }, 1000);
+    }
+    // è§¦å‘å½©å¸¦æ•ˆæœ
+    triggerConfetti() {
+        this.showConfetti = true;
+        // åˆ›å»ºå½©å¸¦ç²’å­ï¼ˆå…¨å±å®½åº¦ï¼‰
+        const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE', '#FF69B4', '#00CED1', '#FFD700'];
+        const newItems = [];
+        // åˆ›å»º40ä¸ªå½©å¸¦ç²’å­ï¼Œåˆ†å¸ƒåœ¨æ•´ä¸ªå±å¹•é«˜åº¦
+        for (let i = 0; i < 40; i++) {
+            const item = {
+                x: Math.random() * this.screenWidth,
+                y: Math.random() * this.screenHeight - 100,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rotation: Math.random() * 360
+            };
+            newItems.push(item);
+        }
+        this.confettiItems = newItems;
+        // å½©å¸¦ä¸‹è½åŠ¨ç”»
+        let frame = 0;
+        let spawnCount = 0;
+        const animate = () => {
+            frame++;
+            const updatedItems = [];
+            // æŒç»­ç”Ÿæˆæ–°ç²’å­
+            if (spawnCount < 40 && frame % 5 === 0) {
+                spawnCount++;
+                for (let i = 0; i < 3; i++) {
+                    const newItem = {
+                        x: Math.random() * this.screenWidth,
+                        y: -30 - Math.random() * 50,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        rotation: Math.random() * 360
+                    };
+                    updatedItems.push(newItem);
+                }
+            }
+            // æ›´æ–°ç°æœ‰ç²’å­
+            for (let i = 0; i < this.confettiItems.length; i++) {
+                const oldItem = this.confettiItems[i];
+                // åªæ›´æ–°è¿˜åœ¨å±å¹•å†…çš„ç²’å­
+                if (oldItem.y < this.screenHeight + 50) { // ä½¿ç”¨å®é™…å±å¹•é«˜åº¦
+                    const newItem = {
+                        x: oldItem.x + Math.sin(frame * 0.15 + i * 0.5) * 5,
+                        y: oldItem.y + 5 + Math.random() * 3,
+                        color: oldItem.color,
+                        rotation: oldItem.rotation + 6 // æŒç»­æ—‹è½¬
+                    };
+                    updatedItems.push(newItem);
+                }
+            }
+            this.confettiItems = updatedItems;
+            // æŒç»­åŠ¨ç”»ç›´åˆ°æ‰€æœ‰ç²’å­éƒ½é£˜å‡ºå±å¹•
+            if (frame < 200 && updatedItems.length > 0) {
+                this.confettiTimer = setTimeout(animate, 30);
+            }
+            else {
+                // åŠ¨ç”»ç»“æŸï¼Œéšè—å½©å¸¦
+                this.showConfetti = false;
+                this.confettiItems = [];
+            }
+        };
+        animate();
+    }
+    // é¡µé¢é”€æ¯æ—¶æ¸…ç†è®¡æ—¶å™¨
+    aboutToDisappear() {
+        if (this.comboTimer !== -1) {
+            clearTimeout(this.comboTimer);
+        }
+        if (this.confettiTimer !== -1) {
+            clearTimeout(this.confettiTimer);
+        }
+        // æ¸…ç†åª’ä½“æŸ¥è¯¢ç›‘å¬
+        if (this.mediaQueryListener) {
+            this.mediaQueryListener.off('change');
+        }
+    }
+    // é¡µé¢æ˜¾ç¤ºæ—¶åˆå§‹åŒ–
+    aboutToAppear() {
+        this.setupBreakpointListener();
+        this.updateScreenSize();
+    }
+    // æ›´æ–°å±å¹•å°ºå¯¸
+    updateScreenSize() {
+        try {
+            const displayInfo = display.getDefaultDisplaySync();
+            this.screenWidth = displayInfo.width;
+            this.screenHeight = displayInfo.height;
+        }
+        catch (error) {
+            console.error('Failed to get screen size: ' + JSON.stringify(error));
+        }
+    }
+    // è®¾ç½®æ–­ç‚¹ç›‘å¬
+    setupBreakpointListener() {
+        try {
+            // ç›‘å¬ä¸åŒæ–­ç‚¹
+            const smCondition = '(320vp<=width<600vp)';
+            const mdCondition = '(600vp<=width<840vp)';
+            const lgCondition = '(width>=840vp)';
+            // åˆ›å»ºåª’ä½“æŸ¥è¯¢ç›‘å¬å™¨
+            this.mediaQueryListener = mediaquery.matchMediaSync(smCondition);
+            this.mediaQueryListener.on('change', (result) => {
+                if (result.matches) {
+                    this.currentBreakpoint = 'sm';
+                }
+            });
+            const mdListener = mediaquery.matchMediaSync(mdCondition);
+            mdListener.on('change', (result) => {
+                if (result.matches) {
+                    this.currentBreakpoint = 'md';
+                }
+            });
+            const lgListener = mediaquery.matchMediaSync(lgCondition);
+            lgListener.on('change', (result) => {
+                if (result.matches) {
+                    this.currentBreakpoint = 'lg';
+                }
+            });
+        }
+        catch (error) {
+            console.error('Failed to setup breakpoint listener: ' + JSON.stringify(error));
+        }
+    }
+    // æ ¹æ®æ–­ç‚¹è·å–å“åº”å¼å°ºå¯¸
+    getResponsiveSize(baseSize) {
+        switch (this.currentBreakpoint) {
+            case 'sm':
+                return baseSize;
+            case 'md':
+                return baseSize * 1.3;
+            case 'lg':
+                return baseSize * 1.6;
+            default:
+                return baseSize;
+        }
+    }
+    // æ ¹æ®æ–­ç‚¹è·å–å“åº”å¼å­—ä½“å¤§å°
+    getResponsiveFontSize(baseSize) {
+        switch (this.currentBreakpoint) {
+            case 'sm':
+                return baseSize;
+            case 'md':
+                return baseSize * 1.2;
+            case 'lg':
+                return baseSize * 1.4;
+            default:
+                return baseSize;
+        }
+    }
+    rerender() {
+        this.updateDirtyElements();
+    }
+    static getEntryName() {
+        return "SliderPage";
+    }
+}
+registerNamedRoute(() => new SliderPage(undefined, {}), "", { bundleName: "com.example.sliderexample", moduleName: "entry", pagePath: "pages/SliderPage", pageFullPath: "entry/src/main/ets/pages/SliderPage", integratedHsp: "false", moduleType: "followWithHap" });
+//# sourceMappingURL=SliderPage.js.mapÂ”Ù1D:\Slider\entry\src\main\ets\common\Constants.etsÙ4D:\Slider\entry\src\main\ets\view\PanelComponent.etsÙU hvigor_ignore_D:_DevEco Studio_sdk_default_openharmony_ets_api_@ohos.mediaquery.d.tsÙR hvigor_ignore_D:_DevEco Studio_sdk_default_openharmony_ets_api_@ohos.display.d.tsÙ1D:\Slider\entry\src\main\ets\pages\SliderPage.etsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo°belongModulePath§checker¬shouldEmitJs¥entryÃÂ¯D:\Slider\entry©D:\Slider¥entry¥1.0.0Ô  ¯D:\Slider\entryÔrCÜ ®¬getNodeCount²getIdentifierCount®getSymbolCount¬getTypeCountµgetInstantiationCountµgetRelationCacheSizes±isUndefinedSymbol±isArgumentsSymbol¯isUnknownSymbol¯getMergedSymbol®getDiagnostics´getGlobalDiagnostics´getRecursionIdentity¶getUnmatchedProperties¹getTypeOfSymbolAtLocation¯getTypeOfSymbolÙ(getSymbolsOfParameterPropertyDeclaration·getDeclaredTypeOfSymbol³getPropertiesOfType±getPropertyOfTypeÙ"getPrivateIdentifierPropertyOfType·getTypeOfPropertyOfType²getIndexInfoOfType³getIndexInfosOfTypeºgetIndexInfosOfIndexSymbol³getSignaturesOfType²getIndexTypeOfType¬getIndexType¬getBaseTypes¸getBaseTypeOfLiteralType®getWidenedType³getTypeFromTypeNode°getParameterTypeÙ$getParameterIdentifierNameAtPosition¸getPromisedTypeOfPromise®getAwaitedType¸getReturnTypeOfSignature®isNullableType¯getNullableType²getNonNullableType²getNonOptionalType°getTypeArguments®typeToTypeNodeÙ$indexInfoToIndexSignatureDeclaration¿signatureToSignatureDeclaration²symbolToEntityName²symbolToExpression¬symbolToNodeÙ!symbolToTypeParameterDeclarations¼symbolToParameterDeclarationºtypeParameterToDeclaration±getSymbolsInScope³getSymbolAtLocation·getIndexInfosAtLocationÙ!getShorthandAssignmentValueSymbolÙ#getExportSpecifierLocalTargetSymbol·getExportSymbolOfSymbol±getTypeAtLocationºgetTypeAtLocationForLinterÙ tryGetTypeAtLocationWithoutCheckºgetTypeOfAssignmentPatternÙ*getPropertySymbolOfDestructuringAssignment±signatureToString¬typeToString®symbolToStringµtypePredicateToString®writeSignature©writeType«writeSymbol²writeTypePredicate¼getAugmentedPropertiesOfType®getRootSymbols²getSymbolOfExpando±getContextualTypeÙ(getContextualTypeForObjectLiteralElementÙ#getContextualTypeForArgumentAtIndexÙ getContextualTypeForJsxAttribute²isContextSensitiveÙ!getTypeOfPropertyOfContextualTypeµgetFullyQualifiedNameÙ#tryGetResolvedSignatureWithoutCheck´getResolvedSignatureÙ/getResolvedSignatureForStringLiteralCompletionsÙ$getResolvedSignatureForSignatureHelpµgetExpandedParameters¹hasEffectiveRestParameterºcontainsArgumentsReference°getConstantValueµisValidPropertyAccessÙ#isValidPropertyAccessForCompletions»getSignatureFromDeclarationºisImplementationOfOverload¹getImmediateAliasedSymbol°getAliasedSymbol¯getEmitResolver²getExportsOfModule¿getExportsAndPropertiesOfModuleÙ forEachExportAndPropertyOfModule¯getSymbolWalker±getAmbientModules¹getJsxIntrinsicTagNamesAt³isOptionalParameter»tryGetMemberInModuleExportsÙ(tryGetMemberInModuleExportsAndProperties´tryFindAmbientModuleÙ(tryFindAmbientModuleWithoutAugmentations¯getApparentType¬getUnionType²isTypeAssignableTo³createAnonymousType¯createSignature¬createSymbol¯createIndexInfoªgetAnyType­getStringType­getNumberType±createPromiseType¯createArrayType¹getElementTypeOfArrayType®getBooleanType¬getFalseType«getTrueType«getVoidType°getUndefinedType«getNullType¯getESSymbolType¬getNeverType¯getOptionalType®getPromiseType²getPromiseLikeType´getAsyncIterableType²isSymbolAccessible«isArrayType«isTupleType¯isArrayLikeTypeÙ#isTypeInvalidDueToUnionDiscriminantºgetExactOptionalProperties¿getAllPossiblePropertiesOfTypesÙ(getSuggestedSymbolForNonexistentPropertyÙ#getSuggestionForNonexistentPropertyÙ,getSuggestedSymbolForNonexistentJSXAttributeÙ&getSuggestedSymbolForNonexistentSymbolÙ!getSuggestionForNonexistentSymbolÙ&getSuggestedSymbolForNonexistentModuleÙ!getSuggestionForNonexistentExportÙ+getSuggestedSymbolForNonexistentClassMember·getBaseConstraintOfType»getDefaultFromTypeParameter«resolveName¯getJsxNamespaceµgetJsxFragmentFactory¸getAccessibleSymbolChain»getTypePredicateOfSignature¹resolveExternalModuleName»resolveExternalModuleSymbol°tryGetThisTypeAt¹getTypeArgumentConstraint¸getSuggestionDiagnostics¸runWithCancellationTokenÙ3getLocalTypeParametersOfClassOrInterfaceOrTypeAlias´isDeclarationVisible´isPropertyAccessible»getTypeOnlyAliasDeclaration¿getMemberOverrideModifierStatusÙ!isTypeParameterPossiblyReferenced²getConstEnumRelate´clearConstEnumRelateµdeleteConstEnumRelateÙ$getTypeArgumentsForResolvedSignatureµgetCheckedSourceFilesÙ"collectHaveTsNoCheckFilesForLinter·clearQualifiedNameCache®isStaticRecord²isStaticSourceFileÔ  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  ÃÃÚKş/*
+ * Copyright (c) 2021 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import { Constants, RotatePosition, SliderMode, SliderSpeed, BackgroundWeather } from '../common/Constants';
+import { PanelComponent } from '../view/PanelComponent';
+import { mediaquery } from '@kit.ArkUI';
+import { display } from '@kit.ArkUI';
+
+// å½©å¸¦ç²’å­æ¥å£
+interface ConfettiItem {
+  x: number;
+  y: number;
+  color: string;
+  rotation: number;
+}
+
+// æ–­ç‚¹ç±»å‹
+type BreakpointType = 'sm' | 'md' | 'lg';
+
+@Entry
+@Component
+struct SliderPage {
+  @State private speed: number = Constants.SPEED;
+  @State private imageSize: number = Constants.IMAGE_SIZE_INITIAL;
+  @State private angle: number = Constants.ANGLE;
+  @State private currentWeather: BackgroundWeather = BackgroundWeather.DAY;
+  @State private score: number = 0; // åˆ†æ•°ï¼ˆæ— ä¸Šé™ï¼‰
+  @State private combo: number = 0; // è¿å‡»æ•°
+  @State private showConfetti: boolean = false; // æ˜¯å¦æ˜¾ç¤ºå½©å¸¦
+  @State private confettiItems: Array<ConfettiItem> = []; // å½©å¸¦ç²’å­
+  @State private showGoldenHalo: boolean = false; // æ˜¯å¦æ˜¾ç¤ºé‡‘è‰²å…‰æ™•
+  @State private showRedHalo: boolean = false; // æ˜¯å¦æ˜¾ç¤ºçº¢è‰²å…‰æ™•
+  @State private currentBreakpoint: BreakpointType = 'sm'; // å½“å‰æ–­ç‚¹
+  @State private screenWidth: number = 360; // å±å¹•å®½åº¦
+  @State private screenHeight: number = 800; // å±å¹•é«˜åº¦
+  private interval: number = Constants.INTERVAL;
+  private comboTimer: number = -1; // è¿å‡»è®¡æ—¶å™¨
+  private confettiTimer: number = -1; // å½©å¸¦åŠ¨ç”»è®¡æ—¶å™¨
+  private mediaQueryListener: mediaquery.MediaQueryListener | null = null;
+
+  build() {
+    Stack() {
+      // ä¸»å†…å®¹ - æ ¹æ®æ–­ç‚¹é€‰æ‹©ä¸åŒå¸ƒå±€
+      if (this.currentBreakpoint === 'lg') {
+        // å¤§å±å¸ƒå±€ï¼šå·¦å³åˆ†æ 
+        this.buildLargeScreenLayout()
+      } else {
+        // å°å±å’Œä¸­å±å¸ƒå±€ï¼šå‚ç›´æ’åˆ—
+        this.buildSmallScreenLayout()
+      }
+
+      // å½©å¸¦æ•ˆæœå±‚ï¼ˆåœ¨ä¸»å†…å®¹ä¹‹ä¸Šï¼‰
+      ForEach(this.confettiItems, (item: ConfettiItem, index: number) => {
+        Column()
+          .width(25)
+          .height(40)
+          .backgroundColor(item.color)
+          .borderRadius(5)
+          .position({ x: item.x, y: item.y })
+          .rotate({ angle: item.rotation })
+          .zIndex(999)
+      }, (item: ConfettiItem, index: number) => index.toString())
+    }
+    .width(Constants.PERCENTAGE_100)
+    .height(Constants.PERCENTAGE_100)
+  }
+
+  // å¤§å±å¸ƒå±€ï¼ˆå¹³æ¿ã€2in1è®¾å¤‡ï¼‰
+  @Builder
+  buildLargeScreenLayout() {
+    Row() {
+      // å·¦ä¾§ï¼šé£è½¦å’Œæ§åˆ¶é¢æ¿
+      Column() {
+        // å¤©æ°”åˆ‡æ¢æŒ‰é’®è¡Œ
+        this.buildWeatherButtons()
+        
+        // åˆ†æ•°å’Œè¿å‡»æ˜¾ç¤º
+        this.buildScoreDisplay()
+        
+        // é£è½¦å›¾åƒ
+        this.buildWindmill()
+        
+        Row().height('5%')
+      }
+      .layoutWeight(1)
+      .justifyContent(FlexAlign.Start)
+      .padding({ left: 40, right: 20 })
+      
+      // å³ä¾§ï¼šæ»‘å—æ§åˆ¶é¢æ¿
+      Column() {
+        PanelComponent({
+          mode: SliderMode.SPEED,
+          title: $r('app.string.speed_text'),
+          text: this.speed.toFixed(Constants.FRACTION_DIGITS),
+          callback: ((value: number, mode: SliderChangeMode) => {
+            this.speed = value;
+            clearInterval(this.interval);
+            this.speedChange();
+          }),
+          options: {
+            value: this.speed,
+            min: SliderSpeed.MIN,
+            max: SliderSpeed.MAX,
+            step: SliderSpeed.STEP,
+            style: SliderStyle.InSet
+          },
+          breakpoint: this.currentBreakpoint
+        })
+        
+        PanelComponent({
+          mode: SliderMode.SCALE,
+          title: $r('app.string.scale_text'),
+          text: this.imageSize.toFixed(Constants.FRACTION_DIGITS),
+          callback: ((value: number, mode: SliderChangeMode) => {
+            this.imageSize = value;
+          }),
+          options: {
+            value: this.imageSize,
+            min: Constants.MIN,
+            max: Constants.MAX,
+            step: Constants.STEP,
+            style: SliderStyle.InSet
+          },
+          breakpoint: this.currentBreakpoint
+        })
+          .margin({
+            bottom: Constants.PANEL_MARGIN_BOTTOM,
+            top: Constants.PANEL_MARGIN_TOP
+          });
+      }
+      .layoutWeight(1)
+      .justifyContent(FlexAlign.Center)
+      .padding({ left: 20, right: 40 })
+    }
+    .width(Constants.PERCENTAGE_100)
+    .height(Constants.PERCENTAGE_100)
+    .backgroundColor(this.getBackgroundColor())
+  }
+
+  // å°å±å’Œä¸­å±å¸ƒå±€ï¼ˆæ‰‹æœºï¼‰
+  @Builder
+  buildSmallScreenLayout() {
+    Column() {
+      // å¤©æ°”åˆ‡æ¢æŒ‰é’®è¡Œ
+      this.buildWeatherButtons()
+      
+      // åˆ†æ•°å’Œè¿å‡»æ˜¾ç¤º
+      this.buildScoreDisplay()
+      
+      // é£è½¦å›¾åƒ
+      this.buildWindmill()
+      
+      Row().height(Constants.WEIGHT_BLANK_IMAGE)
+      
+      PanelComponent({
+        mode: SliderMode.SPEED,
+        title: $r('app.string.speed_text'),
+        text: this.speed.toFixed(Constants.FRACTION_DIGITS),
+        callback: ((value: number, mode: SliderChangeMode) => {
+          this.speed = value;
+          clearInterval(this.interval);
+          this.speedChange();
+        }),
+        options: {
+          value: this.speed,
+          min: SliderSpeed.MIN,
+          max: SliderSpeed.MAX,
+          step: SliderSpeed.STEP,
+          style: SliderStyle.InSet
+        },
+        breakpoint: this.currentBreakpoint
+      })
+      
+      PanelComponent({
+        mode: SliderMode.SCALE,
+        title: $r('app.string.scale_text'),
+        text: this.imageSize.toFixed(Constants.FRACTION_DIGITS),
+        callback: ((value: number, mode: SliderChangeMode) => {
+          this.imageSize = value;
+        }),
+        options: {
+          value: this.imageSize,
+          min: Constants.MIN,
+          max: Constants.MAX,
+          step: Constants.STEP,
+          style: SliderStyle.InSet
+        },
+        breakpoint: this.currentBreakpoint
+      })
+        .margin({
+          bottom: Constants.PANEL_MARGIN_BOTTOM,
+          top: Constants.PANEL_MARGIN_TOP
+        });
+    }
+    .justifyContent(FlexAlign.Start)
+    .height(Constants.PERCENTAGE_100)
+    .width(Constants.PERCENTAGE_100)
+    .backgroundColor(this.getBackgroundColor())
+  }
+
+  // å¤©æ°”åˆ‡æ¢æŒ‰é’®è¡Œ
+  @Builder
+  buildWeatherButtons() {
+    Row() {
+      Text($r('app.string.weather_switch_title'))
+        .fontSize(this.getResponsiveFontSize(Constants.FONT_SIZE))
+        .fontWeight(FontWeight.Medium)
+        .fontColor($r('app.color.font_color'))
+        .margin({ right: this.getResponsiveSize(Constants.WEATHER_BUTTON_MARGIN) })
+      
+      // ç™½å¤©æŒ‰é’®
+      Button(this.getWeatherButtonText(BackgroundWeather.DAY))
+        .size({
+          width: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE),
+          height: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE)
+        })
+        .backgroundColor(this.getWeatherButtonColor(BackgroundWeather.DAY))
+        .fontColor($r('app.color.weather_button_text_color'))
+        .fontSize(this.getResponsiveFontSize(Constants.WEATHER_BUTTON_FONT_SIZE))
+        .fontWeight(FontWeight.Medium)
+        .borderRadius(this.getResponsiveSize(Constants.WEATHER_BUTTON_RADIUS))
+        .margin({ right: this.getResponsiveSize(Constants.WEATHER_BUTTON_MARGIN) })
+        .onClick(() => {
+          this.switchWeather(BackgroundWeather.DAY);
+        })
+      
+      // é»„æ˜æŒ‰é’®
+      Button(this.getWeatherButtonText(BackgroundWeather.DUSK))
+        .size({
+          width: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE),
+          height: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE)
+        })
+        .backgroundColor(this.getWeatherButtonColor(BackgroundWeather.DUSK))
+        .fontColor($r('app.color.weather_button_text_color'))
+        .fontSize(this.getResponsiveFontSize(Constants.WEATHER_BUTTON_FONT_SIZE))
+        .fontWeight(FontWeight.Medium)
+        .borderRadius(this.getResponsiveSize(Constants.WEATHER_BUTTON_RADIUS))
+        .margin({ right: this.getResponsiveSize(Constants.WEATHER_BUTTON_MARGIN) })
+        .onClick(() => {
+          this.switchWeather(BackgroundWeather.DUSK);
+        })
+      
+      // å¤œæ™šæŒ‰é’®
+      Button(this.getWeatherButtonText(BackgroundWeather.NIGHT))
+        .size({
+          width: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE),
+          height: this.getResponsiveSize(Constants.WEATHER_BUTTON_SIZE)
+        })
+        .backgroundColor(this.getWeatherButtonColor(BackgroundWeather.NIGHT))
+        .fontColor($r('app.color.weather_button_text_color'))
+        .fontSize(this.getResponsiveFontSize(Constants.WEATHER_BUTTON_FONT_SIZE))
+        .fontWeight(FontWeight.Medium)
+        .borderRadius(this.getResponsiveSize(Constants.WEATHER_BUTTON_RADIUS))
+        .onClick(() => {
+          this.switchWeather(BackgroundWeather.NIGHT);
+        })
+    }
+    .justifyContent(FlexAlign.Center)
+    .margin({ top: this.getResponsiveSize(Constants.WEATHER_ROW_MARGIN), 
+              bottom: this.getResponsiveSize(Constants.WEATHER_ROW_MARGIN) })
+    .width(Constants.PERCENTAGE_100)
+  }
+
+  // åˆ†æ•°å’Œè¿å‡»æ˜¾ç¤º
+  @Builder
+  buildScoreDisplay() {
+    Row() {
+      Text(`åˆ†æ•°: ${this.score}`)
+        .fontSize(this.getResponsiveFontSize(24))
+        .fontWeight(FontWeight.Bold)
+        .fontColor('#FFD700')
+        .margin({ right: this.getResponsiveSize(30) })
+      
+      Text(`è¿å‡»: ${this.combo}`)
+        .fontSize(this.getResponsiveFontSize(20))
+        .fontWeight(FontWeight.Medium)
+        .fontColor(this.combo > 0 ? '#FF4500' : '#FFFFFF')
+    }
+    .justifyContent(FlexAlign.Center)
+    .margin({ top: 10, bottom: 10 })
+    .width(Constants.PERCENTAGE_100)
+  }
+
+  // é£è½¦å›¾åƒï¼ˆå¯ç‚¹å‡»ï¼‰
+  @Builder
+  buildWindmill() {
+    Stack() {
+      Stack() {
+        Image($rawfile('windmill.png'))
+          .objectFit(ImageFit.Contain)
+          .height(this.getResponsiveSize(Constants.IMAGE_SIZE))
+          .width(this.getResponsiveSize(Constants.IMAGE_SIZE))
+          .rotate({
+            x: RotatePosition.X,
+            y: RotatePosition.Y,
+            z: RotatePosition.Z,
+            angle: this.angle
+          })
+          .scale({ x: this.imageSize, y: this.imageSize })
+          .shadow(
+            this.showGoldenHalo ? {
+              radius: 30,
+              color: '#FFFFD700',
+              offsetX: 0,
+              offsetY: 0
+            } : { radius: 0, color: Color.Transparent, offsetX: 0, offsetY: 0 }
+          )
+          .onClick(() => {
+            this.handleWindmillClick();
+          })
+      }
+      .width(this.getResponsiveSize(Constants.IMAGE_SIZE))
+      .height(this.getResponsiveSize(Constants.IMAGE_SIZE))
+      .shadow(
+        this.showRedHalo ? {
+          radius: 40,
+          color: '#FFFF0000',
+          offsetX: 0,
+          offsetY: 0
+        } : { radius: 0, color: Color.Transparent, offsetX: 0, offsetY: 0 }
+      )
+    }
+    .width(this.getResponsiveSize(Constants.IMAGE_SIZE) + 60)
+    .height(this.getResponsiveSize(Constants.IMAGE_SIZE) + 60)
+  }
+
+  speedChange(): void {
+    let that = this;
+    this.angle = Constants.ANGLE;
+    this.interval = setInterval(() => {
+      that.angle += that.speed;
+    }, Constants.DELAY_TIME)
+  }
+
+  onPageShow() {
+    clearInterval(this.interval);
+    this.speedChange();
+  }
+
+  // è·å–å½“å‰èƒŒæ™¯é¢œè‰²
+  getBackgroundColor(): Resource {
+    switch (this.currentWeather) {
+      case BackgroundWeather.DAY:
+        return $r('app.color.background_day_color');
+      case BackgroundWeather.DUSK:
+        return $r('app.color.background_dusk_color');
+      case BackgroundWeather.NIGHT:
+        return $r('app.color.background_night_color');
+      default:
+        return $r('app.color.background_color');
+    }
+  }
+
+  // è·å–å¤©æ°”æŒ‰é’®çš„èƒŒæ™¯é¢œè‰²
+  getWeatherButtonColor(weatherType: BackgroundWeather): Resource {
+    switch (weatherType) {
+      case BackgroundWeather.DAY:
+        return $r('app.color.weather_button_day_color');
+      case BackgroundWeather.DUSK:
+        return $r('app.color.weather_button_dusk_color');
+      case BackgroundWeather.NIGHT:
+        return $r('app.color.weather_button_night_color');
+      default:
+        return $r('app.color.slider_color');
+    }
+  }
+
+  // è·å–å¤©æ°”æŒ‰é’®çš„æ–‡æœ¬
+  getWeatherButtonText(weatherType: BackgroundWeather): Resource | string {
+    switch (weatherType) {
+      case BackgroundWeather.DAY:
+        return $r('app.string.weather_day_text');
+      case BackgroundWeather.DUSK:
+        return $r('app.string.weather_dusk_text');
+      case BackgroundWeather.NIGHT:
+        return $r('app.string.weather_night_text');
+      default:
+        return '';
+    }
+  }
+
+  // åˆ‡æ¢å¤©æ°”èƒŒæ™¯
+  switchWeather(weatherType: BackgroundWeather): void {
+    this.currentWeather = weatherType;
+  }
+
+  // å¤„ç†é£è½¦ç‚¹å‡»
+  handleWindmillClick(): void {
+    // å¢åŠ è¿å‡»æ•°
+    this.combo++;
+    
+    // è®¡ç®—åˆ†æ•°ï¼šè¿å‡»æ•° * 2ï¼Œæ— ä¸Šé™
+    const previousScore = this.score;
+    this.score = this.combo * 2;
+    
+    // åè¿å‡»æ—¶æ˜¾ç¤ºé‡‘è‰²å…‰æ™•
+    if (this.combo >= 10) {
+      this.showGoldenHalo = true;
+    }
+    
+    // äº”åè¿å‡»æ—¶æ˜¾ç¤ºçº¢è‰²å…‰æ™•
+    if (this.combo >= 50) {
+      this.showRedHalo = true;
+    }
+    
+    // åˆ†æ•°è¾¾åˆ°100æ—¶è§¦å‘å½©å¸¦æ•ˆæœï¼ˆåªåœ¨ç¬¬ä¸€æ¬¡è¾¾åˆ°æ—¶è§¦å‘ï¼‰
+    if (previousScore < 100 && this.score >= 100) {
+      this.triggerConfetti();
+    }
+    
+    // æ¸…é™¤ä¹‹å‰çš„è®¡æ—¶å™¨
+    if (this.comboTimer !== -1) {
+      clearTimeout(this.comboTimer);
+    }
+    
+    // è®¾ç½®æ–°çš„è®¡æ—¶å™¨ï¼š1ç§’åé‡ç½®è¿å‡»
+    this.comboTimer = setTimeout(() => {
+      this.combo = 0;
+      this.comboTimer = -1;
+      this.showGoldenHalo = false; // é‡ç½®é‡‘è‰²å…‰æ™•
+      this.showRedHalo = false; // é‡ç½®çº¢è‰²å…‰æ™•
+    }, 1000);
+  }
+
+  // è§¦å‘å½©å¸¦æ•ˆæœ
+  triggerConfetti(): void {
+    this.showConfetti = true;
+    
+    // åˆ›å»ºå½©å¸¦ç²’å­ï¼ˆå…¨å±å®½åº¦ï¼‰
+    const colors: Array<string> = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE', '#FF69B4', '#00CED1', '#FFD700'];
+    const newItems: Array<ConfettiItem> = [];
+    
+    // åˆ›å»º40ä¸ªå½©å¸¦ç²’å­ï¼Œåˆ†å¸ƒåœ¨æ•´ä¸ªå±å¹•é«˜åº¦
+    for (let i = 0; i < 40; i++) {
+      const item: ConfettiItem = {
+        x: Math.random() * this.screenWidth, // ä½¿ç”¨å®é™…å±å¹•å®½åº¦
+        y: Math.random() * this.screenHeight - 100, // ä½¿ç”¨å®é™…å±å¹•é«˜åº¦
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360
+      };
+      newItems.push(item);
+    }
+    this.confettiItems = newItems;
+    
+    // å½©å¸¦ä¸‹è½åŠ¨ç”»
+    let frame = 0;
+    let spawnCount = 0;
+    
+    const animate = () => {
+      frame++;
+      const updatedItems: Array<ConfettiItem> = [];
+      
+      // æŒç»­ç”Ÿæˆæ–°ç²’å­
+      if (spawnCount < 40 && frame % 5 === 0) {
+        spawnCount++;
+        for (let i = 0; i < 3; i++) {
+          const newItem: ConfettiItem = {
+            x: Math.random() * this.screenWidth, // ä½¿ç”¨å®é™…å±å¹•å®½åº¦
+            y: -30 - Math.random() * 50,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360
+          };
+          updatedItems.push(newItem);
+        }
+      }
+      
+      // æ›´æ–°ç°æœ‰ç²’å­
+      for (let i = 0; i < this.confettiItems.length; i++) {
+        const oldItem = this.confettiItems[i];
+        
+        // åªæ›´æ–°è¿˜åœ¨å±å¹•å†…çš„ç²’å­
+        if (oldItem.y < this.screenHeight + 50) { // ä½¿ç”¨å®é™…å±å¹•é«˜åº¦
+          const newItem: ConfettiItem = {
+            x: oldItem.x + Math.sin(frame * 0.15 + i * 0.5) * 5, // æ­£å¼¦æ³¢å·¦å³æ‘†åŠ¨
+            y: oldItem.y + 5 + Math.random() * 3, // å‘ä¸‹é£˜è½
+            color: oldItem.color,
+            rotation: oldItem.rotation + 6 // æŒç»­æ—‹è½¬
+          };
+          updatedItems.push(newItem);
+        }
+      }
+      this.confettiItems = updatedItems;
+      
+      // æŒç»­åŠ¨ç”»ç›´åˆ°æ‰€æœ‰ç²’å­éƒ½é£˜å‡ºå±å¹•
+      if (frame < 200 && updatedItems.length > 0) {
+        this.confettiTimer = setTimeout(animate, 30);
+      } else {
+        // åŠ¨ç”»ç»“æŸï¼Œéšè—å½©å¸¦
+        this.showConfetti = false;
+        this.confettiItems = [];
+      }
+    };
+    
+    animate();
+  }
+
+  // é¡µé¢é”€æ¯æ—¶æ¸…ç†è®¡æ—¶å™¨
+  aboutToDisappear(): void {
+    if (this.comboTimer !== -1) {
+      clearTimeout(this.comboTimer);
+    }
+    if (this.confettiTimer !== -1) {
+      clearTimeout(this.confettiTimer);
+    }
+    // æ¸…ç†åª’ä½“æŸ¥è¯¢ç›‘å¬
+    if (this.mediaQueryListener) {
+      this.mediaQueryListener.off('change');
+    }
+  }
+
+  // é¡µé¢æ˜¾ç¤ºæ—¶åˆå§‹åŒ–
+  aboutToAppear(): void {
+    this.setupBreakpointListener();
+    this.updateScreenSize();
+  }
+
+  // æ›´æ–°å±å¹•å°ºå¯¸
+  private updateScreenSize(): void {
+    try {
+      const displayInfo = display.getDefaultDisplaySync();
+      this.screenWidth = displayInfo.width;
+      this.screenHeight = displayInfo.height;
+    } catch (error) {
+      console.error('Failed to get screen size: ' + JSON.stringify(error));
+    }
+  }
+
+  // è®¾ç½®æ–­ç‚¹ç›‘å¬
+  private setupBreakpointListener(): void {
+    try {
+      // ç›‘å¬ä¸åŒæ–­ç‚¹
+      const smCondition: string = '(320vp<=width<600vp)';
+      const mdCondition: string = '(600vp<=width<840vp)';
+      const lgCondition: string = '(width>=840vp)';
+      
+      // åˆ›å»ºåª’ä½“æŸ¥è¯¢ç›‘å¬å™¨
+      this.mediaQueryListener = mediaquery.matchMediaSync(smCondition);
+      this.mediaQueryListener.on('change', (result: mediaquery.MediaQueryResult) => {
+        if (result.matches) {
+          this.currentBreakpoint = 'sm';
+        }
+      });
+      
+      const mdListener = mediaquery.matchMediaSync(mdCondition);
+      mdListener.on('change', (result: mediaquery.MediaQueryResult) => {
+        if (result.matches) {
+          this.currentBreakpoint = 'md';
+        }
+      });
+      
+      const lgListener = mediaquery.matchMediaSync(lgCondition);
+      lgListener.on('change', (result: mediaquery.MediaQueryResult) => {
+        if (result.matches) {
+          this.currentBreakpoint = 'lg';
+        }
+      });
+    } catch (error) {
+      console.error('Failed to setup breakpoint listener: ' + JSON.stringify(error));
+    }
+  }
+
+  // æ ¹æ®æ–­ç‚¹è·å–å“åº”å¼å°ºå¯¸
+  private getResponsiveSize(baseSize: number): number {
+    switch (this.currentBreakpoint) {
+      case 'sm':
+        return baseSize;
+      case 'md':
+        return baseSize * 1.3;
+      case 'lg':
+        return baseSize * 1.6;
+      default:
+        return baseSize;
+    }
+  }
+
+  // æ ¹æ®æ–­ç‚¹è·å–å“åº”å¼å­—ä½“å¤§å°
+  private getResponsiveFontSize(baseSize: number): number {
+    switch (this.currentBreakpoint) {
+      case 'sm':
+        return baseSize;
+      case 'md':
+        return baseSize * 1.2;
+      case 'lg':
+        return baseSize * 1.4;
+      default:
+        return baseSize;
+    }
+  }
+}ÀÔrD”°@ohos.mediaquery­@ohos.display³../common/Constants¶../view/PanelComponentÔrE—ªassertions¨external¢id¤meta±moduleSideEffectsªresolvedByµsyntheticNamedExportsAÃÙU hvigor_ignore_D:_DevEco Studio_sdk_default_openharmony_ets_api_@ohos.mediaquery.d.tsÔrF‘¯hostModulesInfo‘ÔrG’²hostDependencyName®hostModuleName°@ohos.mediaquery¥entryÃªoh-resolveÂEAÃÙR hvigor_ignore_D:_DevEco Studio_sdk_default_openharmony_ets_api_@ohos.display.d.tsF‘G­@ohos.display¥entryÃªoh-resolveÂEAÂÙ1D:\Slider\entry\src\main\ets\common\Constants.etsAÃªoh-resolveÂEAÂÙ4D:\Slider\entry\src\main\ets\view\PanelComponent.etsAÃªoh-resolveÂ“ÔrH–§version¤fileªsourceRoot§sources¥names¨mappings­SliderPage.js ‘®SliderPage.etsÜ©‘”    ‘” Ü ”   ” ”	 	” ” ”" "”$ $”. .”0 0”; ;”= =”ÌN ÌN”ÌP ÌP”ÌV ÌV”Ìk Ìk”Ìl Ìl˜”   ” ”	 	” ” ” ”7 7”8 8–”   ” 	” ” ”) '”* (–”   ” 	” ” ”# $”$ %’” !” !‘”  ””4 "!”= "*”> "+”ÌC "0””8 #%”ÌA #.”ÌB #/”ÌT #ÌA””4 $!”= $*”> $+”ÌC $0””= %5”ÌN %ÌF”ÌO %ÌG”ÌR %ÌJ’”4 &!”5 &"’”4 '!”5 '"’”; ()”Ì@ (.’”< )6”> )8’”= *+”ÌB *0’”: +(”? +-’”Ì@ ,5”ÌD ,9’”: -'”= -*’”; .(”> .+”” /”! /&”" /'”* //“” 0” 0 ” 0!“” 1"” 1#” 1$’”" 2ÌE”& 2ÌI‘” )’” "” "’” "” "’” #” #’” #” #’” $” $’” $” $’” %” %’” %” %’” &” &’” &” &’” '” '’” '” '’” (” (’” (” (’” )” )’” )” )’” *” *’” *” *’” +” +’” +” +’” ,” ,"’” ,” ,"’” -” -’” -” -’” .” .’” .” .‘” 4’” 5” 5	˜” 5” 5	” ÌK” ÌK
+” ÌK”! ÌK”" ÌK”0 ÌK#˜” 5” 5	” ÌL” ÌL” ÌL”" ÌL”# ÌL”1 ÌL$’” 6” 6˜” 7” 7
+” 7” 7”& 7 ”+ 7%”/ 7)”1 7+’” 8”  8•” 9” 9” 9”/ 9#”< 9%‘” :‘” :’” ;”# ;•” <” <” <”/ <#”< <%‘” =’” ?” ?’” Ì@” Ì@’”3 Ì@7”8 Ì@ÌD’” ÌA” ÌA–” ÌA” ÌA” ÌB”  ÌB”! ÌB”# ÌB–” ÌA” ÌA” ÌC”! ÌC”" ÌC”$ ÌC˜” ÌA” ÌA” ÌD”* ÌD”+ ÌD”/ ÌD”0 ÌD ”5 ÌD%–” ÌA” ÌA” ÌE”' ÌE”( ÌE”) ÌEÜ ” ÌA” ÌA” ÌF”# ÌF”$ ÌF”& ÌF”' ÌF”) ÌF”- ÌF”. ÌF”/ ÌF”1 ÌF!”2 ÌF"”4 ÌF$”8 ÌF(”9 ÌF)”: ÌF*”< ÌF,œ” ÌA” ÌA” ÌG”! ÌG”" ÌG”$ ÌG”) ÌG”+ ÌG”/ ÌG”0 ÌG ”8 ÌG(”: ÌG*–” ÌA” ÌA” ÌH”! ÌH”" ÌH”% ÌH’” ÌA” ÌAÜ ”/ Ì@”3 Ì@”4 Ì@”ÌA Ì@ ”Ì[ ÌI	”Ì\ ÌI
+”Ì` ÌI”Ìb ÌI”Ìg ÌI+”Ìi ÌI-”Ìk ÌI/”Ìl ÌI0”Ìq ÌI5”Ìr ÌI6”Ìz ÌI>”Ì| ÌIÌ@’” ?” ?’” Ì@” Ì@’” 5” 5	‘” ÌM’” ÌO” ÌO’” ÌQ” ÌQ’” ÌR” ÌR˜” ÌR” ÌR” Ì’” Ì’
+” Ì’” Ì’”  Ì’”. Ì’#˜” ÌR” ÌR” Ì“” Ì“” Ì“”  Ì“”! Ì“”/ Ì“$™” ÌR” ÌR” Ì”” Ì””  Ì””$ Ì””% Ì””7 Ì”,”9 Ì”.’” ÌS” ÌS’” ÌT” ÌT’” ÌS” ÌS–” ÌT” ÌT” Ì`” Ì`”  Ì`”! Ì`’” ÌS” ÌS˜” ÌT” ÌT” Ìa”! Ìa”" Ìa”+ Ìa”, Ìa ”1 Ìa%’” ÌS” ÌS” ÌT” ÌT” Ìb” Ìb” Ìb” Ìb”! Ìb”# Ìb”% Ìb”' Ìb”, Ìb ”. Ìb"”0 Ìb$”2 Ìb&’” ÌU” ÌU•” ÌV” ÌV” ÌV”  ÌV ”- ÌV"’” ÌX” ÌX•” ÌY” ÌY” ÌY” ÌY”+ ÌY ’” Ì[” Ì[•” Ì\” Ì\” Ì\” Ì\”' Ì\’” Ì^” Ì^–” Ì^” Ì^” Ì^” Ì^” Ì^” Ì^’” Ì^” Ì^’” ÌS” ÌS’” ÌT” ÌT’” Ìd” Ìd’” Ìe” Ìe’” Ìd” Ìd–” Ìe” Ìe” Ì” Ì”  Ì”! Ì’” Ìd” Ìd˜” Ìe” Ìe” Ì”! Ì”" Ì”+ Ì”, Ì ”2 Ì&’” Ìd” Ìd” Ìe” Ìe” Ì” Ì” Ì” Ì”! Ì”# Ì”% Ì”' Ì”, Ì ”. Ì"”0 Ì$”2 Ì&“”, Ìf”: Ìf”ÌA Ìf–” Ìg
+” Ìg” Ìg”( Ìg”) Ìg”. Ìg “” Ìh
+” Ìh”Ì Ìh,” Ìi
+” Ìi” Ìi”" Ìi”# Ìi”( Ìi”) Ìi”0 Ìi"”1 Ìi#”: Ìi,”; Ìi-”ÌJ Ìi<”ÌK Ìi=š” Ìj
+”  Ìj”" Ìj”# Ìj”$ Ìj”) Ìj#”+ Ìj%”/ Ìj;”1 Ìj=”3 Ìj?—” Ìk”  Ìk”! Ìk”& Ìk”) Ìk”. Ìk”/ Ìk˜” Ìl”) Ìl”* Ìl”. Ìl”/ Ìl”7 Ìl'”8 Ìl(”9 Ìl)–” Ìm”  Ìm”! Ìm”, Ìm”. Ìm”/ Ìm“” Ìn
+” Ìn” Ìn“” Ìo
+” Ìo”! Ìo–” Ìp”! Ìp”# Ìp”' Ìp”( Ìp”- Ìp–” Ìq” Ìq”! Ìq”, Ìq”- Ìq”0 Ìq –” Ìr” Ìr”! Ìr”, Ìr”- Ìr”0 Ìr –” Ìs”  Ìs”" Ìs”- Ìs”. Ìs”2 Ìs"–” Ìt”! Ìt”# Ìt”. Ìt”/ Ìt”4 Ìt$‘” Ìu–” Ìv
+”" Ìv”$ Ìv”( Ìv”) Ìv”: Ìv,‘” Ìw	–” Ìg
+”  Ìg”" Ìg”, Ìg”- Ìg”2 Ìg ’” Ìh
+”! Ìh” Ìi
+”  Ìi”" Ìi”& Ìi”' Ìi”, Ìi”- Ìi”4 Ìi"”5 Ìi#”> Ìi,”? Ìi-”ÌN Ìi<”ÌO Ìi=š” Ìj
+”$ Ìj”& Ìj”' Ìj”( Ìj”- Ìj#”/ Ìj%”3 Ìj;”5 Ìj=”7 Ìj?—”  Ìk”$ Ìk”% Ìk”* Ìk”- Ìk”2 Ìk”3 Ìk˜”  Ìl”- Ìl”. Ìl”2 Ìl”3 Ìl”; Ìl'”< Ìl(”= Ìl)–”  Ìm”$ Ìm”% Ìm”0 Ìm”2 Ìm”3 Ìm“” Ìn
+” Ìn” Ìn“” Ìo
+”# Ìo”% Ìo–”  Ìp”% Ìp”' Ìp”+ Ìp”, Ìp”1 Ìp–”  Ìq”# Ìq”% Ìq”0 Ìq”1 Ìq”4 Ìq –”  Ìr”# Ìr”% Ìr”0 Ìr”1 Ìr”4 Ìr –”  Ìs”$ Ìs”& Ìs”1 Ìs”2 Ìs”6 Ìs"–”  Ìt”% Ìt”' Ìt”2 Ìt”3 Ìt”8 Ìt$‘” Ìu–” Ìv
+”& Ìv”( Ìv”, Ìv”- Ìv”> Ìv,” Ìi
+” Ìi” Ìi”" Ìi”# Ìi”( Ìi”) Ìi”0 Ìi"”1 Ìi#”: Ìi,”; Ìi-”ÌJ Ìi<”ÌK Ìi=“” Ì‰” Ì‰” Ì‰–” ÌŠ” ÌŠ” ÌŠ”! ÌŠ”" ÌŠ”5 ÌŠ1–” Ì‹” Ì‹” Ì‹” Ì‹” Ì‹”/ Ì‹+‘” ÌŒ“”, Ìy”: Ìy”ÌA Ìy–” Ìz
+” Ìz” Ìz”( Ìz”) Ìz”. Ìz “” Ì{
+” Ì{”Ì Ì{,” Ì|
+” Ì|” Ì|”" Ì|”# Ì|”, Ì|”- Ì|”4 Ì|&”5 Ì|'”> Ì|0”? Ì|1”ÌN Ì|Ì@”ÌO Ì|ÌAš” Ì}
+”  Ì}”" Ì}”# Ì}”$ Ì}”) Ì}#”+ Ì}%”/ Ì};”1 Ì}=”3 Ì}?—” Ì~”  Ì~”! Ì~”* Ì~”- Ì~”2 Ì~"”3 Ì~#“” Ì
+” Ì” Ì“” Ì€
+” Ì€”! Ì€–” Ì”! Ì”# Ì”' Ì”( Ì”1 Ì!–” Ì‚” Ì‚”! Ì‚”* Ì‚”+ Ì‚”. Ì‚–” Ìƒ” Ìƒ”! Ìƒ”* Ìƒ”+ Ìƒ”. Ìƒ–” Ì„”  Ì„”" Ì„”+ Ì„”, Ì„”0 Ì„ –” Ì…”! Ì…”# Ì…”. Ì…”/ Ì…”4 Ì…$‘” Ì†–” Ì‡
+”" Ì‡”$ Ì‡”( Ì‡”) Ì‡”: Ì‡,‘” Ìˆ	–” Ìz
+”  Ìz”" Ìz”, Ìz”- Ìz”2 Ìz ’” Ì{
+”! Ì{” Ì|
+”  Ì|”" Ì|”& Ì|”' Ì|”0 Ì|”1 Ì|”8 Ì|&”9 Ì|'”ÌB Ì|0”ÌC Ì|1”ÌR Ì|Ì@”ÌS Ì|ÌAš” Ì}
+”$ Ì}”& Ì}”' Ì}”( Ì}”- Ì}#”/ Ì}%”3 Ì};”5 Ì}=”7 Ì}?—”  Ì~”$ Ì~”% Ì~”. Ì~”1 Ì~”6 Ì~"”7 Ì~#“” Ì
+” Ì” Ì“” Ì€
+”# Ì€”% Ì€–”  Ì”% Ì”' Ì”+ Ì”, Ì”5 Ì!–”  Ì‚”# Ì‚”% Ì‚”. Ì‚”/ Ì‚”2 Ì‚–”  Ìƒ”# Ìƒ”% Ìƒ”. Ìƒ”/ Ìƒ”2 Ìƒ–”  Ì„”$ Ì„”& Ì„”/ Ì„”0 Ì„”4 Ì„ –”  Ì…”% Ì…”' Ì…”2 Ì…”3 Ì…”8 Ì…$‘” Ì†–” Ì‡
+”& Ì‡”( Ì‡”, Ì‡”- Ì‡”> Ì‡,” Ì|
+” Ì|” Ì|”" Ì|”# Ì|”, Ì|”- Ì|”4 Ì|&”5 Ì|'”> Ì|0”? Ì|1”ÌN Ì|Ì@”ÌO Ì|ÌA’” Ìd” Ìd’” Ìe” Ìe’” ÌR” ÌR‘” Ì•’” Ì—” Ì—’” Ì™” Ì™’” Ìš” Ìš
+˜” Ìš” Ìš
+” ÌÎ”! ÌÎ”" ÌÎ”+ ÌÎ”, ÌÎ”1 ÌÎ#˜” Ìš” Ìš
+” ÌÏ” ÌÏ” ÌÏ”# ÌÏ”$ ÌÏ”2 ÌÏ$˜” Ìš” Ìš
+” ÌĞ” ÌĞ
+” ÌĞ”" ÌĞ”# ÌĞ”1 ÌĞ#™” Ìš” Ìš
+” ÌÑ”" ÌÑ”# ÌÑ”' ÌÑ”( ÌÑ”: ÌÑ,”< ÌÑ.’” Ì›” Ì›•” Ìœ” Ìœ
+” Ìœ”  Ìœ”- Ìœ ’” Ì” Ì•” ÌŸ” ÌŸ
+” ÌŸ” ÌŸ”+ ÌŸ’” Ì¡” Ì¡•” Ì¢” Ì¢
+” Ì¢” Ì¢”' Ì¢’” Ì¤” Ì¤	˜” Ì¤” Ì¤	” Ì¤” Ì¤” Ì¤”  Ì¤”! Ì¤”3 Ì¤/’” Ì¤” Ì¤	“”, Ì¦”: Ì¦”ÌA Ì¦–” Ì§” Ì§” Ì§”( Ì§”) Ì§”. Ì§“” Ì¨” Ì¨”Ì Ì¨*” Ì©” Ì©” Ì©”" Ì©”# Ì©”( Ì©”) Ì©”0 Ì© ”1 Ì©!”: Ì©*”; Ì©+”ÌJ Ì©:”ÌK Ì©;š” Ìª”  Ìª”" Ìª”# Ìª”$ Ìª”) Ìª!”+ Ìª#”/ Ìª9”1 Ìª;”3 Ìª=—” Ì«
+”  Ì«”! Ì«”& Ì«”) Ì«”. Ì«”/ Ì«˜” Ì¬
+”) Ì¬”* Ì¬”. Ì¬”/ Ì¬”7 Ì¬%”8 Ì¬&”9 Ì¬'–” Ì­
+”  Ì­”! Ì­”, Ì­”. Ì­”/ Ì­“” Ì®” Ì®	” Ì®
+“” Ì¯” Ì¯”! Ì¯–” Ì°
+”! Ì°”# Ì°”' Ì°”( Ì°”- Ì°–” Ì±
+” Ì±”! Ì±”, Ì±”- Ì±”0 Ì±–” Ì²
+” Ì²”! Ì²”, Ì²”- Ì²”0 Ì²–” Ì³
+”  Ì³”" Ì³”- Ì³”. Ì³”2 Ì³ –” Ì´
+”! Ì´”# Ì´”. Ì´”/ Ì´”4 Ì´"‘” Ìµ	–” Ì¶”" Ì¶”$ Ì¶”( Ì¶”) Ì¶”: Ì¶*‘” Ì·–” Ì§”  Ì§”" Ì§”, Ì§”- Ì§”2 Ì§’” Ì¨”! Ì¨” Ì©”  Ì©”" Ì©”& Ì©”' Ì©”, Ì©”- Ì©”4 Ì© ”5 Ì©!”> Ì©*”? Ì©+”ÌN Ì©:”ÌO Ì©;š” Ìª”$ Ìª”& Ìª”' Ìª”( Ìª”- Ìª!”/ Ìª#”3 Ìª9”5 Ìª;”7 Ìª=—”  Ì«
+”$ Ì«”% Ì«”* Ì«”- Ì«”2 Ì«”3 Ì«˜”  Ì¬
+”- Ì¬”. Ì¬”2 Ì¬”3 Ì¬”; Ì¬%”< Ì¬&”= Ì¬'–”  Ì­
+”$ Ì­”% Ì­”0 Ì­”2 Ì­”3 Ì­“” Ì®” Ì®	” Ì®
+“” Ì¯”# Ì¯”% Ì¯–”  Ì°
+”% Ì°”' Ì°”+ Ì°”, Ì°”1 Ì°–”  Ì±
+”# Ì±”% Ì±”0 Ì±”1 Ì±”4 Ì±–”  Ì²
+”# Ì²”% Ì²”0 Ì²”1 Ì²”4 Ì²–”  Ì³
+”$ Ì³”& Ì³”1 Ì³”2 Ì³”6 Ì³ –”  Ì´
+”% Ì´”' Ì´”2 Ì´”3 Ì´”8 Ì´"‘” Ìµ	–” Ì¶”& Ì¶”( Ì¶”, Ì¶”- Ì¶”> Ì¶*” Ì©” Ì©” Ì©”" Ì©”# Ì©”( Ì©”) Ì©”0 Ì© ”1 Ì©!”: Ì©*”; Ì©+”ÌJ Ì©:”ÌK Ì©;“” ÌÉ	” ÌÉ” ÌÉ–” ÌÊ
+” ÌÊ” ÌÊ”! ÌÊ”" ÌÊ”5 ÌÊ/–” ÌË
+” ÌË” ÌË” ÌË” ÌË”/ ÌË)‘” ÌÌ	“”, Ì¹”: Ì¹”ÌA Ì¹–” Ìº” Ìº” Ìº”( Ìº”) Ìº”. Ìº“” Ì»” Ì»”Ì Ì»*” Ì¼” Ì¼” Ì¼”" Ì¼”# Ì¼”, Ì¼”- Ì¼”4 Ì¼$”5 Ì¼%”> Ì¼.”? Ì¼/”ÌN Ì¼>”ÌO Ì¼?š” Ì½”  Ì½”" Ì½”# Ì½”$ Ì½”) Ì½!”+ Ì½#”/ Ì½9”1 Ì½;”3 Ì½=—” Ì¾
+”  Ì¾”! Ì¾”* Ì¾”- Ì¾”2 Ì¾ ”3 Ì¾!“” Ì¿” Ì¿	” Ì¿
+“” ÌÀ” ÌÀ”! ÌÀ–” ÌÁ
+”! ÌÁ”# ÌÁ”' ÌÁ”( ÌÁ”1 ÌÁ–” ÌÂ
+” ÌÂ”! ÌÂ”* ÌÂ”+ ÌÂ”. ÌÂ–” ÌÃ
+” ÌÃ”! ÌÃ”* ÌÃ”+ ÌÃ”. ÌÃ–” ÌÄ
+”  ÌÄ”" ÌÄ”+ ÌÄ”, ÌÄ”0 ÌÄ–” ÌÅ
+”! ÌÅ”# ÌÅ”. ÌÅ”/ ÌÅ”4 ÌÅ"‘” ÌÆ	–” ÌÇ”" ÌÇ”$ ÌÇ”( ÌÇ”) ÌÇ”: ÌÇ*‘” ÌÈ–” Ìº”  Ìº”" Ìº”, Ìº”- Ìº”2 Ìº’” Ì»”! Ì»” Ì¼”  Ì¼”" Ì¼”& Ì¼”' Ì¼”0 Ì¼”1 Ì¼”8 Ì¼$”9 Ì¼%”ÌB Ì¼.”ÌC Ì¼/”ÌR Ì¼>”ÌS Ì¼?š” Ì½”$ Ì½”& Ì½”' Ì½”( Ì½”- Ì½!”/ Ì½#”3 Ì½9”5 Ì½;”7 Ì½=—”  Ì¾
+”$ Ì¾”% Ì¾”. Ì¾”1 Ì¾”6 Ì¾ ”7 Ì¾!“” Ì¿” Ì¿	” Ì¿
+“” ÌÀ”# ÌÀ”% ÌÀ–”  ÌÁ
+”% ÌÁ”' ÌÁ”+ ÌÁ”, ÌÁ”5 ÌÁ–”  ÌÂ
+”# ÌÂ”% ÌÂ”. ÌÂ”/ ÌÂ”2 ÌÂ–”  ÌÃ
+”# ÌÃ”% ÌÃ”. ÌÃ”/ ÌÃ”2 ÌÃ–”  ÌÄ
+”$ ÌÄ”& ÌÄ”/ ÌÄ”0 ÌÄ”4 ÌÄ–”  ÌÅ
+”% ÌÅ”' ÌÅ”2 ÌÅ”3 ÌÅ”8 ÌÅ"‘” ÌÆ	–” ÌÇ”& ÌÇ”( ÌÇ”, ÌÇ”- ÌÇ”> ÌÇ*” Ì¼” Ì¼” Ì¼”" Ì¼”# Ì¼”, Ì¼”- Ì¼”4 Ì¼$”5 Ì¼%”> Ì¼.”? Ì¼/”ÌN Ì¼>”ÌO Ì¼?’” Ìš” Ìš
+‘” ÌÒ’” ÌÔ” ÌÔ’” ÌÖ” ÌÖ’” Ì×” Ì×˜” Ì×” Ì×” Í” Í” Í”( Í”) Í”/ Í$Ü ” Ì×” Ì×” Í” Í” Í” Í” Í” Í”" Í”# Í”4 Í)”5 Í*”> Í3”? Í4”ÌQ ÍÌF”ÌR ÍÌGœ” Í” Í” Í” Í” Í”. Í,”/ Í-”8 Í6”9 Í7”ÌK ÍÌI”ÌL ÍÌJ”ÌN ÍÌL˜” Ì×” Ì×” Í” Í
+” Í” Í”  Í”. Í#’” ÌØ” ÌØ
+” ÌØ” ÌØ
+” ÌÙ	” ÌÙ” ÌÙ” ÌÙ” ÌÙ”4 ÌÙ,”5 ÌÙ-”> ÌÙ6”? ÌÙ7”ÌH ÌÙÌ@”ÌI ÌÙÌA˜” ÌØ” ÌØ
+” ÌÚ	” ÌÚ” ÌÚ”& ÌÚ”' ÌÚ”- ÌÚ%”” ÌØ” ÌØ
+” ÌÛ	” ÌÛÜ ” ÌØ” ÌØ
+” ÌÜ	” ÌÜ” ÌÜ” ÌÜ” ÌÜ”! ÌÜ”% ÌÜ”& ÌÜ”7 ÌÜ/”8 ÌÜ0”ÌA ÌÜ9”ÌB ÌÜ:”ÌW ÌÜÌO”ÌX ÌÜÌP”ÌZ ÌÜÌR’” ÌØ” ÌØ
+’” ÌŞ” ÌŞ›” Ìß” Ìß”# Ìß”' Ìß”( Ìß”< Ìß&”= Ìß'”ÌN Ìß8”ÌO Ìß9”ÌR Ìß<”ÌS Ìß=’” ÌŞ” ÌŞ•” Ìß” Ìß” Ìà	” Ìà” Ìà›” Ìá
+” Ìá” Ìá” Ìá” Ìá”- Ìá'”. Ìá(”7 Ìá1”8 Ìá2”ÌK ÌáÌE”ÌL ÌáÌF›” Ìâ
+” Ìâ” Ìâ” Ìâ” Ìâ”. Ìâ(”/ Ìâ)”8 Ìâ2”9 Ìâ3”ÌL ÌâÌF”ÌM ÌâÌG‘” Ìã	’” ÌŞ” ÌŞ” Ìß” Ìß” Ìä	”" Ìä”# Ìä”' Ìä”( Ìä”= Ìä3”> Ìä4”ÌO ÌäÌE”ÌP ÌäÌF”ÌS ÌäÌI”ÌT ÌäÌJ’” ÌŞ” ÌŞ”” Ìß” Ìß” Ìå	” Ìå’” ÌŞ” ÌŞ” Ìß” Ìß” Ìæ	” Ìæ” Ìæ”  Ìæ”! Ìæ”6 Ìæ,”7 Ìæ-”Ì@ Ìæ6”ÌA Ìæ7”ÌY ÌæÌO”ÌZ ÌæÌP’” ÌŞ” ÌŞ˜” Ìß” Ìß” Ìç	” Ìç” Ìç”( Ìç”) Ìç”/ Ìç%’” ÌŞ” ÌŞ” Ìß” Ìß” Ìè	” Ìè”  Ìè”$ Ìè”% Ìè”6 Ìè,”7 Ìè-”Ì@ Ìè6”ÌA Ìè7”ÌV ÌèÌL”ÌW ÌèÌM’” ÌŞ” ÌŞÜ ” Ìß” Ìß” Ìé	” Ìé” Ìé” Ìé”! Ìé”# Ìé”' Ìé”( Ìé”9 Ìé/”: Ìé0”ÌC Ìé9”ÌD Ìé:”ÌY ÌéÌO”ÌZ ÌéÌP”Ì\ ÌéÌR’” ÌŞ” ÌŞ—” Ìß” Ìß” Ìê	” Ìê” Ìê” Ìê”  Ìêš” Ìë
+” Ìë” Ìë”" Ìë”# Ìë”4 Ìë.”5 Ìë/”8 Ìë2”9 Ìë3”: Ìë4’” Ìì” Ìì	’” ÌŞ” ÌŞ’” Ìß” Ìß’” Ìî” Ìî›” Ìï” Ìï”# Ìï”' Ìï”( Ìï”< Ìï&”= Ìï'”ÌN Ìï8”ÌO Ìï9”ÌS Ìï=”ÌT Ìï>’” Ìî” Ìî•” Ìï” Ìï” Ìğ	” Ìğ” Ìğ›” Ìñ
+” Ìñ” Ìñ” Ìñ” Ìñ”- Ìñ'”. Ìñ(”7 Ìñ1”8 Ìñ2”ÌK ÌñÌE”ÌL ÌñÌF›” Ìò
+” Ìò” Ìò” Ìò” Ìò”. Ìò(”/ Ìò)”8 Ìò2”9 Ìò3”ÌL ÌòÌF”ÌM ÌòÌG‘” Ìó	’” Ìî” Ìî” Ìï” Ìï” Ìô	”" Ìô”# Ìô”' Ìô”( Ìô”= Ìô3”> Ìô4”ÌO ÌôÌE”ÌP ÌôÌF”ÌT ÌôÌJ”ÌU ÌôÌK’” Ìî” Ìî”” Ìï” Ìï” Ìõ	” Ìõ’” Ìî” Ìî” Ìï” Ìï” Ìö	” Ìö” Ìö”  Ìö”! Ìö”6 Ìö,”7 Ìö-”Ì@ Ìö6”ÌA Ìö7”ÌY ÌöÌO”ÌZ ÌöÌP’” Ìî” Ìî˜” Ìï” Ìï” Ì÷	” Ì÷” Ì÷”( Ì÷”) Ì÷”/ Ì÷%’” Ìî” Ìî” Ìï” Ìï” Ìø	” Ìø”  Ìø”$ Ìø”% Ìø”6 Ìø,”7 Ìø-”Ì@ Ìø6”ÌA Ìø7”ÌV ÌøÌL”ÌW ÌøÌM’” Ìî” ÌîÜ ” Ìï” Ìï” Ìù	” Ìù” Ìù” Ìù”! Ìù”# Ìù”' Ìù”( Ìù”9 Ìù/”: Ìù0”ÌC Ìù9”ÌD Ìù:”ÌY ÌùÌO”ÌZ ÌùÌP”Ì\ ÌùÌR’” Ìî” Ìî—” Ìï” Ìï” Ìú	” Ìú” Ìú” Ìú”  Ìúš” Ìû
+” Ìû” Ìû”" Ìû”# Ìû”4 Ìû.”5 Ìû/”9 Ìû3”: Ìû4”; Ìû5’” Ìü” Ìü	’” Ìî” Ìî’” Ìï” Ìï’” Ìş” Ìş›” Ìÿ” Ìÿ”# Ìÿ”' Ìÿ”( Ìÿ”< Ìÿ&”= Ìÿ'”ÌN Ìÿ8”ÌO Ìÿ9”ÌT Ìÿ>”ÌU Ìÿ?’” Ìş” Ìş•” Ìÿ” Ìÿ” Í 	” Í ” Í ›” Í
+” Í” Í” Í” Í”- Í'”. Í(”7 Í1”8 Í2”ÌK ÍÌE”ÌL ÍÌF›” Í
+” Í” Í” Í” Í”. Í(”/ Í)”8 Í2”9 Í3”ÌL ÍÌF”ÌM ÍÌG‘” Í	’” Ìş” Ìş” Ìÿ” Ìÿ” Í	”" Í”# Í”' Í”( Í”= Í3”> Í4”ÌO ÍÌE”ÌP ÍÌF”ÌU ÍÌK”ÌV ÍÌL’” Ìş” Ìş”” Ìÿ” Ìÿ” Í	” Í’” Ìş” Ìş” Ìÿ” Ìÿ” Í	” Í” Í”  Í”! Í”6 Í,”7 Í-”Ì@ Í6”ÌA Í7”ÌY ÍÌO”ÌZ ÍÌP’” Ìş” Ìş˜” Ìÿ” Ìÿ” Í	” Í” Í”( Í”) Í”/ Í%’” Ìş” Ìş” Ìÿ” Ìÿ” Í	” Í”  Í”$ Í”% Í”6 Í,”7 Í-”Ì@ Í6”ÌA Í7”ÌV ÍÌL”ÌW ÍÌM’” Ìş” Ìş—” Ìÿ” Ìÿ” Í		” Í	” Í	” Í	”  Í	š” Í
+
+” Í
+” Í
+”" Í
+”# Í
+”4 Í
+.”5 Í
+/”: Í
+4”; Í
+5”< Í
+6’” Í” Í	’” Ìş” Ìş’” Ìÿ” Ìÿ’” Ì×” Ì×‘” Í’” Í” Í’” Í” Í’” Í” Í˜” Í” Í” Í"” Í"” Í"”( Í"”) Í"”/ Í"$” Í” Í” Í#” Í#” Í#” Í#” Í#” Í#”  Í#”" Í#”( Í#”* Í#”, Í#!”. Í##˜” Í” Í” Í$” Í$
+” Í$” Í$”  Í$”. Í$#˜” Í” Í
+” Í” Í”# Í”$ Í”) Í”+ Í›” Í” Í
+” Í	” Í” Í” Í” Í”4 Í,”5 Í-”7 Í/”8 Í0˜” Í” Í
+” Í	” Í” Í”& Í”' Í”+ Í#–” Í” Í
+” Í	” Í” Í”$ ÍŸ” Í” Í
+” Í	” Í” Í” Í” Í”! Í”% Í”& Í”7 Í/”8 Í0”: Í2”; Í3”= Í5’” Í” Í
+˜” Í” Í
+” Í” Í”# Í”$ Í”) Í”+ Í›” Í” Í
+” Í	” Í” Í” Í” Í”4 Í,”5 Í-”7 Í/”8 Í0˜” Í” Í
+” Í	” Í” Í”& Í”' Í”- Í%Ü ” Í” Í
+” Í 	” Í ” Í ” Í ”  Í ”% Í ”( Í  ”) Í !”* Í "”+ Í #”, Í $”5 Í -”6 Í .”7 Í /”8 Í 0”ÌA Í 9’” Í” Í
+’” Í” Í‘” Í%’” Í'” Í'’” Í)” Í)’” Í*” Í*	Ÿ” Í*” Í*	” ÍN” ÍN
+” ÍN” ÍN” ÍN”. ÍN!”/ ÍN"”8 ÍN+”9 ÍN,”ÌC ÍN6”ÌD ÍN7”ÌG ÍN:”ÌI ÍN<Ÿ” Í*” Í*	” ÍO” ÍO” ÍO” ÍO” ÍO”/ ÍO"”0 ÍO#”9 ÍO,”: ÍO-”ÌD ÍO7”ÌE ÍO8”ÌH ÍO;”ÌJ ÍO=’” Í+” Í+” Í+” Í+” ÍC” ÍC” ÍC” ÍC” ÍC”. ÍC#”/ ÍC$”8 ÍC-”9 ÍC.”ÌC ÍC8”ÌD ÍC9” Í+” Í+” ÍD” ÍD” ÍD” ÍD” ÍD”/ ÍD$”0 ÍD%”9 ÍD.”: ÍD/”ÌD ÍD9”ÌE ÍD:›” Í+” Í+” ÍE” ÍE” ÍF” ÍF” ÍF”) ÍF”* ÍF”+ ÍF”, ÍF”” ÍG
+” ÍG” ÍG” ÍG”” ÍH
+” ÍH” ÍH”" ÍH”” ÍI
+” ÍI” ÍI” ÍI”” ÍJ
+” ÍJ” ÍJ” ÍJÜ ” ÍK	” ÍK
+” ÍK” ÍK” ÍK” ÍK” ÍK” ÍK” ÍK”" ÍK”$ ÍK ”) ÍK%”* ÍK&”5 ÍK1”7 ÍK3”> ÍK:”Ì@ ÍK<”ÌA ÍK=”ÌC ÍK?”ÌJ ÍKÌF”ÌL ÍKÌH”ÌM ÍKÌI”ÌO ÍKÌK”” Í,” Í,”< Í,”ÌJ Í,%˜” Í,” Í,” Í-” Í-” Í-”$ Í-”% Í-”, Í-%” Í,” Í,” Í.” Í.” Í.” Í.” Í.”/ Í.(”0 Í.)”9 Í.2”: Í.3”ÌD Í.=”ÌE Í.>” Í,” Í,” Í/” Í/” Í/” Í/” Í/”. Í/'”/ Í/(”8 Í/1”9 Í/2”ÌC Í/<”ÌD Í/=•” Í,” Í,” Í0” Í0” Í0–” Í1” Í1” Í1”! Í1”" Í1”# Í1–” Í2” Í2” Í2”! Í2”" Í2”# Í2–” Í3” Í3” Í3”! Í3”" Í3”# Í3–” Í4” Í4” Í4” Í4” Í4”! Í4‘” Í5Ü ” Í,” Í,” Í6” Í6” Í6” Í6” Í6” Í6”! Í6”" Í6”+ Í6$”- Í6&”. Í6'”0 Í6)”4 Í6-”5 Í6.”> Í67”Ì@ Í69›” Í,” Í,” Í7” Í7” Í8” Í8” Í8”, Í8”- Í8 ”. Í8!”/ Í8"”” Í9” Í9” Í9” Í9”” Í:” Í:” Í:”" Í: ”” Í;” Í;” Í;” Í;”” Í<” Í<” Í<” Í<Ü ” Í=” Í=” Í=” Í=” Í=” Í=” Í=” Í=” Í=”" Í="”$ Í=$”) Í=)”* Í=*”5 Í=5”7 Í=7”> Í=>”Ì@ Í=Ì@”ÌA Í=ÌA”ÌC Í=ÌC”ÌJ Í=ÌJ”ÌL Í=ÌL”ÌM Í=ÌM”ÌO Í=ÌO—” Í,” Í,” Í?” Í?” Í?” Í?” Í?–” Í@” Í@” Í@”( Í@$”* Í@&”+ Í@'’” ÍA
+” ÍA’” Í+” Í+’” Í*” Í*	‘” ÍP’” ÍR” ÍR–” ÍS” ÍS” ÍS” ÍS” ÍS” ÍS™” ÍT” ÍT” ÍT	” ÍT” ÍT” ÍT” ÍT”$ ÍT ”% ÍT!™” ÍU” ÍU” ÍU	” ÍU” ÍU”# ÍU”$ ÍU ”' ÍU#”) ÍU%™” ÍV” ÍV
+” ÍV” ÍV” ÍV” ÍV” ÍV”$ ÍV”% ÍV˜” ÍW”	 ÍW” ÍW” ÍW” ÍW” ÍW”  ÍW”! ÍW’” ÍX” ÍX’” ÍZ” ÍZ˜” Í[” Í[” Í[” Í[” Í[”# Í[”$ Í[ ”% Í[!–” Í\” Í\” Í\	” Í\” Í\” Í\’” Í]” Í]’” Í_” Í_’” Í`” Í`–” Ía” Ía” Ía” Ía”# Ía”% Ía!•” Íb” Íb”" Íb”# Íb”& Íb ’” Íc”Ì‡ Íc4•” Íd” Íd”" Íd”# Íd”' Íd!’” Íe”Ì‡ Íe5•” Íf” Íf”" Íf”# Íf”( Íf"’” Íg”Ì‡ Íg6‘” Íh’” Íi”Ì‡ Íi0‘”	 Íj’” Ík” Ík’” Ím” Ím”” Ín” Ín” Ín”% Ín6”” Ío” Ío” Ío” Ío•” Íp” Íp”" Íp”# Íp”& Íp ’” Íq”Ì‡ Íq8•” Ír” Ír”" Ír”# Ír”' Ír!’” Ís”Ì‡ Ís9•” Ít” Ít”" Ít”# Ít”( Ít"’” Íu”Ì‡ Íu:‘” Ív’” Íw”Ì‡ Íw,‘”	 Íx’” Íy” Íy’” Í{” Í{”” Í|” Í|” Í|”$ Í|5”” Í}” Í}” Í}” Í}•” Í~” Í~”" Í~”# Í~”& Í~ ’” Í”Ì‡ Í1•” Í€” Í€”" Í€”# Í€”' Í€!’” Í”Ì‡ Í2•” Í‚” Í‚”" Í‚”# Í‚”( Í‚"’” Íƒ”Ì‡ Íƒ3‘” Í„”” Í…” Í…” Í…” Í…‘”	 Í†’” Í‡” Í‡’” Í‰” Í‰”” ÍŠ” ÍŠ” ÍŠ” ÍŠ.—” Í‹” Í‹” Í‹	” Í‹” Í‹”) Í‹%”* Í‹&’” ÍŒ” ÍŒ’” Í” Í’” Í” Í’” Í” Í–” Í‘” Í‘” Í‘	” Í‘” Í‘” Í‘’” Í“” Í“˜” Í”” Í”
+” Í”” Í””" Í””# Í””( Í”$”) Í”%›” Í•” Í•” Í•	” Í•” Í•” Í•” Í•” Í•”" Í•”# Í•”$ Í• ’” Í—” Í—˜” Í˜” Í˜” Í˜” Í˜” Í˜” Í˜” Í˜” Í˜—” Í™” Í™
+” Í™” Í™”" Í™”& Í™ ”' Í™!‘”	 Íš’” Íœ” Íœ˜” Í” Í” Í” Í” Í” Í” Í” Í—” Í” Í
+” Í” Í” Í”# Í”$ Í‘”	 ÍŸ’” Í¡”% Í¡!œ” Í¢” Í¢” Í¢” Í¢” Í¢”# Í¢”' Í¢#”( Í¢$”- Í¢)”1 Í¢-”4 Í¢0”6 Í¢2–” Í£” Í£
+” Í£”  Í£”" Í£”# Í£‘”	 Í¤’” Í¦” Í¦™” Í§” Í§” Í§” Í§” Í§”  Í§”! Í§”" Í§”$ Í§ ˜” Í¨” Í¨” Í¨” Í¨” Í¨”( Í¨"”) Í¨#”* Í¨$‘”	 Í©’” Í«” Í«™” Í¬” Í¬” Í¬	” Í¬” Í¬”$ Í¬ ”% Í¬!”( Í¬$”* Í¬&—” Í­” Í­
+” Í­” Í­” Í­” Í­” Í­˜” Í®” Í®
+” Í®” Í®” Í®” Í®”  Í®”! Í®™” Í¯” Í¯
+” Í¯” Í¯”" Í¯”' Í¯!”( Í¯"”) Í¯#”2 Í¯,™” Í°” Í°
+” Í°” Í°” Í°”$ Í°”% Í°”& Í° ”/ Í°)–” Í±”	 Í±” Í±” Í±” Í±” Í±’” Í²” Í²’” Í´” Í´’” Íµ” Íµ—” Í¶” Í¶” Í¶	” Í¶” Í¶”  Í¶”! Í¶’” Í¸” Í¸Ü ” Í¹” Í¹
+” Í¹” Í¹"” Í¹#”! Í¹,”# Í¹.”, Í¹7”. Í¹9”7 Í¹ÌB”9 Í¹ÌD”ÌB Í¹ÌM”ÌD Í¹ÌO”ÌM Í¹ÌX”ÌO Í¹ÌZ”ÌX Í¹Ìc”ÌZ Í¹Ìe”Ìc Í¹Ìn”Ìe Í¹Ìp”Ìn Í¹Ìy”Ìp Í¹Ì{”Ìy Í¹Ì„”Ì{ Í¹Ì†”Ì„ Í¹Ì”Ì… Í¹Ì”Ì† Í¹Ì‘–” Íº” Íº
+” Íº” Íº*” Íº,” Íº-’” Í¼” Í¼” Í½” Í½	” Í½” Í½” Í½” Í½” Í½” Í½” Í½” Í½”  Í½”! Í½”# Í½”% Í½!”” Í¾” Í¾” Í¾” Í¾!›” Í¿” Í¿	” Í¿” Í¿” Í¿” Í¿”  Í¿”# Í¿”' Í¿”( Í¿ ”3 Í¿+” ÍÀ” ÍÀ	” ÍÀ” ÍÀ” ÍÀ” ÍÀ”  ÍÀ”# ÍÀ”' ÍÀ”( ÍÀ ”4 ÍÀ,”7 ÍÀ/”: ÍÀ2Ü ” ÍÁ” ÍÁ” ÍÁ” ÍÁ” ÍÁ”" ÍÁ”# ÍÁ”( ÍÁ ”) ÍÁ!”- ÍÁ%”. ÍÁ&”4 ÍÁ,”6 ÍÁ.”9 ÍÁ1”? ÍÁ7”Ì@ ÍÁ8”ÌF ÍÁ>”ÌG ÍÁ?”ÌH ÍÁÌ@™” ÍÂ” ÍÂ” ÍÂ” ÍÂ” ÍÂ”% ÍÂ”' ÍÂ”* ÍÂ"”- ÍÂ%’” ÍÃ” ÍÃ˜” ÍÄ” ÍÄ” ÍÄ” ÍÄ” ÍÄ” ÍÄ” ÍÄ”  ÍÄ‘”	 ÍÅ—” ÍÆ” ÍÆ” ÍÆ	” ÍÆ” ÍÆ”% ÍÆ!”& ÍÆ"’” ÍÈ” ÍÈ–” ÍÉ” ÍÉ” ÍÉ” ÍÉ” ÍÉ” ÍÉ–” ÍÊ” ÍÊ” ÍÊ” ÍÊ” ÍÊ” ÍÊ–” ÍÌ” ÍÌ
+” ÍÌ” ÍÌ” ÍÌ” ÍÌ”” ÍÍ” ÍÍ” ÍÍ” ÍÍ–” ÍÎ” ÍÎ” ÍÎ”! ÍÎ0”# ÍÎ2”$ ÍÎ3’” ÍĞ” ÍĞœ” ÍÑ” ÍÑ
+” ÍÑ” ÍÑ” ÍÑ”# ÍÑ”( ÍÑ"”+ ÍÑ%”, ÍÑ&”1 ÍÑ+”2 ÍÑ,”4 ÍÑ.”” ÍÒ” ÍÒ” ÍÒ” ÍÒ” ÍÓ” ÍÓ” ÍÓ” ÍÓ” ÍÓ” ÍÓ”  ÍÓ”! ÍÓ”$ ÍÓ”% ÍÓ”' ÍÓ”( ÍÓ ”* ÍÓ"”, ÍÓ$”” ÍÔ
+” ÍÔ”! ÍÔ”$ ÍÔ(›” ÍÕ” ÍÕ” ÍÕ” ÍÕ”  ÍÕ”& ÍÕ”( ÍÕ”+ ÍÕ”/ ÍÕ#”0 ÍÕ$”; ÍÕ/œ” ÍÖ” ÍÖ” ÍÖ” ÍÖ” ÍÖ”! ÍÖ”% ÍÖ”& ÍÖ”, ÍÖ ”. ÍÖ"”1 ÍÖ%”3 ÍÖ'Ü ” Í×” Í×” Í×”% Í×”& Í×”* Í×”+ Í×”0 Í×$”1 Í×%”5 Í×)”6 Í×*”< Í×0”> Í×2”ÌA Í×5”ÌG Í×;”ÌH Í×<”ÌN Í×ÌB”ÌO Í×ÌC”ÌP Í×ÌD™” ÍØ”  ÍØ”" ÍØ”& ÍØ”' ÍØ”- ÍØ!”/ ÍØ#”2 ÍØ&”5 ÍØ)’” ÍÙ” ÍÙ˜” ÍÚ
+”  ÍÚ”! ÍÚ”% ÍÚ”& ÍÚ”- ÍÚ#”. ÍÚ$”/ ÍÚ%‘” ÍÛ	‘” ÍÜ’” ÍŞ” ÍŞÜ ” Íß” Íß” Íß” Íß” Íß” Íß” Íß” Íß”  Íß”$ Íß”% Íß”2 Íß,”3 Íß-”9 Íß3”; Íß5”< Íß6”> Íß8”Ì@ Íß:›” Íà” Íà” Íà”  Íà”$ Íà”% Íà”2 Íà*”3 Íà+”4 Íà,”5 Íà-”6 Íà.’” Íâ” Íâ” Íã” Íã” Íã” Íã” Íã”  Íã”$ Íã”% Íã”1 Íã)”4 Íã,”6 Íã.”8 Íã0”: Íã2”ÌE Íã=”” Íä
+” Íä”! Íä”$ Íä(Ü ” Íå” Íå” Íå”" Íå”# Íå”$ Íå”' Íå”+ Íå”, Íå ”/ Íå#”0 Íå$”5 Íå)”8 Íå,”< Íå0”? Íå3”Ì@ Íå4”ÌC Íå7”ÌF Íå:”ÌG Íå;”ÌJ Íå>”ÌK Íå?Ÿ” Íæ” Íæ” Íæ”" Íæ”# Íæ”$ Íæ”' Íæ”( Íæ”+ Íæ”/ Íæ#”0 Íæ$”6 Íæ*”8 Íæ,”; Íæ/”< Íæ0–” Íç” Íç” Íç”& Íç”' Íç”, Íç š” Íè”  Íè”" Íè”) Íè”* Íè”2 Íè&”5 Íè)”6 Íè*”7 Íè+”> Íè2’” Íé” Íé˜” Íê
+”  Íê”! Íê”% Íê”& Íê”- Íê#”. Íê$”/ Íê%‘” Íë	‘” Íì—” Íí” Íí
+” Íí” Íí”! Íí”- Íí'”. Íí(’” Íï” Íïœ” Íğ” Íğ
+” Íğ” Íğ” Íğ” Íğ”+ Íğ%”, Íğ&”2 Íğ,”5 Íğ/”6 Íğ0”8 Íğ2œ” Íñ” Íñ” Íñ”" Íñ”% Íñ”/ Íñ'”0 Íñ(”7 Íñ/”9 Íñ1”; Íñ3”< Íñ4”= Íñ5‘” Íò‘” Íò’” Íó” Íó—” Íô” Íô” Íô”! Íô”$ Íô”) Íô!”* Íô"—” Íõ” Íõ” Íõ”" Íõ”% Íõ”' Íõ”( Íõ ‘” Íö“” Í÷”	 Í÷”
+ Í÷”” Íù” Íù” Íù” Íù’” Íú” Íú’” Íü” Íü’” Íı” Íı™” Íş” Íş” Íş” Íş” Íş”  Íş”! Íş”" Íş”$ Íş ˜” Íÿ” Íÿ” Íÿ” Íÿ” Íÿ”( Íÿ"”) Íÿ#”* Íÿ$‘”	 Í ™” Í” Í” Í” Í” Í”# Í”$ Í ”% Í!”' Í#˜” Í” Í” Í” Í” Í”+ Í%”, Í&”- Í'‘”	 Í’” Í” Í–” Í” Í” Í” Í”# Í”% Í!š” Í” Í
+” Í”# Í”$ Í”' Í!”( Í"”0 Í*”1 Í+”2 Í,‘”	 Í’” Í” Í’” Í
+” Í
+’” Í” Í–” Í” Í” Í	”$ Í ”& Í"”' Í#–” Í” Í” Í	” Í” Í”  Í’” Í” Í’” Í” Í’” Í
+” Í’” Í” Í™” Í” Í” Í”  Í”' Í!”( Í"”= Í7”? Í9”Ì@ Í:™” Í” Í
+” Í” Í” Í”* Í$”+ Í%”0 Í*”1 Í+™” Í” Í
+” Í” Í”  Í”+ Í%”, Í&”2 Í,”3 Í-‘”	 Í”” Í” Í” Í” ÍŸ” Í” Í” Í” Í” Í”7 Í1”: Í4”> Í8”? Í9”ÌH ÍÌB”ÌI ÍÌC”ÌN ÍÌH”ÌO ÍÌI”ÌP ÍÌJ”ÌQ ÍÌK‘”	 Í’” Í” Í’” Í” Í’” Í
+” Í!’” Í” Í’” Í” Í–” Í” Í” Í”  Í"”6 Í8”7 Í9–” Í ” Í ” Í ”  Í "”6 Í 8”7 Í 9–” Í!” Í!” Í!”  Í!"”0 Í!2”1 Í!3’” Í#” Í#œ” Í$” Í$
+” Í$”# Í$”& Í$ ”0 Í$*”1 Í$+”? Í$9”Ì@ Í$:”ÌK Í$ÌE”ÌL Í$ÌF”ÌM Í$ÌG” Í%” Í%
+” Í%”# Í%”$ Í%”& Í% ”' Í%!”/ Í%)”1 Í%+”2 Í%,”8 Í%ÌO”: Í%ÌQ”< Í%ÌS–” Í&” Í&” Í&” Í&”" Í&”$ Í&—” Í'
+” Í'” Í'”* Í' ”- Í'#”1 Í''”2 Í'(‘” Í(	”” Í)” Í)” Í)” Í)	›” Í+” Í+” Í+” Í+”) Í+#”* Í+$”8 Í+2”9 Í+3”ÌD Í+>”ÌE Í+?”ÌF Í+Ì@›” Í,” Í,” Í,” Í,” Í,”" Í,”$ Í,”% Í,”+ Í,ÌB”- Í,ÌD”/ Í,ÌF–” Í-” Í-” Í-” Í-”" Í-”$ Í-—” Í.
+” Í.” Í.”* Í. ”- Í.#”1 Í.'”2 Í.(‘” Í/	”” Í0” Í0” Í0” Í0	›” Í2” Í2” Í2” Í2”) Í2#”* Í2$”8 Í22”9 Í23”ÌD Í2>”ÌE Í2?”ÌF Í2Ì@›” Í3” Í3” Í3” Í3” Í3”" Í3”$ Í3”% Í3”+ Í3ÌB”- Í3ÌD”/ Í3ÌF–” Í4” Í4” Í4” Í4”" Í4”$ Í4—” Í5
+” Í5” Í5”* Í5 ”- Í5#”1 Í5'”2 Í5(‘” Í6	”” Í7” Í7” Í7” Í7	‘”	 Í8”” Í8” Í8” Í8” Í8Ÿ” Í9” Í9” Í9” Í9” Í9”ÌA Í9;”ÌD Í9>”ÌH Í9ÌB”ÌI Í9ÌC”ÌR Í9ÌL”ÌS Í9ÌM”ÌX Í9ÌR”ÌY Í9ÌS”ÌZ Í9ÌT”Ì[ Í9ÌU‘”	 Í:’” Í;” Í;’” Í=” Í=”” Í>
+” Í>” Í>” Í>,–” Í?” Í?” Í?” Í?”& Í?"”( Í?$“” Í@” Í@” Í@”” ÍA” ÍA” ÍA”  ÍA“” ÍB” ÍB” ÍB–” ÍC” ÍC” ÍC”" ÍC”% ÍC”& ÍC“” ÍD” ÍD” ÍD–” ÍE” ÍE” ÍE”" ÍE”% ÍE”& ÍE‘” ÍF”” ÍG” ÍG” ÍG”  ÍG‘”	 ÍH’” ÍI” ÍI’” ÍK” ÍK”” ÍL
+” ÍL” ÍL ”" ÍL0–” ÍM” ÍM” ÍM” ÍM”& ÍM"”( ÍM$“” ÍN” ÍN” ÍN”” ÍO” ÍO” ÍO”  ÍO“” ÍP” ÍP” ÍP–” ÍQ” ÍQ” ÍQ”" ÍQ”% ÍQ”& ÍQ“” ÍR” ÍR” ÍR–” ÍS” ÍS” ÍS”" ÍS”% ÍS”& ÍS‘” ÍT”” ÍU” ÍU” ÍU”  ÍU‘”	 ÍV’” ÍW” ÍWÔrI–§version¤file§sources®sourcesContent¥names¨mappingsÀ‘À‘ÀÜ²‘”    ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”  	 ‘”  
+ ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”    ‘”  ! ‘”  " ‘”  # ‘”  $ ‘”  % ‘”  & ‘”  ' ‘”  ( ‘”  ) ‘”  * ‘”  + ‘”  , ‘”  - ‘”  . ‘”  / ‘”  0 ‘”  1 ‘”  2 ‘”  3 ‘”  4 ‘”  5 ‘”  6 ‘”  7 ‘”  8 ‘”  9 ‘”  : ‘”  ; ‘”  < ‘”  = ‘”  > ‘”  ? ‘”  Ì@ ‘”  ÌA ‘”  ÌB ‘”  ÌC ‘”  ÌD ‘”  ÌE ‘”  ÌF ‘”  ÌG ‘”  ÌH ‘”  ÌI ‘”  ÌJ ‘”  ÌK ‘”  ÌL ‘”  ÌM ‘”  ÌN ‘”  ÌO ‘”  ÌP ‘”  ÌQ ‘”  ÌR ‘”  ÌS ‘”  ÌT ‘”  ÌU ‘”  ÌV ‘”  ÌW ‘”  ÌX ‘”  ÌY ‘”  ÌZ ‘”  Ì[ ‘”  Ì\ ‘”  Ì] ‘”  Ì^ ‘”  Ì_ ‘”  Ì` ‘”  Ìa ‘”  Ìb ‘”  Ìc ‘”  Ìd ‘”  Ìe ‘”  Ìf ‘”  Ìg ‘”  Ìh ‘”  Ìi ‘”  Ìj ‘”  Ìk ‘”  Ìl ‘”  Ìm ‘”  Ìn ‘”  Ìo ‘”  Ìp ‘”  Ìq ‘”  Ìr ‘”  Ìs ‘”  Ìt ‘”  Ìu ‘”  Ìv ‘”  Ìw ‘”  Ìx ‘”  Ìy ‘”  Ìz ‘”  Ì{ ‘”  Ì| ‘”  Ì} ‘”  Ì~ ‘”  Ì ‘”  Ì€ ‘”  Ì ‘”  Ì‚ ‘”  Ìƒ ‘”  Ì„ ‘”  Ì… ‘”  Ì† ‘”  Ì‡ ‘”  Ìˆ ‘”  Ì‰ ‘”  ÌŠ ‘”  Ì‹ ‘”  ÌŒ ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì‘ ‘”  Ì’ ‘”  Ì“ ‘”  Ì” ‘”  Ì• ‘”  Ì– ‘”  Ì— ‘”  Ì˜ ‘”  Ì™ ‘”  Ìš ‘”  Ì› ‘”  Ìœ ‘”  Ì ‘”  Ì ‘”  ÌŸ ‘”  Ì  ‘”  Ì¡ ‘”  Ì¢ ‘”  Ì£ ‘”  Ì¤ ‘”  Ì¥ ‘”  Ì¦ ‘”  Ì§ ‘”  Ì¨ ‘”  Ì© ‘”  Ìª ‘”  Ì« ‘”  Ì¬ ‘”  Ì­ ‘”  Ì® ‘”  Ì¯ ‘”  Ì° ‘”  Ì± ‘”  Ì² ‘”  Ì³ ‘”  Ì´ ‘”  Ìµ ‘”  Ì¶ ‘”  Ì· ‘”  Ì¸ ‘”  Ì¹ ‘”  Ìº ‘”  Ì» ‘”  Ì¼ ‘”  Ì½ ‘”  Ì¾ ‘”  Ì¿ ‘”  ÌÀ ‘”  ÌÁ ‘”  ÌÂ ‘”  ÌÃ ‘”  ÌÄ ‘”  ÌÅ ‘”  ÌÆ ‘”  ÌÇ ‘”  ÌÈ ‘”  ÌÉ ‘”  ÌÊ ‘”  ÌË ‘”  ÌÌ ‘”  ÌÍ ‘”  ÌÎ ‘”  ÌÏ ‘”  ÌĞ ‘”  ÌÑ ‘”  ÌÒ ‘”  ÌÓ ‘”  ÌÔ ‘”  ÌÕ ‘”  ÌÖ ‘”  Ì× ‘”  ÌØ ‘”  ÌÙ ‘”  ÌÚ ‘”  ÌÛ ‘”  ÌÜ ‘”  Ìİ ‘”  ÌŞ ‘”  Ìß ‘”  Ìà ‘”  Ìá ‘”  Ìâ ‘”  Ìã ‘”  Ìä ‘”  Ìå ‘”  Ìæ ‘”  Ìç ‘”  Ìè ‘”  Ìé ‘”  Ìê ‘”  Ìë ‘”  Ìì ‘”  Ìí ‘”  Ìî ‘”  Ìï ‘”  Ìğ ‘”  Ìñ ‘”  Ìò ‘”  Ìó ‘”  Ìô ‘”  Ìõ ‘”  Ìö ‘”  Ì÷ ‘”  Ìø ‘”  Ìù ‘”  Ìú ‘”  Ìû ‘”  Ìü ‘”  Ìı ‘”  Ìş ‘”  Ìÿ ‘”  Í  ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í	 ‘”  Í
+ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í  ‘”  Í! ‘”  Í" ‘”  Í# ‘”  Í$ ‘”  Í% ‘”  Í& ‘”  Í' ‘”  Í( ‘”  Í) ‘”  Í* ‘”  Í+ ‘”  Í, ‘”  Í- ‘”  Í. ‘”  Í/ ‘”  Í0 ‘”  Í1 ‘”  Í2 ‘”  Í3 ‘”  Í4 ‘”  Í5 ‘”  Í6 ‘”  Í7 ‘”  Í8 ‘”  Í9 ‘”  Í: ‘”  Í; ‘”  Í< ‘”  Í= ‘”  Í> ‘”  Í? ‘”  Í@ ‘”  ÍA ‘”  ÍB ‘”  ÍC ‘”  ÍD ‘”  ÍE ‘”  ÍF ‘”  ÍG ‘”  ÍH ‘”  ÍI ‘”  ÍJ ‘”  ÍK ‘”  ÍL ‘”  ÍM ‘”  ÍN ‘”  ÍO ‘”  ÍP ‘”  ÍQ ‘”  ÍR ‘”  ÍS ‘”  ÍT ‘”  ÍU ‘”  ÍV ‘”  ÍW ‘”  ÍX ‘”  ÍY ‘”  ÍZ ‘”  Í[ ‘”  Í\ ‘”  Í] ‘”  Í^ ‘”  Í_ ‘”  Í` ‘”  Ía ‘”  Íb ‘”  Íc ‘”  Íd ‘”  Íe ‘”  Íf ‘”  Íg ‘”  Íh ‘”  Íi ‘”  Íj ‘”  Ík ‘”  Íl ‘”  Ím ‘”  Ín ‘”  Ío ‘”  Íp ‘”  Íq ‘”  Ír ‘”  Ís ‘”  Ít ‘”  Íu ‘”  Ív ‘”  Íw ‘”  Íx ‘”  Íy ‘”  Íz ‘”  Í{ ‘”  Í| ‘”  Í} ‘”  Í~ ‘”  Í ‘”  Í€ ‘”  Í ‘”  Í‚ ‘”  Íƒ ‘”  Í„ ‘”  Í… ‘”  Í† ‘”  Í‡ ‘”  Íˆ ‘”  Í‰ ‘”  ÍŠ ‘”  Í‹ ‘”  ÍŒ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í‘ ‘”  Í’ ‘”  Í“ ‘”  Í” ‘”  Í• ‘”  Í– ‘”  Í— ‘”  Í˜ ‘”  Í™ ‘”  Íš ‘”  Í› ‘”  Íœ ‘”  Í ‘”  Í ‘”  ÍŸ ‘”  Í  ‘”  Í¡ ‘”  Í¢ ‘”  Í£ ‘”  Í¤ ‘”  Í¥ ‘”  Í¦ ‘”  Í§ ‘”  Í¨ ‘”  Í© ‘”  Íª ‘”  Í« ‘”  Í¬ ‘”  Í­ ‘”  Í® ‘”  Í¯ ‘”  Í° ‘”  Í± ‘”  Í² ‘”  Í³ ‘”  Í´ ‘”  Íµ ‘”  Í¶ ‘”  Í· ‘”  Í¸ ‘”  Í¹ ‘”  Íº ‘”  Í» ‘”  Í¼ ‘”  Í½ ‘”  Í¾ ‘”  Í¿ ‘”  ÍÀ ‘”  ÍÁ ‘”  ÍÂ ‘”  ÍÃ ‘”  ÍÄ ‘”  ÍÅ ‘”  ÍÆ ‘”  ÍÇ ‘”  ÍÈ ‘”  ÍÉ ‘”  ÍÊ ‘”  ÍË ‘”  ÍÌ ‘”  ÍÍ ‘”  ÍÎ ‘”  ÍÏ ‘”  ÍĞ ‘”  ÍÑ ‘”  ÍÒ ‘”  ÍÓ ‘”  ÍÔ ‘”  ÍÕ ‘”  ÍÖ ‘”  Í× ‘”  ÍØ ‘”  ÍÙ ‘”  ÍÚ ‘”  ÍÛ ‘”  ÍÜ ‘”  Íİ ‘”  ÍŞ ‘”  Íß ‘”  Íà ‘”  Íá ‘”  Íâ ‘”  Íã ‘”  Íä ‘”  Íå ‘”  Íæ ‘”  Íç ‘”  Íè ‘”  Íé ‘”  Íê ‘”  Íë ‘”  Íì ‘”  Íí ‘”  Íî ‘”  Íï ‘”  Íğ ‘”  Íñ ‘”  Íò ‘”  Íó ‘”  Íô ‘”  Íõ ‘”  Íö ‘”  Í÷ ‘”  Íø ‘”  Íù ‘”  Íú ‘”  Íû ‘”  Íü ‘”  Íı ‘”  Íş ‘”  Íÿ ‘”  Í  ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í	 ‘”  Í
+ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í  ‘”  Í! ‘”  Í" ‘”  Í# ‘”  Í$ ‘”  Í% ‘”  Í& ‘”  Í' ‘”  Í( ‘”  Í) ‘”  Í* ‘”  Í+ ‘”  Í, ‘”  Í- ‘”  Í. ‘”  Í/ ‘”  Í0 ‘”  Í1 ‘”  Í2 ‘”  Í3 ‘”  Í4 ‘”  Í5 ‘”  Í6 ‘”  Í7 ‘”  Í8 ‘”  Í9 ‘”  Í: ‘”  Í; ‘”  Í< ‘”  Í= ‘”  Í> ‘”  Í? ‘”  Í@ ‘”  ÍA ‘”  ÍB ‘”  ÍC ‘”  ÍD ‘”  ÍE ‘”  ÍF ‘”  ÍG ‘”  ÍH ‘”  ÍI ‘”  ÍJ ‘”  ÍK ‘”  ÍL ‘”  ÍM ‘”  ÍN ‘”  ÍO ‘”  ÍP ‘”  ÍQ ‘”  ÍR ‘”  ÍS ‘”  ÍT ‘”  ÍU ‘”  ÍV ‘”  ÍW ‘”  ÍX ‘”  ÍY ‘”  ÍZ ‘”  Í[ ‘”  Í\ ‘”  Í] ‘”  Í^ ‘”  Í_ ‘”  Í` ‘”  Ía ‘”  Íb ‘”  Íc ‘”  Íd ‘”  Íe ‘”  Íf ‘”  Íg ‘”  Íh ‘”  Íi ‘”  Íj ‘”  Ík ‘”  Íl ‘”  Ím ‘”  Ín ‘”  Ío ‘”  Íp ‘”  Íq ‘”  Ír ‘”  Ís ‘”  Ít ‘”  Íu ‘”  Ív ‘”  Íw ‘”  Íx ‘”  Íy ‘”  Íz ‘”  Í{ ‘”  Í| ‘”  Í} ‘”  Í~ ‘”  Í ‘”  Í€ ‘”  Í ‘”  Í‚ ‘”  Íƒ ‘”  Í„ ‘”  Í… ‘”  Í† ‘”  Í‡ ‘”  Íˆ ‘”  Í‰ ‘”  ÍŠ ‘”  Í‹ ‘”  ÍŒ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í‘ ‘”  Í’ ‘”  Í“ ‘”  Í” ‘”  Í• ‘”  Í– ‘”  Í— ‘”  Í˜ ‘”  Í™ ‘”  Íš ‘”  Í› ‘”  Íœ ‘”  Í ‘”  Í ‘”  ÍŸ ‘”  Í  ‘”  Í¡ ‘”  Í¢ ‘”  Í£ ‘”  Í¤ ‘”  Í¥ ‘”  Í¦ ‘”  Í§ ‘”  Í¨ ‘”  Í© ‘”  Íª ‘”  Í« ‘”  Í¬ ‘”  Í­ ‘”  Í® ‘”  Í¯ ‘”  Í° ‘”  Í± ‘”  Í² ‘”  Í³ ‘”  Í´ ‘”  Íµ ‘”  Í¶ ‘”  Í· ‘”  Í¸ ‘”  Í¹ ‘”  Íº ‘”  Í» ‘”  Í¼ ‘”  Í½ ‘”  Í¾ ‘”  Í¿ ‘”  ÍÀ ‘”  ÍÁ ‘”  ÍÂ ‘”  ÍÃ ‘”  ÍÄ ‘”  ÍÅ ‘”  ÍÆ ‘”  ÍÇ ‘”  ÍÈ ‘”  ÍÉ ‘”  ÍÊ ‘”  ÍË ‘”  ÍÌ ‘”  ÍÍ ‘”  ÍÎ ‘”  ÍÏ ‘”  ÍĞ ‘”  ÍÑ ‘”  ÍÒ ‘”  ÍÓ ‘”  ÍÔ ‘”  ÍÕ ‘”  ÍÖ ‘”  Í× ‘”  ÍØ ‘”  ÍÙ ‘”  ÍÚ ‘”  ÍÛ ‘”  ÍÜ ‘”  Íİ ‘”  ÍŞ ‘”  Íß ‘”  Íà ‘”  Íá ‘”  Íâ ‘”  Íã ‘”  Íä ‘”  Íå ‘”  Íæ ‘”  Íç ‘”  Íè ‘”  Íé ‘”  Íê ‘”  Íë ‘”  Íì ‘”  Íí ‘”  Íî ‘”  Íï ‘”  Íğ ‘”  Íñ ‘”  Íò ‘”  Íó ‘”  Íô ‘”  Íõ ‘”  Íö ‘”  Í÷ ‘”  Íø ‘”  Íù ‘”  Íú ‘”  Íû ‘”  Íü ‘”  Íı ‘”  Íş ‘”  Íÿ ‘”  Í  ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í	 ‘”  Í
+ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í  ‘”  Í! ‘”  Í" ‘”  Í# ‘”  Í$ ‘”  Í% ‘”  Í& ‘”  Í' ‘”  Í( ‘”  Í) ‘”  Í* ‘”  Í+ ‘”  Í, ‘”  Í- ‘”  Í. ‘”  Í/ ‘”  Í0 ‘”  Í1 ‘”  Í2 ‘”  Í3 ‘”  Í4 ‘”  Í5 ‘”  Í6 ‘”  Í7 ‘”  Í8 ‘”  Í9 ‘”  Í: ‘”  Í; ‘”  Í< ‘”  Í= ‘”  Í> ‘”  Í? ‘”  Í@ ‘”  ÍA ‘”  ÍB ‘”  ÍC ‘”  ÍD ‘”  ÍE ‘”  ÍF ‘”  ÍG ‘”  ÍH ‘”  ÍI ‘”  ÍJ ‘”  ÍK ‘”  ÍL ‘”  ÍM ‘”  ÍN ‘”  ÍO ‘”  ÍP ‘”  ÍQ ‘”  ÍR ‘”  ÍS ‘”  ÍT ‘”  ÍU ‘”  ÍV ‘”  ÍW ‘”  ÍX ‘”  ÍY ‘”  ÍZ ‘”  Í[ ‘”  Í\ ‘”  Í] ‘”  Í^ ‘”  Í_ ‘”  Í` ‘”  Ía ‘”  Íb ‘”  Íc ‘”  Íd ‘”  Íe ‘”  Íf ‘”  Íg ‘”  Íh ‘”  Íi ‘”  Íj ‘”  Ík ‘”  Íl ‘”  Ím ‘”  Ín ‘”  Ío ‘”  Íp ‘”  Íq ‘”  Ír ‘”  Ís ‘”  Ít ‘”  Íu ‘”  Ív ‘”  Íw ‘”  Íx ‘”  Íy ‘”  Íz ‘”  Í{ ‘”  Í| ‘”  Í} ‘”  Í~ ‘”  Í ‘”  Í€ ‘”  Í ‘”  Í‚ ‘”  Íƒ ‘”  Í„ ‘”  Í… ‘”  Í† ‘”  Í‡ ‘”  Íˆ ‘”  Í‰ ‘”  ÍŠ ‘”  Í‹ ‘”  ÍŒ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í‘ ‘”  Í’ ‘”  Í“ ‘”  Í” ‘”  Í• ‘”  Í– ‘”  Í— ‘”  Í˜ ‘”  Í™ ‘”  Íš ‘”  Í› ‘”  Íœ ‘”  Í ‘”  Í ‘”  ÍŸ ‘”  Í  ‘”  Í¡ ‘”  Í¢ ‘”  Í£ ‘”  Í¤ ‘”  Í¥ ‘”  Í¦ ‘”  Í§ ‘”  Í¨ ‘”  Í© ‘”  Íª ‘”  Í« ‘”  Í¬ ‘”  Í­ ‘”  Í® ‘”  Í¯ ‘”  Í° ‘”  Í± ÔrJ’§missing¦pluginÃ¦genAbcÂÔ  ÔrK”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache”ÔrL•¤type¥start£endªspecifiers¦source±ImportDeclarationÍîÍZ•ÔrM•¤type¥start£end¨imported¥local¯ImportSpecifierÍ÷Í ÔrN”¤type¥start£end¤nameªIdentifierÍ÷Í ©ConstantsNªIdentifierÍ÷Í ©ConstantsM¯ImportSpecifierÍÍNªIdentifierÍÍ®RotatePositionNªIdentifierÍÍ®RotatePositionM¯ImportSpecifierÍÍNªIdentifierÍÍªSliderModeNªIdentifierÍÍªSliderModeM¯ImportSpecifierÍÍ)NªIdentifierÍÍ)«SliderSpeedNªIdentifierÍÍ)«SliderSpeedM¯ImportSpecifierÍ+Í<NªIdentifierÍ+Í<±BackgroundWeatherNªIdentifierÍ+Í<±BackgroundWeatherÔrO•¤type¥start£end¥value£raw§LiteralÍDÍY³../common/Constantsµ'../common/Constants'L±ImportDeclarationÍ\Í”‘M¯ImportSpecifierÍeÍsNªIdentifierÍeÍs®PanelComponentNªIdentifierÍeÍs®PanelComponentO§LiteralÍ{Í“¶../view/PanelComponent¸'../view/PanelComponent'L±ImportDeclarationÍ–ÍÀ‘ÔrP”¤type¥start£end¥local¶ImportDefaultSpecifierÍÍ§NªIdentifierÍÍ§ªmediaqueryO§LiteralÍ­Í¿°@ohos.mediaquery²"@ohos.mediaquery"L±ImportDeclarationÍÂÍæ‘P¶ImportDefaultSpecifierÍÉÍĞNªIdentifierÍÉÍĞ§displayO§LiteralÍÖÍå­@ohos.display¯"@ohos.display"
